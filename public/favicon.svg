@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title"><title id="title">ReCasaOS — symbole serveur</title><rect width="1024" height="1024" rx="180" fill="#151515"/><g fill="#BEF500" fill-rule="evenodd"><path d="M 268 279 H 756 Q 798 279 798 321 V 373 Q 798 415 756 415 H 268 Q 226 415 226 373 V 321 Q 226 279 268 279 Z M 277 319 h 58 v 58 h -58 Z"/><path d="M 268 443 H 756 Q 798 443 798 485 V 537 Q 798 579 756 579 H 268 Q 226 579 226 537 V 485 Q 226 443 268 443 Z M 277 483 h 58 v 58 h -58 Z"/><path d="M 268 607 H 756 Q 798 607 798 649 V 701 Q 798 743 756 743 H 268 Q 226 743 226 701 V 649 Q 226 607 268 607 Z M 277 647 h 58 v 58 h -58 Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 500 500">
+  <title>ZrinkOS</title>
+  <!-- Modified by ZrinkOS on 2026-12-20: ZrinkOS branding; replaced with the new mark on 2026-12-21. See NOTICE. -->
+  <rect width="500" height="500" rx="45" fill="#1f1f1f"/>
+  <g transform="translate(250,250) scale(0.78) skewX(-14) translate(-250,-250)"
+     fill="#f5f5f5" stroke="#f5f5f5" stroke-width="8" stroke-linejoin="round">
+    <polygon points="45,132.5 120,85 120,105 400,105 400,160 205,340 380,340 380,320 455,367.5 380,415 380,395 100,395 100,340 295,160 120,160 120,180"/>
+  </g></svg>

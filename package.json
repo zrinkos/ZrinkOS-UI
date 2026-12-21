@@ -1,8 +1,10 @@
 {
-  "name": "casaos-main",
+  "name": "zrinkos-ui",
+  "_zrinkos_notice": "Modified by ZrinkOS on 2026-12-21: renamed package to zrinkos-ui and added license. See NOTICE.",
   "type": "module",
   "version": "0.4.65",
   "private": true,
+  "license": "Apache-2.0",
   "packageManager": "pnpm@9.0.6",
   "engines": {
     "node": "^22.13.0 || ^24.0.0 || >=26.0.0"

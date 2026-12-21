@@ -12,3 +12,50 @@ author's commits in this repository's history) are offered under that licence to
 This notice does not speak for code written by alvins82 or by the authors of other
 forks before those changes: they are the authors, and what licence they offer is
 theirs to say. Contributions by other people are offered by their authors.
+
+ZrinkOS modifications (2026-12-20 and 2026-12-21)
+
+This repository is the ZrinkOS-UI fork
+(https://github.com/zrinkos/ZrinkOS-UI), a fork of ReCasaOS/CasaOS-UI maintained
+by the ZrinkOS project. The upstream notice above is retained unchanged.
+
+Modified files, changed by ZrinkOS on 2026-12-20 (ZrinkOS branding and first-boot
+profile wizard) and 2026-12-21 (new ZrinkOS icons and fork rename):
+- index.html
+- public/site.webmanifest
+- public/favicon.svg
+- public/favicon.ico
+- public/img/icon/android-chrome-192x192.png
+- public/img/icon/android-chrome-512x512.png
+- public/img/icon/apple-touch-icon.png
+- public/img/icon/favicon-16x16.png
+- public/img/icon/favicon-32x32.png
+- public/img/icon/mstile-150x150.png
+- public/img/icon/safari-pinned-tab.svg
+- src/assets/lang/en_US.json
+- src/assets/lang/fr_FR.json
+- src/assets/lang/it_IT.json
+- src/store/mutations.js
+- src/store/state.js
+- src/views/Home.vue
+- src/views/Welcome.vue
+- src/views/Welcome.spec.js
+- README.md replaced with the ZrinkOS fork README (2026-12-21).
+- dev/stack.mjs, package.json and this NOTICE file (2026-12-21 fork rename,
+  package name zrinkos-ui, local dev path to ../ZrinkOS, notices)
+
+Added files, created by ZrinkOS on 2026-12-20:
+- src/profile.js
+- src/profile.spec.js
+- src/store/profile.spec.js
+- src/assets/img/logo/zrinkos.svg (2026-12-21)
+
+The modified text files carry a change notice in their header; the JSON files
+carry a "_zrinkos_notice" entry; binary icon files cannot carry comments and
+are documented here.
+
+ZrinkOS is an independent project: it is not affiliated with, endorsed by, or
+sponsored by Shanghai IceWhale Technology Limited or the ReCasaOS project.
+CasaOS and the CasaOS logo are marks of Shanghai IceWhale Technology Limited;
+the name is used only to say what this software is a fork of. All ZrinkOS
+changes are offered under the Apache License, Version 2.0.

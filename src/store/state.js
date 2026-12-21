@@ -1,7 +1,9 @@
+// Modified by ZrinkOS on 2026-12-20: profile state, read from the browser cache. See NOTICE.
 import { readNetInterface } from '@/components/dashboard/netInterface'
 import { getDefaultWallpaperPath } from '@/components/wallpaper/wallpaperUtils'
 import { desktopSceneKey } from '@/desktop/forget'
 import { readAppLaunchPreference } from '@/mixins/app/appLaunchPreference'
+import { cachedProfile } from '@/profile'
 import { cachedLoginStyle } from '@/views/loginStyle'
 
 const appLaunch = readAppLaunchPreference()
@@ -82,6 +84,8 @@ const state = {
 	recommendSwitch: true,
 	// 'classic' or 'desktop', the dashboard the signed-in account sees (src/desktop/mode.js)
 	dashboardStyle: 'classic',
+	// the first-boot profile: 'simple', 'pro' or 'diy' (src/profile.js)
+	profile: cachedProfile(),
 
 	siteLoading: true,
 	needInitialization: false,

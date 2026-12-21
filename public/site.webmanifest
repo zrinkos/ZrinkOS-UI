@@ -1,6 +1,7 @@
 {
-    "name": "ReCasaOS",
-    "short_name": "ReCasaOS",
+    "_zrinkos_notice": "Modified by ZrinkOS on 2026-12-20: ZrinkOS name and icons. See NOTICE.",
+    "name": "ZrinkOS",
+    "short_name": "ZrinkOS",
     "icons": [
         {
             "src": "/img/icon/android-chrome-192x192.png",

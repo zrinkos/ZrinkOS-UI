@@ -7,23 +7,23 @@
   * Copyright (c) 2022 by IceWhale, All Rights Reserved.
   -->
 
+<!-- Modified by ZrinkOS on 2026-12-20: ZrinkOS branding and the first-boot profile step. See NOTICE. -->
+
 <template>
 	<div id="login-page" class="is-flex is-justify-content-center is-align-items-center">
 		<div v-if="!isLoading" v-animate-css="initAni" :class="`step${step}`" class="login-panel">
 
 			<div v-if="step == 1" class="has-text-centered">
 				<div v-animate-css="s1Ani" class=" is-flex is-justify-content-center">
-					<!-- The dark tile keeps the lime mark legible in both themes. -->
-					<b-image :src="$asset('/img/logo/casa-dark.svg')" alt="ReCasaOS" class="is-128x128 mb-4 logo-on-light"></b-image>
-					<b-image :src="$asset('/img/logo/casa-light.svg')" alt="ReCasaOS" class="is-128x128 mb-4 logo-on-dark"></b-image>
+					<b-image :src="$asset('/img/logo/zrinkos.svg')" alt="ZrinkOS" class="is-128x128 mb-4"></b-image>
 				</div>
 
 				<h2 v-animate-css="s2Ani" class="title is-2 mb-5 has-text-centered __attached_title">{{
-					$t('Welcome to CasaOS')
+					$t('Welcome to ZrinkOS')
 				}}</h2>
 				<!-- the core creates the first account only on the machine ([app] FirstAdmin = local) -->
 				<h2 v-if="$store.state.firstAdmin === 'local'" v-animate-css="s3Ani" class="subtitle has-text-centered __attached_sub_title">{{
-					$t('The first account is created on the device running ReCasaOS. Once it exists, reload this page to sign in.')
+					$t('The first account is created on the device running ZrinkOS. Once it exists, reload this page to sign in.')
 				}}</h2>
 				<template v-else>
 					<h2 v-animate-css="s3Ani" class="subtitle  has-text-centered __attached_sub_title">{{
@@ -79,7 +79,30 @@
 				</VeeForm>
 			</div>
 
-			<div v-if="step == 3" class="has-text-centered ">
+			<div v-if="step == 3">
+				<h2 class="title is-3 has-text-centered">{{ $t('Choose your profile') }}</h2>
+				<p class="has-text-centered __attached_sub_title mb-5">{{ $t('You can change this later.') }}</p>
+				<div>
+					<button v-for="item in profiles" :key="item.id" type="button"
+						class="profile-option" :class="{ 'is-selected': profile === item.id }"
+						:aria-pressed="profile === item.id ? 'true' : 'false'"
+						@click="profile = item.id">
+						<b-icon :icon="item.icon" class="profile-icon" />
+						<span class="profile-copy">
+							<span class="profile-name">{{ $t(item.name) }}</span>
+							<span class="profile-detail">{{ $t(item.detail) }}</span>
+						</span>
+						<b-icon v-if="profile === item.id" class="profile-check" icon="check-circle" />
+					</button>
+				</div>
+				<b-button class="mt-5" expanded rounded type="is-primary"
+					:disabled="!profile || isSavingProfile" :loading="isSavingProfile"
+					@click="saveProfile">
+					{{ $t('Continue') }}
+				</b-button>
+			</div>
+
+			<div v-if="step == 4" class="has-text-centered ">
 				<h2 class="title is-3  has-text-centered">{{ $t('All things done!') }}</h2>
 				<div class="is-flex is-align-items-center is-justify-content-center">
 					<lottie-animation :animation-data="doneAnimation" :auto-play="true" :loop="false"
@@ -97,6 +120,7 @@ import { Field as VeeField, Form as VeeForm } from 'vee-validate'
 import { markRaw } from 'vue'
 import doneAnimation from '@/assets/ani/done.json'
 import smoothReflow from '@/mixins/smoothReflow'
+import { saveAccountProfile } from '@/profile'
 
 export default {
 
@@ -115,6 +139,29 @@ export default {
 			username: '',
 			password: '',
 			confirmation: '',
+			// the profile picked in step 3, '' until one is picked
+			profile: '',
+			profiles: [
+				{
+					id: 'simple',
+					icon: 'view-dashboard-outline',
+					name: 'Simple',
+					detail: 'Dashboard and app tiles. The classic home server.',
+				},
+				{
+					id: 'pro',
+					icon: 'harddisk',
+					name: 'Pro',
+					detail: 'Storage first: pools, shares and snapshots, with apps alongside.',
+				},
+				{
+					id: 'diy',
+					icon: 'wrench-outline',
+					name: 'DIY',
+					detail: 'Start from a config file and pick only the components you want.',
+				},
+			],
+			isSavingProfile: false,
 			isLoading: true,
 			isLogin: false,
 			message: '',
@@ -162,23 +209,47 @@ export default {
 		 */
 		register() {
 			const initKey = this.$store.state.initKey
-			this.$api.users.register(this.username, this.password, initKey).then((res) => {
+			return this.$api.users.register(this.username, this.password, initKey).then((res) => {
 				if (res.data.success == 200) {
-					this.login().then(() => {
-						// First login set default app order
-						this.$api.users.setCustomStorage('app_order', { data: ['App Store', 'Files'] })
+					// the profile step needs the session open
+					return this.login().then(() => {
+						this.goToStep(3)
 					})
-					this.goToStep(3)
 				}
 			}).catch((err) => {
 				this.$buefy.toast.open({
-					message: escape(err.response.data.message),
+					message: escape(err?.response?.data?.message || this.$t('Try again')),
 					type: 'is-danger',
 					position: 'is-top',
 					duration: 5000,
 					queue: false,
 				})
 			})
+		},
+
+		/**
+		 * @description: save the chosen first-boot profile and its default app order
+		 * @return {Promise<void>}
+		 */
+		async saveProfile() {
+			if (!this.profile || this.isSavingProfile) {
+				return
+			}
+			this.isSavingProfile = true
+			try {
+				await saveAccountProfile(this.$api, this.$store, this.profile)
+				this.goToStep(4)
+			} catch (err) {
+				this.$buefy.toast.open({
+					message: escape(err?.response?.data?.message || this.$t('Could not save your profile. Try again.')),
+					type: 'is-danger',
+					position: 'is-top',
+					duration: 5000,
+					queue: false,
+				})
+			} finally {
+				this.isSavingProfile = false
+			}
 		},
 
 		/**
@@ -267,12 +338,73 @@ export default {
 		}
 
 		&.step3 {
-			padding: 2.5rem 4.5rem;
+			width: 38rem;
 		}
 
 		&.step4 {
-			width: 28rem;
+			padding: 2.5rem 4.5rem;
 		}
+	}
+
+	.profile-option {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		width: 100%;
+		padding: 0.85rem 1rem;
+		border: 1px solid var(--casa-border-strong);
+		border-radius: 10px;
+		appearance: none;
+		background: transparent;
+		color: var(--casa-text);
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+		transition: background-color 0.15s, border-color 0.15s;
+
+		& + & {
+			margin-top: 0.6rem;
+		}
+
+		&:hover {
+			background: var(--casa-hover);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--casa-focus-ring);
+			outline-offset: 2px;
+		}
+
+		&.is-selected {
+			border-color: var(--casa-text-secondary);
+			background: var(--casa-primary-tint);
+		}
+	}
+
+	.profile-icon,
+	.profile-check {
+		flex-shrink: 0;
+	}
+
+	.profile-copy {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.profile-name {
+		font-weight: 600;
+		color: var(--casa-text-strong);
+	}
+
+	.profile-detail {
+		font-size: 0.85rem;
+		color: var(--casa-text-secondary);
+	}
+
+	.profile-check {
+		margin-left: auto;
+		color: var(--casa-text-strong);
 	}
 }
 
@@ -300,7 +432,7 @@ export default {
 			}
 		}
 
-		&.step3 {
+		&.step4 {
 			padding: 2.5rem !important;
 		}
 	}
@@ -313,11 +445,6 @@ export default {
 
 .__attached_sub_title {
 	color: var(--casa-text-secondary);
-}
-
-html[data-theme='dark'] .logo-on-light,
-html[data-theme='light'] .logo-on-dark {
-	display: none;
 }
 
 .__op60 {

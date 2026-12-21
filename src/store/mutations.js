@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-20: profile state and mutation; CLEAR_USER resets the profile. See NOTICE.
 import { NET_INTERFACE_KEY } from '@/components/dashboard/netInterface'
 import { getDefaultWallpaperPath, normalizeWallpaperPath } from '@/components/wallpaper/wallpaperUtils'
 import { desktopSceneKey } from '@/desktop/forget'
@@ -6,6 +7,7 @@ import {
 	APP_LAUNCH_IFRAME_KEY,
 	APP_LAUNCH_INSTALLED_NEW_TAB_KEY,
 } from '@/mixins/app/appLaunchPreference'
+import { cacheProfile, clearCachedProfile, DEFAULT_PROFILE, normalizeProfile } from '@/profile'
 import { cacheLoginStyle, LOGIN_STYLES } from '@/views/loginStyle'
 import { emptyUser, FILE_SORT_STORAGE_KEY } from './state'
 
@@ -73,6 +75,9 @@ const mutations = {
 		state.roleFailed = false
 		// the next account on this tab starts on Classic until its own style is read
 		state.dashboardStyle = 'classic'
+		// and on the default profile until its own is read
+		state.profile = DEFAULT_PROFILE
+		clearCachedProfile()
 		// forgotten in the browser by forgetDesktop, and here for a sign-in without a reload
 		state.desktopScene = ''
 	},
@@ -142,6 +147,12 @@ const mutations = {
 
 	SET_DASHBOARD_STYLE(state, val) {
 		state.dashboardStyle = val
+	},
+
+	// the first-boot profile: known to this browser too, for the next load
+	SET_PROFILE(state, val) {
+		state.profile = normalizeProfile(val)
+		cacheProfile(state.profile)
 	},
 
 	// Desktop mode's scene is on screen (true), or the account left it: remembered for the next load,
