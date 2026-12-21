@@ -7,7 +7,7 @@
 			there is room; otherwise the parts wrap, whole, and none is ever cut. -->
 		<div class="brand-line">
 			<span class="brand-part">Made with ❤️ by ZrinkOS and YOU!</span>
-			<span class="brand-part">Built on CasaOS by IceWhale</span>
+			<span class="brand-part">Built on ReCasaOS, a fork of CasaOS by IceWhale</span>
 		</div>
 	</div>
 </template>

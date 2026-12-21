@@ -15,7 +15,7 @@ describe('the brand bar', () => {
 		expect(wrapper.classes()).toContain('is-compact')
 		expect(wrapper.findAll('.brand-line')).toHaveLength(1)
 		const parts = wrapper.findAll('.brand-line > .brand-part').map(part => part.text())
-		expect(parts).toEqual(['Made with ❤️ by ZrinkOS and YOU!', 'Built on CasaOS by IceWhale'])
+		expect(parts).toEqual(['Made with ❤️ by ZrinkOS and YOU!', 'Built on ReCasaOS, a fork of CasaOS by IceWhale'])
 		expect(wrapper.find('img').attributes('height')).toBe('16')
 		expect(wrapper.find('img').attributes('alt')).toBe('ZrinkOS')
 		expect(wrapper.find('img').attributes('src')).toContain('zrinkos.svg')
