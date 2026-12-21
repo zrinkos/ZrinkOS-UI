@@ -1,3 +1,6 @@
+// Modified by ZrinkOS on 2026-12-21: copy ZrinkOS LICENSE and NOTICE into build output. See NOTICE.
+import { copyFileSync, mkdirSync } from 'node:fs'
+import { resolve } from 'node:path'
 import process from 'node:process'
 import { fileURLToPath, URL } from 'node:url'
 import legacy from '@vitejs/plugin-legacy'
@@ -12,11 +15,24 @@ export default defineConfig(({ mode }) => {
 	// the demo's static host keeps a whole folder for a year: every file named by its content goes in it
 	const scripts = mode === 'demo' ? 'assets/' : ''
 	const gateway = `http://${env.VUE_APP_DEV_IP}:${env.VUE_APP_DEV_PORT}`
+	const outDir = mode === 'demo' ? 'build/demo' : 'build/sysroot/var/lib/casaos/www'
+	// Every built bundle distributed to a box carries the licence and the upstream notice.
+	const notices = () => ({
+		name: 'zrinkos-notices',
+		apply: 'build',
+		closeBundle() {
+			const out = resolve(process.cwd(), outDir)
+			mkdirSync(out, { recursive: true })
+			for (const file of ['LICENSE', 'NOTICE']) {
+				copyFileSync(resolve(process.cwd(), file), resolve(out, file))
+			}
+		},
+	})
 
 	return {
 		// demo: the public demo of CasaOS#362, its fake box in a service worker (mock/demo)
 		// (no legacy build there: its data: scripts break the demo's CSP, so the demo asks for a recent browser)
-		plugins: [vue(), nodePolyfills(), mode === 'demo' ? demoWorker() : legacy()],
+		plugins: [vue(), nodePolyfills(), mode === 'demo' ? demoWorker() : legacy(), notices()],
 		base: '/',
 		publicDir: 'public',
 		envPrefix: ['VUE_APP_'],
@@ -68,7 +84,7 @@ export default defineConfig(({ mode }) => {
 			},
 		},
 		build: {
-			outDir: mode === 'demo' ? 'build/demo' : 'build/sysroot/var/lib/casaos/www',
+			outDir,
 			emptyOutDir: true,
 			sourcemap: false,
 			// an image stays a file: inlined, the 290 icons of the asset helper would ride in the entry

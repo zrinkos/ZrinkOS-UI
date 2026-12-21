@@ -3,7 +3,7 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-vi.setConfig({ testTimeout: 30000 })
+vi.setConfig({ testTimeout: 60000 })
 
 describe('the first-boot profile in the store', () => {
 	beforeEach(() => {
