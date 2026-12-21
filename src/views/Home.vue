@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-20: load the account profile on home. See NOTICE. -->
 <template>
 	<div v-if="!isLoading" class="out-container">
 		<!-- NavBar Start -->
@@ -89,6 +90,7 @@ import events from '@/events/events'
 import { builtinOpensInNewTab, FILES_LAUNCH_ID, loadAccountAppLaunch } from '@/mixins/app/appLaunchPreference'
 import { mixin } from '@/mixins/mixin'
 import { knownLanguage } from '@/plugins/language'
+import { loadAccountProfile } from '@/profile'
 import { openPage } from '@/router/pageTabs'
 import { accessOf, readsAModule } from '@/store/confirmRole'
 
@@ -203,6 +205,8 @@ export default {
 			loadAccountNetInterface(this.$api, this.$store)
 			// the drives the account hides (CasaOS#354), read the same way
 			loadHiddenDrives(this.$api, this.$store)
+			// the account's first-boot profile, not awaited either
+			loadAccountProfile(this.$api, this.$store)
 			let systemConfig = await this.$api.users.getCustomStorage('system')
 			if (systemConfig.data.success != 200 || systemConfig.data.data == '') {
 				const barData = {

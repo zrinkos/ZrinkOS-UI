@@ -1,23 +1,27 @@
+// Modified by ZrinkOS on 2026-12-20: expect ZrinkOS branding and the first-boot profile pick. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import en from '@/assets/lang/en_US.json'
 import fr from '@/assets/lang/fr_FR.json'
+import it_IT from '@/assets/lang/it_IT.json'
 
 // The page's animations need more scaffolding than a mount is worth: the
 // template is checked as text.
 const source = readFileSync('src/views/Welcome.vue', 'utf8')
-const local = 'The first account is created on the device running ReCasaOS. Once it exists, reload this page to sign in.'
+const local = 'The first account is created on the device running ZrinkOS. Once it exists, reload this page to sign in.'
 
 describe('welcome, first account made on the machine', () => {
 	it('says so instead of offering the form', () => {
-		expect(source).toMatch(/v-if="\$store.state.firstAdmin === 'local'"[^>]*>\{\{\s*\$t\('The first account is created on the device running ReCasaOS/)
+		expect(source).toMatch(/v-if="\$store.state.firstAdmin === 'local'"[^>]*>\{\{\s*\$t\('The first account is created on the device running ZrinkOS/)
 		expect(source).toMatch(/<template v-else>\s*<h2[^>]*>\{\{\s*\$t\(`Let's create your initial account`\)/)
 	})
 
-	it('says it in English and French', () => {
+	it('says it in English, French and Italian', () => {
 		expect(en[local]).toBe(local)
 		expect(fr[local]).toBeTruthy()
 		expect(fr[local]).not.toBe(local)
+		expect(it_IT[local]).toBeTruthy()
+		expect(it_IT[local]).not.toBe(local)
 	})
 })
 
@@ -39,5 +43,57 @@ describe('welcome, the first steps', () => {
 		expect(en[firstSteps]).toBe(firstSteps)
 		expect(fr[firstSteps]).toBeTruthy()
 		expect(fr[firstSteps]).not.toBe(firstSteps)
+	})
+})
+
+describe('welcome, the ZrinkOS brand', () => {
+	it('shows the ZrinkOS mark and name', () => {
+		expect(source).toContain(`$asset('/img/logo/zrinkos.svg')`)
+		expect(source).toMatch(/alt="ZrinkOS"/)
+		expect(source).toContain(`$t('Welcome to ZrinkOS')`)
+		expect(en['Welcome to ZrinkOS']).toBe('Welcome to ZrinkOS')
+		expect(fr['Welcome to ZrinkOS']).toBeTruthy()
+		expect(it_IT['Welcome to ZrinkOS']).toBeTruthy()
+	})
+})
+
+describe('welcome, the first-boot profile', () => {
+	const step3 = source.match(/<div v-if="step == 3"[\s\S]*?<div v-if="step == 4"/)?.[0] || ''
+	const text = 'Choose your profile'
+
+	it('comes after the account and before the done step', () => {
+		expect(step3).toContain('v-for="item in profiles"')
+		expect(step3).toContain('@click="profile = item.id"')
+		expect(step3).toContain('@click="saveProfile"')
+		expect(step3).toContain(`$t('${text}')`)
+		expect(step3).toContain(`$t('Continue')`)
+		// the done animation moved to step 4 and still finishes the wizard
+		const step4 = source.match(/<div v-if="step == 4"[\s\S]*?<\/template>/)?.[0] || ''
+		expect(step4).toContain('@complete="complete"')
+		expect(source).toMatch(/await saveAccountProfile\(this\.\$api, this\.\$store, this\.profile\)[\s\S]*?this\.goToStep\(4\)/)
+	})
+
+	it('offers Simple, Pro and DIY', () => {
+		expect(source).toMatch(/id: 'simple'[\s\S]*?id: 'pro'[\s\S]*?id: 'diy'/)
+	})
+
+	it('keeps the pick in the account profile storage', () => {
+		expect(source).toContain(`import { saveAccountProfile } from '@/profile'`)
+	})
+
+	it('says it in English, French and Italian', () => {
+		const keys = [
+			text,
+			'You can change this later.',
+			'Dashboard and app tiles. The classic home server.',
+			'Storage first: pools, shares and snapshots, with apps alongside.',
+			'Start from a config file and pick only the components you want.',
+			'Could not save your profile. Try again.',
+		]
+		for (const key of keys) {
+			expect(en[key]).toBeTruthy()
+			expect(fr[key]).toBeTruthy()
+			expect(it_IT[key]).toBeTruthy()
+		}
 	})
 })

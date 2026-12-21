@@ -1,16 +1,17 @@
+// Modified by ZrinkOS on 2026-12-21: point the dev stack at the renamed ../ZrinkOS checkout. See NOTICE.
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
-const casaos = fileURLToPath(new URL('../../CasaOS', import.meta.url))
-const stackSh = fileURLToPath(new URL('../../CasaOS/dev/stack.sh', import.meta.url))
+const casaos = fileURLToPath(new URL('../../ZrinkOS', import.meta.url))
+const stackSh = fileURLToPath(new URL('../../ZrinkOS/dev/stack.sh', import.meta.url))
 const WAIT_MS = 300000
 const READY = 'stack on 127.0.0.1:8081'
 
 if (!existsSync(stackSh)) {
-	console.error('clone CasaOS next to this repository and run ./dev/stack.sh from there, or keep this checkout beside it')
+	console.error('clone ZrinkOS next to this repository and run ./dev/stack.sh from there, or keep this checkout beside it')
 	process.exit(1)
 }
 
