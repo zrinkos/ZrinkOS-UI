@@ -1,5 +1,5 @@
 {
-  "_zrinkos_notice": "Modified by ZrinkOS on 2026-12-20: ZrinkOS branding and first-boot profile strings. See NOTICE.",
+  "_zrinkos_notice": "Modified by ZrinkOS on 2026-12-20 and 2026-12-21: ZrinkOS branding, first-boot profile strings and login greeting. See NOTICE.",
   "Clean up…": "Nettoyer…",
   "Search settings": "Rechercher un réglage",
   "No setting matches “{query}”.": "Aucun réglage ne correspond à « {query} ».",
@@ -3559,6 +3559,7 @@
   "The folders this account can open:": "Les dossiers que ce compte peut ouvrir :",
   "not a share account": "pas un compte de partage",
   "Welcome back to ReCasaOS": "Bon retour sur ReCasaOS",
+  "Welcome back to ZrinkOS": "Bon retour sur ZrinkOS",
   "Enter the username": "Saisissez le nom d'utilisateur",
   "Enter the password": "Saisissez le mot de passe",
   "New login page (beta)": "Nouvelle page de connexion (bêta)",

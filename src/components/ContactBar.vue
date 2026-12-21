@@ -1,38 +1,22 @@
+<!-- Modified by ZrinkOS on 2026-12-21: contact links point to ZrinkOS, ReCasaOS Discord and Ko-fi links removed. See NOTICE. -->
 <template>
 	<div class="contact-bar is-flex is-align-items-center has-text-white">
 
 		<b-tooltip :label="$t('Documentation')" content-class="contact-tip" position="is-top" type="is-primary">
-			<a :aria-label="$t('Documentation')" rel="noopener noreferrer" href="https://docs.recasaos.org" target="_blank">
+			<a :aria-label="$t('Documentation')" rel="noopener noreferrer" href="https://github.com/FRANORDE/ZrinkOS#readme" target="_blank">
 				<b-icon icon="book-open-variant"></b-icon>
 			</a>
 		</b-tooltip>
 
 		<b-tooltip :label="$t('Report an issue')" content-class="contact-tip" position="is-top" type="is-primary">
-			<a rel="noopener" href="https://github.com/ReCasaOS/CasaOS/issues" target="_blank">
+			<a rel="noopener noreferrer" href="https://github.com/zrinkos/ZrinkOS/issues" target="_blank">
 				<b-icon icon="eedback" pack="casa"></b-icon>
 			</a>
 		</b-tooltip>
 
 		<b-tooltip :label="$t('Visit our Github')" content-class="contact-tip" position="is-top" type="is-primary">
-			<a rel="noopener" href="https://github.com/ReCasaOS/CasaOS" target="_blank">
+			<a rel="noopener noreferrer" href="https://github.com/FRANORDE/ZrinkOS" target="_blank">
 				<b-icon icon="github" pack="casa"></b-icon>
-			</a>
-		</b-tooltip>
-
-		<b-tooltip :label="$t('Come say hi on Discord')" content-class="contact-tip" position="is-top" type="is-primary">
-			<a :aria-label="$t('Come say hi on Discord')" rel="noopener noreferrer" href="https://discord.gg/DfPBChsQJs" target="_blank">
-				<b-icon icon="forum"></b-icon>
-			</a>
-		</b-tooltip>
-
-		<!-- not in the icon font: a cup (the Material Design "coffee" glyph), coloured like the others -->
-		<b-tooltip :label="$t('Support ReCasaOS on Ko-fi')" content-class="contact-tip" position="is-top" type="is-primary">
-			<a :aria-label="$t('Support ReCasaOS on Ko-fi')" rel="noopener noreferrer" href="https://ko-fi.com/recasaos" target="_blank">
-				<span class="icon">
-					<svg aria-hidden="true" height="24" viewBox="0 0 24 24" width="24">
-						<path d="M2,21H20V19H2M20,8H18V5H20M20,3H4V13A4,4 0 0,0 8,17H14A4,4 0 0,0 18,13V10H20A2,2 0 0,0 22,8V5C22,3.89 21.1,3 20,3Z" fill="currentColor" />
-					</svg>
-				</span>
 			</a>
 		</b-tooltip>
 

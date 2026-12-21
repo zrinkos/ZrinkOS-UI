@@ -1,13 +1,13 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS mark and credit, ReCasaOS funding link removed. See NOTICE. -->
 <template>
 	<div class="brand-bar is-compact is-flex is-align-items-center has-text-white">
-		<img alt="ReCasaOS" class="brand-mark" height="16" src="../assets/img/logo/casa-white.svg" width="16">
-		<!-- Three parts: who publishes this build, whose work it stands on, and how to support it.
+		<img alt="ZrinkOS" class="brand-mark" height="16" src="../assets/img/logo/zrinkos.svg" width="16">
+		<!-- Two parts: who publishes this build and whose work it stands on.
 			A footer reading "Made by IceWhale" on a fork would say the opposite. One line when
 			there is room; otherwise the parts wrap, whole, and none is ever cut. -->
 		<div class="brand-line">
-			<span class="brand-part">Made with ❤️ by ReCasaOS and YOU!</span>
+			<span class="brand-part">Made with ❤️ by ZrinkOS and YOU!</span>
 			<span class="brand-part">Built on CasaOS by IceWhale</span>
-			<a class="brand-part kofi-link" href="https://ko-fi.com/recasaos" rel="noopener noreferrer" target="_blank">{{ $t('Support ReCasaOS on Ko-fi') }}</a>
 		</div>
 	</div>
 </template>
@@ -49,14 +49,6 @@ export default {
 .brand-part:not(:last-child)::after {
 	content: '·';
 	margin: 0 0.4em;
-}
-
-.kofi-link {
-	color: inherit;
-
-	&:hover {
-		text-decoration: underline;
-	}
 }
 
 @media screen and (max-width: 480px) {

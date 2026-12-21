@@ -5,6 +5,7 @@
   * @Description:
   *
   * Copyright (c) 2022 by IceWhale, All Rights Reserved.
+  * Modified by ZrinkOS on 2026-12-21: ZrinkOS logo and alt text. See NOTICE.
   -->
 <template>
 	<div v-if="isCheckFailed"
@@ -31,7 +32,7 @@
 			<a @click="openThirdApp(appDetailData);">{{ $t('Click here') }}
 			</a> {{ $t('to open the app. If it does not work, please restart or try again later.') }}
 		</span>
-		<img :src="$asset('/img/logo/logo.svg')" alt="ReCasaOS" class="is-absolute position">
+		<img :src="$asset('/img/logo/zrinkos.svg')" alt="ZrinkOS" class="is-absolute position">
 	</div>
 </template>
 

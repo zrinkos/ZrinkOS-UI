@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-21: expect ZrinkOS credit and no ReCasaOS funding link. See NOTICE.
 
 import { mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -14,17 +15,17 @@ describe('the brand bar', () => {
 		expect(wrapper.classes()).toContain('is-compact')
 		expect(wrapper.findAll('.brand-line')).toHaveLength(1)
 		const parts = wrapper.findAll('.brand-line > .brand-part').map(part => part.text())
-		expect(parts).toEqual(['Made with ❤️ by ReCasaOS and YOU!', 'Built on CasaOS by IceWhale', 'Support ReCasaOS on Ko-fi'])
+		expect(parts).toEqual(['Made with ❤️ by ZrinkOS and YOU!', 'Built on CasaOS by IceWhale'])
 		expect(wrapper.find('img').attributes('height')).toBe('16')
+		expect(wrapper.find('img').attributes('alt')).toBe('ZrinkOS')
+		expect(wrapper.find('img').attributes('src')).toContain('zrinkos.svg')
 		wrapper.unmount()
 	})
 
-	it('links to the Ko-fi page in a new tab, without handing it this page', () => {
+	it('carries no ReCasaOS funding link', () => {
 		const wrapper = mount(BrandBar, { global: { plugins: [Buefy, i18n] } })
 		const link = wrapper.find('a.brand-part')
-		expect(link.attributes('href')).toBe('https://ko-fi.com/recasaos')
-		expect(link.attributes('rel')).toContain('noopener')
-		expect(link.attributes('target')).toBe('_blank')
+		expect(link.exists()).toBe(false)
 		wrapper.unmount()
 	})
 })

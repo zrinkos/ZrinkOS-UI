@@ -7,7 +7,7 @@
   * Copyright (c) 2022 by IceWhale, All Rights Reserved.
   -->
 
-<!-- Modified by ZrinkOS on 2026-12-20: ZrinkOS branding and the first-boot profile step. See NOTICE. -->
+<!-- Modified by ZrinkOS on 2026-12-20 and 2026-12-21: ZrinkOS branding, the first-boot profile step and the ZrinkOS first-steps link. See NOTICE. -->
 
 <template>
 	<div id="login-page" class="is-flex is-justify-content-center is-align-items-center">
@@ -34,9 +34,9 @@
 					}}
 					</b-button>
 				</template>
-				<!-- whoever makes the first account: the docs' first steps, on a tab of its own -->
+				<!-- whoever makes the first account: the ZrinkOS README, on a tab of its own -->
 				<p v-animate-css="s4Ani" class="mt-5 is-size-7">
-					<a href="https://docs.recasaos.org/get-started/first-steps" rel="noopener noreferrer" target="_blank">{{ $t('New here? Read the first steps') }}</a>
+					<a href="https://github.com/FRANORDE/ZrinkOS#readme" rel="noopener noreferrer" target="_blank">{{ $t('New here? Read the first steps') }}</a>
 				</p>
 			</div>
 

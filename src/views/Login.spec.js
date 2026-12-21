@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-21: expect the ZrinkOS greeting and mark. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -230,8 +231,8 @@ describe('the new login page', () => {
 	it('is the card when the box says beta', () => {
 		const { wrapper } = mountStyled('beta')
 		expect(wrapper.find('.login-beta .login-card').exists()).toBe(true)
-		expect(wrapper.find('.login-greeting').text()).toBe('Welcome back to ReCasaOS')
-		expect(wrapper.find('.login-logo img').attributes('alt')).toBe('ReCasaOS')
+		expect(wrapper.find('.login-greeting').text()).toBe('Welcome back to ZrinkOS')
+		expect(wrapper.find('.login-logo img').attributes('alt')).toBe('ZrinkOS')
 		expect(wrapper.findAll('input')).toHaveLength(2)
 		wrapper.unmount()
 	})

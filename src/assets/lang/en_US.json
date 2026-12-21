@@ -1,5 +1,5 @@
 {
-  "_zrinkos_notice": "Modified by ZrinkOS on 2026-12-20: ZrinkOS branding and first-boot profile strings. See NOTICE.",
+  "_zrinkos_notice": "Modified by ZrinkOS on 2026-12-20 and 2026-12-21: ZrinkOS branding, first-boot profile strings and login greeting. See NOTICE.",
   "Advanced Settings": "Advanced Settings",
   "Minimum free space": "Minimum free space",
   "Effective value": "Effective value",
@@ -3575,6 +3575,7 @@
   "The folders this account can open:": "The folders this account can open:",
   "not a share account": "not a share account",
   "Welcome back to ReCasaOS": "Welcome back to ReCasaOS",
+  "Welcome back to ZrinkOS": "Welcome back to ZrinkOS",
   "Enter the username": "Enter the username",
   "Enter the password": "Enter the password",
   "New login page (beta)": "New login page (beta)",

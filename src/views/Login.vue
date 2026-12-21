@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS mark and greeting. See NOTICE. -->
 <template>
 	<!-- The new login page (beta, opt-in in the settings menu): one card over the
 		wallpaper, the greeting top left, the logo on the right, the form at the
@@ -6,11 +7,11 @@
 	<div v-if="loginStyle === 'beta'" id="login-page" class="login-beta">
 		<div class="login-card">
 			<h1 class="login-greeting">
-				{{ $t('Welcome back to ReCasaOS') }}
+				{{ $t('Welcome back to ZrinkOS') }}
 			</h1>
 
 			<div class="login-logo">
-				<img :src="$asset('/img/logo/casa-dark.svg')" alt="ReCasaOS">
+				<img :src="$asset('/img/logo/zrinkos.svg')" alt="ZrinkOS">
 			</div>
 
 			<div class="login-form">

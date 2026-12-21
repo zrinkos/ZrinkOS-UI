@@ -1,4 +1,4 @@
-// Modified by ZrinkOS on 2026-12-20: expect ZrinkOS branding and the first-boot profile pick. See NOTICE.
+// Modified by ZrinkOS on 2026-12-20 and 2026-12-21: expect ZrinkOS branding, the first-boot profile pick and the ZrinkOS first-steps link. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import en from '@/assets/lang/en_US.json'
@@ -28,9 +28,9 @@ describe('welcome, first account made on the machine', () => {
 describe('welcome, the first steps', () => {
 	const firstSteps = 'New here? Read the first steps'
 
-	it('points to the first steps of the documentation, whoever makes the first account', () => {
+	it('points to the ZrinkOS README, whoever makes the first account', () => {
 		const step1 = source.match(/<div v-if="step == 1"[\s\S]*?<div v-if="step == 2">/)[0]
-		const link = step1.match(/<a [^>]*href="https:\/\/docs\.recasaos\.org\/get-started\/first-steps"[^>]*>[\s\S]*?<\/a>/)
+		const link = step1.match(/<a [^>]*href="https:\/\/github\.com\/FRANORDE\/ZrinkOS#readme"[^>]*>[\s\S]*?<\/a>/)
 		expect(link).toBeTruthy()
 		expect(link[0]).toContain(`$t('${firstSteps}')`)
 		expect(link[0]).toMatch(/target="_blank"/)

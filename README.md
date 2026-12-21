@@ -42,9 +42,12 @@ On top of the ReCasaOS dashboard, the ZrinkOS fork adds:
 - **Profile storage** — the choice is saved per account in UserService custom
   storage under the key `profile` (and cached in the browser and Vuex), cleared
   on sign-out. Saving also seeds the default `app_order` for the chosen profile.
-- **ZrinkOS branding and icons** — the welcome screen uses the ZrinkOS mark
+- **ZrinkOS branding and icons** — the welcome and login screens, the brand bar
+  and the contact links use the ZrinkOS mark and name
   (`src/assets/img/logo/zrinkos.svg`), title strings, translations (en/it/fr),
-  `index.html`, `site.webmanifest`, favicons and PWA icons.
+  `index.html`, `site.webmanifest`, favicons and PWA icons. The inherited
+  ReCasaOS funding, Discord and support links were removed from those surfaces.
+  `pnpm build` also copies `LICENSE` and `NOTICE` into the built bundle.
 - **Tests** — `src/profile.spec.js`, `src/store/profile.spec.js` and
   `src/views/Welcome.spec.js` cover the profile logic and welcome flow.
 
