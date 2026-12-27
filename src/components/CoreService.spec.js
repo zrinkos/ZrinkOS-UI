@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-21: expect the ZrinkOS auto-update wording and release-notes link. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -383,9 +384,9 @@ describe('the automatic update notice', () => {
 
 		expect(shown()).toHaveLength(1)
 		const [sentence, link] = shown()[0]
-		expect(sentence.children).toBe('ReCasaOS updated itself to v0.5.8 last night')
+		expect(sentence.children).toBe('ZrinkOS updated itself to v0.5.8 last night')
 		expect(link.children).toBe('Release notes')
-		expect(link.props.href).toBe('https://github.com/ReCasaOS/CasaOS-Install/releases/tag/v0.5.8')
+		expect(link.props.href).toBe('https://github.com/zrinkos/ZrinkOS-Install/releases/tag/v0.5.8')
 		expect(link.props.target).toBe('_blank')
 	})
 

@@ -1,10 +1,11 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS update title. See NOTICE. -->
 <template>
 	<div class="modal-card update-modal touch-targets">
 		<!-- Modal-Card Header Start -->
 		<header class="modal-card-head has-tile">
 			<span class="_tile" aria-hidden="true"><b-icon :custom-class="isUpdating ? 'mdi-spin' : ''" :icon="isUpdating ? 'loading' : 'arrow-up-circle-outline'" /></span>
 			<div class="_text">
-				<h3 class="title is-header">{{ $t('ReCasaOS update') }}</h3>
+				<h3 class="title is-header">{{ $t('ZrinkOS update') }}</h3>
 				<p v-if="currentVersion && !logOnly" class="is-size-7 _has-text-gray">{{ $t('Current version') }} v{{ currentVersion }}</p>
 			</div>
 			<span v-if="isUpdating" class="_chip is-info">{{ $t('In progress') }}</span>

@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS wording. See NOTICE. -->
 <template>
 	<div class="modal-card samba-users-modal">
 		<header class="modal-card-head has-tile">
@@ -11,7 +12,7 @@
 
 		<section class="modal-card-body">
 			<p class="has-text-full-03 is-size-7 mb-3">
-				{{ $t('These accounts exist only for network shares. They are separate from your CasaOS login and cannot be used to sign in.') }}
+				{{ $t('These accounts exist only for network shares. They are separate from your ZrinkOS login and cannot be used to sign in.') }}
 			</p>
 
 			<b-message v-if="error" class="mb-3" size="is-small" type="is-danger">

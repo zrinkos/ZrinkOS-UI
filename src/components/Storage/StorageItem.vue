@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS storage tooltip. See NOTICE. -->
 <template>
 	<div class="storage settings-card p-0 mb-4">
 		<div class="_head">
@@ -12,7 +13,7 @@
 				</p>
 				<p class="is-size-7 _has-text-gray">
 					{{ item.raid ? raidLevel(item.raid.level) : $t('Single Drive Storage') }} · <span class="is-uppercase">{{ item.fsType }}</span>
-					<b-tooltip :label="$t('CasaOS reserves 1% of file space when creating storage in EXT4 format.')" append-to-body>
+					<b-tooltip :label="$t('ZrinkOS reserves 1% of file space when creating storage in EXT4 format.')" append-to-body>
 						<b-icon class="_hint" icon="question-outline" pack="casa" size="is-small" />
 					</b-tooltip>
 					<template v-if="item.diskModel || item.diskPath">

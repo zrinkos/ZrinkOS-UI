@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS wording. See NOTICE. -->
 <template>
 	<div class="modal-card touch-targets">
 		<header class="modal-card-head">
@@ -32,7 +33,7 @@
 					</template>
 				</div>
 				<div v-if="limitsOf(engine).length" class="is-size-7 mt-2" data-engine-limits>
-					<p>{{ $t('What ReCasaOS cannot do with it:') }}</p>
+					<p>{{ $t('What ZrinkOS cannot do with it:') }}</p>
 					<ul class="engine-limits">
 						<li v-for="limit in limitsOf(engine)" :key="limit">
 							{{ $t(limit) }}

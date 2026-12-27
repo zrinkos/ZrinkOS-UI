@@ -60,6 +60,69 @@ Added files, created by ZrinkOS on 2026-12-20:
 - src/store/profile.spec.js
 - src/assets/img/logo/zrinkos.svg (2026-12-21)
 
+Modified files, changed further by ZrinkOS on 2026-12-21 (profile settings row,
+profile defaults for the home layout, settings search and ZrinkOS labels where
+CasaOS was shown):
+- src/assets/lang/ar_SA.json
+- src/assets/lang/be_BY.json
+- src/assets/lang/bg_BG.json
+- src/assets/lang/ca_ES.json
+- src/assets/lang/cs_CZ.json
+- src/assets/lang/de_DE.json
+- src/assets/lang/el_GR.json
+- src/assets/lang/en_US.json
+- src/assets/lang/es_ES.json
+- src/assets/lang/fr_FR.json
+- src/assets/lang/hr_HR.json
+- src/assets/lang/hu_HU.json
+- src/assets/lang/id_ID.json
+- src/assets/lang/it_IT.json
+- src/assets/lang/ja_JP.json
+- src/assets/lang/ko_KR.json
+- src/assets/lang/nl_NL.json
+- src/assets/lang/no_NO.json
+- src/assets/lang/pl_PL.json
+- src/assets/lang/pt_BR.json
+- src/assets/lang/pt_PT.json
+- src/assets/lang/ro_RO.json
+- src/assets/lang/ru_RU.json
+- src/assets/lang/sk_SK.json
+- src/assets/lang/sl_SI.json
+- src/assets/lang/sv_SE.json
+- src/assets/lang/tr_TR.json
+- src/assets/lang/uk_UA.json
+- src/assets/lang/vi_VN.json
+- src/assets/lang/zh_CN.json
+- src/assets/lang/zh_TW.json
+- src/components/Apps/AppSection.vue
+- src/components/CoreService.spec.js
+- src/components/CoreService.vue
+- src/components/Storage/MergeStorages.vue
+- src/components/Storage/StorageCombination.vue
+- src/components/Storage/StorageItem.vue
+- src/components/TopBar.spec.js
+- src/components/TopBar.vue
+- src/components/VirtualMachines/VmDeleteModal.vue
+- src/components/dashboard/HealthStrip.vue
+- src/components/dashboard/HomeLayoutModal.vue
+- src/components/dashboard/homeLayout.js
+- src/components/dashboard/homeLayout.spec.js
+- src/components/filebrowser/shared/SambaUsersModal.vue
+- src/components/filebrowser/sidebar/MountList.vue
+- src/components/logsAndTerminal/TerminalPanel.vue
+- src/components/settings/AppLaunchModal.vue
+- src/components/settings/ContainerEnginesModal.vue
+- src/components/settings/FeedsModal.vue
+- src/components/settings/UpdateCompleteModal.vue
+- src/components/settings/UpdateModal.vue
+- src/components/settings/search.js
+- src/views/Welcome.spec.js
+- src/views/Welcome.vue
+
+Added files, created by ZrinkOS on 2026-12-21:
+- src/components/settings/ProfileRow.spec.js
+- src/components/settings/ProfileRow.vue
+
 The modified text files carry a change notice in their header; the JSON files
 carry a "_zrinkos_notice" entry; binary icon files cannot carry comments and
 are documented here.

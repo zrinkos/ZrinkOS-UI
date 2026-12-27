@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS update-complete copy and link. See NOTICE. -->
 <template>
 	<div class="modal-card update-complete-modal touch-targets">
 		<!-- Modal-Card Header Start -->
@@ -18,7 +19,7 @@
 					<span class="_tile is-plain" aria-hidden="true"><b-icon icon="share-variant-outline" /></span>
 					<div class="_text">
 						<h3 class="_name">{{ $t('Let more friends know') }}</h3>
-						<div class="_hint">{{ $t('Please share to friends who are concerned about family and data privacy to join and use CasaOS.') }}
+						<div class="_hint">{{ $t('Please share to friends who are concerned about family and data privacy to join and use ZrinkOS.') }}
 						</div>
 					</div>
 				</div>
@@ -56,8 +57,8 @@ export default {
 			timer: 0,
 			updateTimer: 0,
 			markdown: ``,
-			githubUrl: `https://github.com/ReCasaOS/CasaOS`,
-			shareTitle: `I'm using CasaOS, a simple, easy-to-use, elegant open-source home cloud system, try it like me.`,
+			githubUrl: `https://github.com/zrinkos/ZrinkOS`,
+			shareTitle: `I'm using ZrinkOS, a simple, easy-to-use, elegant open-source home cloud system, try it like me.`,
 			shareSites: [
 				'facebook',
 				'twitter',

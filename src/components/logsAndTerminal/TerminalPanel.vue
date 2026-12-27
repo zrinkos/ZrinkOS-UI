@@ -1,9 +1,10 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS terminal title. See NOTICE. -->
 <template>
 	<div class="modal-card">
 		<!-- Modal-Card Header Start -->
 		<header class="modal-card-head">
 			<div class="is-flex-grow-1">
-				<h3 class="title is-header">CasaOS</h3>
+				<h3 class="title is-header">ZrinkOS</h3>
 			</div>
 			<b-tooltip label="Download logs" position="is-bottom" size="is-small" type="is-black">
 				<b-icon v-show="showTabName === 'logs'" class="close-button" icon="downloads-outline" pack="casa"

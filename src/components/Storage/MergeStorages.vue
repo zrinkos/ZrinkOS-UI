@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS HD storage name. See NOTICE. -->
 <template>
 	<div :class="{ '_max-width-320': currentStep === 1 || currentStep === 3 || currentStep === 4 }" class="modal-card merge-storages">
 		<header class="modal-card-head has-tile">
@@ -6,7 +7,7 @@
 			<div class="_text">
 				<h3 class="title is-header">{{ $t(title) }}</h3>
 				<p v-if="currentStep === 0" class="is-size-7 _has-text-gray">
-					{{ isPool ? $t('Selected external storage will be merged into CasaOS HD.') : $t('Selected storage will be merged in {folder}.', { folder: mountPoint }) }}
+					{{ isPool ? $t('Selected external storage will be merged into ZrinkOS HD.') : $t('Selected storage will be merged in {folder}.', { folder: mountPoint }) }}
 					<template v-if="isPool">{{ $t('System AppData remains available at /DATA/AppData.') }}</template>
 				</p>
 			</div>

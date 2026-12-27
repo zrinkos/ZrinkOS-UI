@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS wording. See NOTICE. -->
 <template>
 	<div class="modal-card vm-delete">
 		<header class="modal-card-head has-tile b-line">
@@ -24,7 +25,7 @@
 				</p>
 			</section>
 			<p v-else-if="(vm.disks || []).length" class="is-size-7 has-text-full-03">
-				{{ $t('Its disks were not created by CasaOS and are left in place.') }}
+				{{ $t('Its disks were not created by ZrinkOS and are left in place.') }}
 			</p>
 		</section>
 

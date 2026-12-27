@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: profile settings row and ZrinkOS app-launch wording. See NOTICE. -->
 <template>
 	<div class="navbar top-bar is-flex is-align-items-center _fixed-height">
 		<div class="navbar-brand ml-4 _fixed-height">
@@ -265,6 +266,8 @@
 											</div>
 											<!--  Show other Docker container app(s) Switch End  -->
 
+											<ProfileRow :out="settingsRowOut('profile')" />
+
 											<DashboardStyleRow :bar-data="barData" :reads-a-module="readsAModule" :out="settingsRowOut('dashboardStyle')" @save="saveData" />
 
 											<!-- the compact tiles of before rather than the cards, on the beta dashboard -->
@@ -304,7 +307,7 @@
 													</div>
 												</div>
 												<div class="pl-55 ml-1 mt-1 is-size-7 _has-text-gray _is-wrap">
-													{{ $t(!$store.state.appLaunchInIframe ? "Apps open in a new tab" : $store.state.appLaunchInstalledNewTab ? "Installed apps open in a new tab" : "Apps open inside CasaOS") }}
+													{{ $t(!$store.state.appLaunchInIframe ? "Apps open in a new tab" : $store.state.appLaunchInstalledNewTab ? "Installed apps open in a new tab" : "Apps open inside ZrinkOS") }}
 												</div>
 											</div>
 											<!-- App Launching End -->
@@ -1189,6 +1192,7 @@ import { osBadge } from './settings/osSupport'
 import OsSupportModal from './settings/OsSupportModal.vue'
 import { powerRefusal } from './settings/osUpgrade'
 import PortPanel from './settings/PortPanel.vue'
+import ProfileRow from './settings/ProfileRow.vue'
 import RegistriesModal from './settings/RegistriesModal.vue'
 import { focusSettingsReturn, leaveSettings, openFromSettings } from './settings/reopen'
 import { opensSettingsSearch, settingsRowsMatching } from './settings/search'
@@ -1204,6 +1208,7 @@ export default {
 	components: {
 		AccountPanel,
 		DashboardStyleRow,
+		ProfileRow,
 	},
 	mixins: [mixin],
 	props: {

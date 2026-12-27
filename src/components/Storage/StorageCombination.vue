@@ -1,10 +1,11 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS HD storage name. See NOTICE. -->
 <template>
 	<div v-show="showCombination" class="combination settings-card p-0 mb-4 mt-2">
 		<div class="_head">
 			<span class="_tile"><b-icon icon="folder-multiple-outline" /></span>
 			<div class="_text">
 				<p class="is-flex is-align-items-center is-flex-wrap-wrap is-gap-1">
-					<span class="_name">CasaOS HD</span>
+					<span class="_name">ZrinkOS HD</span>
 					<b-tag rounded>{{ $t('Merged') }}</b-tag>
 					<span class="_has-text-gray is-size-7">{{ $t('Storage Sources', { count: storageData.length }) }}</span>
 				</p>

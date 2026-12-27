@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS labels for the system row and the managed-elsewhere group. See NOTICE. -->
 <template>
 	<div class="home-section has-text-left">
 		<!-- System row (beta dashboard): the built-ins first, out of the draggable grid -->
@@ -5,7 +6,7 @@
 			<div class="is-flex is-align-items-center mb-4">
 				<app-section-title-tip id="appTitleSystem"
 					class="is-flex-grow-1 has-text-sub-04"
-					label="Built into CasaOS."
+					label="Built into ZrinkOS."
 					title="System">
 				</app-section-title-tip>
 			</div>
@@ -604,7 +605,7 @@ export default {
 			const groups = groupLegacyApps(this.oldAppList)
 			return [
 				{ id: 'rebuild', items: groups.rebuild, label: 'To be rebuilt.', title: 'Legacy app (To be rebuilt).' },
-				{ id: 'elsewhere', items: groups.managedElsewhere, label: 'Running, but managed outside CasaOS.', title: 'Managed elsewhere.' },
+				{ id: 'elsewhere', items: groups.managedElsewhere, label: 'Running, but managed outside ZrinkOS.', title: 'Managed elsewhere.' },
 				{ id: 'loose', items: groups.loose, label: 'Containers nothing here manages.', title: 'Unmanaged containers.' },
 			]
 		},

@@ -146,19 +146,19 @@ export default {
 					id: 'simple',
 					icon: 'view-dashboard-outline',
 					name: 'Simple',
-					detail: 'Dashboard and app tiles. The classic home server.',
+					detail: 'Dashboard and app tiles, with the App Store first.',
 				},
 				{
 					id: 'pro',
 					icon: 'harddisk',
 					name: 'Pro',
-					detail: 'Storage first: pools, shares and snapshots, with apps alongside.',
+					detail: 'Storage first: the storage card and Files ahead of the rest.',
 				},
 				{
 					id: 'diy',
 					icon: 'wrench-outline',
 					name: 'DIY',
-					detail: 'Start from a config file and pick only the components you want.',
+					detail: 'A blank dashboard: home cards hidden until you turn them on.',
 				},
 			],
 			isSavingProfile: false,
@@ -362,7 +362,7 @@ export default {
 		cursor: pointer;
 		transition: background-color 0.15s, border-color 0.15s;
 
-		& + & {
+		& + .profile-option {
 			margin-top: 0.6rem;
 		}
 

@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-21: profile settings row, ZrinkOS wording and settings row count. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -495,7 +496,7 @@ describe('the automatic update row', () => {
 		'See the log',
 		'Try again',
 		// the notice after an automatic update (CoreService)
-		'ReCasaOS updated itself to {version} last night',
+		'ZrinkOS updated itself to {version} last night',
 		'Release notes',
 		// an image-managed core
 		'Updated with the system',
@@ -1518,8 +1519,8 @@ describe('the settings categories', () => {
 		}
 	})
 
-	it('keeps all 42 rows, each in one category', () => {
-		// the dashboard style row draws its own (DashboardStyleRow.vue)
+	it('keeps all 43 rows, each in one category', () => {
+		// the dashboard style and profile rows draw their own (DashboardStyleRow.vue, ProfileRow.vue)
 		const rows = panel.match(/class="[^"]*\b_row\b[^"]*"/g)
 		expect(rows).toHaveLength(41)
 		expect(panel).toContain('<DashboardStyleRow')
@@ -1591,7 +1592,7 @@ describe('the settings categories', () => {
 			expect(sectionText(category), id).toContain(binding)
 		}
 		// and no row of the panel is left out of the search
-		expect(panel.match(/settingsRowOut\('/g)).toHaveLength(42)
+		expect(panel.match(/settingsRowOut\('/g)).toHaveLength(43)
 	})
 
 	it('shows every category while searching, and no tab as the open one', () => {
