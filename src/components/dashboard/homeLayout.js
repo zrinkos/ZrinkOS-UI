@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-21: profile defaults for the home layout. See NOTICE.
 // Where the cards of the new home go, and in which order: the choice of an account, kept in the list of the widgets (`widgets_config`)
 // that the classic home also reads. An entry there is { name, show } with, only when it is not the card's own place, `zone` (or
 // `size: 'compact'` for an API widget that is a chip in the top bar).
@@ -28,13 +29,26 @@ export function cardRules(name) {
 	return BUILT_IN[name] ?? { name, zone: 'side', zones: String(name).startsWith('custom:') ? ['bar', ...PANEL_ZONES] : PANEL_ZONES }
 }
 
+// The first-boot profile's own layout, used until the account saves a choice of its own: Pro puts the storage card
+// first; DIY hides the home's optional cards until they are turned on in Customize.
+const PRO_ORDER = ['home:storage', ...HOME_CARDS.map(card => card.name).filter(name => name !== 'home:storage')]
+function profileLayout(profile) {
+	if (profile === 'pro')
+		return PRO_ORDER.map(name => ({ name, show: true }))
+	if (profile === 'diy')
+		return HOME_CARDS.map(card => ({ name: card.name, show: Boolean(card.pinned) }))
+	return []
+}
+
 /**
  * The cards named in `names` (the ones the account may read, in the order they have when nothing was chosen) as { name, show, zone },
- * in the order that was saved. A card of the home that the saved list does not name comes first, as it is drawn without a choice;
- * the card of a module or an API widget it does not name goes last. A zone the card may not go to counts as none.
+ * in the order that was saved, or in the order of `profile` while the account has not saved any home card yet. A card of the home
+ * that the saved list does not name comes first, as it is drawn without a choice; the card of a module or an API widget it does not
+ * name goes last. A zone the card may not go to counts as none.
  */
-export function homeLayout(saved, names) {
-	const list = Array.isArray(saved) ? saved.filter(entry => entry && typeof entry.name === 'string') : []
+export function homeLayout(saved, names, profile = 'simple') {
+	const savedList = Array.isArray(saved) ? saved.filter(entry => entry && typeof entry.name === 'string') : []
+	const list = savedList.length ? savedList : profileLayout(profile)
 	const placeOf = name => list.findIndex(entry => entry.name === name)
 	const rank = (name) => {
 		if (placeOf(name) >= 0)

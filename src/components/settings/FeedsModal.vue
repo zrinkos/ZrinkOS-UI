@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS default feed placeholder. See NOTICE. -->
 <template>
 	<div class="modal-card feeds-modal touch-targets">
 		<header class="modal-card-head">
@@ -23,7 +24,7 @@
 						</b-switch>
 					</b-field>
 					<b-field :label="$t('Feeds, one address per line (at most 10)')">
-						<b-input v-model="text" :disabled="saving" data-feeds-text placeholder="https://github.com/ReCasaOS/CasaOS-Install/releases.atom"
+						<b-input v-model="text" :disabled="saving" data-feeds-text placeholder="https://github.com/zrinkos/ZrinkOS-Install/releases.atom"
 							rows="5" type="textarea" />
 					</b-field>
 					<!-- why the box's last read of a feed failed, as the core says it -->

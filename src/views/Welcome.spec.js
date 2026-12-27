@@ -85,9 +85,13 @@ describe('welcome, the first-boot profile', () => {
 		const keys = [
 			text,
 			'You can change this later.',
-			'Dashboard and app tiles. The classic home server.',
-			'Storage first: pools, shares and snapshots, with apps alongside.',
-			'Start from a config file and pick only the components you want.',
+			'Dashboard and app tiles, with the App Store first.',
+			'Storage first: the storage card and Files ahead of the rest.',
+			'A blank dashboard: home cards hidden until you turn them on.',
+			'Profile',
+			'Simple',
+			'Pro',
+			'DIY',
 			'Could not save your profile. Try again.',
 		]
 		for (const key of keys) {

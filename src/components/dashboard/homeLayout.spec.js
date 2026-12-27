@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-21: profile defaults for the home layout. See NOTICE.
 import { describe, expect, it } from 'vitest'
 import { combineWidgetSettings } from '@/components/widgets/widgetOrder'
 import { cardRules, HOME_CARDS, homeLayout, moveInZone, moveToZone, oneViewPerApp, savedLayout, setShown } from './homeLayout'
@@ -16,6 +17,15 @@ describe('the layout of the home, from what was saved', () => {
 				below: [],
 			})
 		}
+	})
+
+	it('puts the storage card first for Pro, hides the home cards for DIY, until a choice is saved', () => {
+		expect(zones(homeLayout([], home, 'pro')).top).toEqual(['home:storage', 'home:cpu', 'home:mem', 'home:net', 'home:gpu', 'home:backup'])
+		const diy = homeLayout([], home, 'diy')
+		expect(diy.filter(card => card.show).map(card => card.name)).toEqual(['home:attention'])
+		// a saved choice wins over the profile
+		const saved = [{ name: 'home:mem', show: false }]
+		expect(zones(homeLayout(saved, home, 'pro')).top).toEqual(['home:cpu', 'home:storage', 'home:net', 'home:gpu', 'home:backup'])
 	})
 
 	it('still shows the graphics card, after the network card, for a saved layout that does not name it', () => {

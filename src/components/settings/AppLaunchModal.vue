@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS wording in the app launching window. See NOTICE. -->
 <template>
 	<div class="modal-card app-launch-modal touch-targets">
 		<header class="modal-card-head has-tile">
@@ -14,7 +15,7 @@
 				<div class="_body pt-3">
 					<b-field class="mb-0">
 						<b-switch v-model="inIframe">
-							{{ $t('Open apps inside CasaOS') }}
+							{{ $t('Open apps inside ZrinkOS') }}
 						</b-switch>
 					</b-field>
 
@@ -31,7 +32,7 @@
 						</b-field>
 
 						<p class="is-size-7 _has-text-gray">
-							{{ $t('Built-in apps such as Files and the App Store still open inside CasaOS.') }}
+							{{ $t('Built-in apps such as Files and the App Store still open inside ZrinkOS.') }}
 						</p>
 					</template>
 				</div>

@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: Reset follows the account profile layout. See NOTICE. -->
 <template>
 	<div class="modal-card home-layout-modal touch-targets">
 		<header class="modal-card-head">
@@ -204,7 +205,7 @@ export default {
 			return this.listed.filter(card => !card.show)
 		},
 		untouched() {
-			return homeLayout([], this.order)
+			return homeLayout([], this.order, this.$store?.state?.profile)
 		},
 		isDefault() {
 			return !Object.values(this.selected).some(Boolean) && isEqual(this.layout, this.untouched)

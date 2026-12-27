@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: pass the account profile to the home layout defaults. See NOTICE. -->
 <template>
 	<div class="health-strip-beta">
 		<!-- The API widgets that were made small: chips in the top bar of the home that holds this strip (`chipsTo`), each read by its own
@@ -494,7 +495,7 @@ export default {
 		},
 		// where each of them is, and in which order: the saved choice, or the home as it always was
 		layout() {
-			return homeLayout(this.savedWidgets, this.available)
+			return homeLayout(this.savedWidgets, this.available, this.$store?.state?.profile)
 		},
 		// the measures of the top row, in their order
 		topKeys() {

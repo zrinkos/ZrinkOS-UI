@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-21: profile settings row, ZrinkOS wording and settings row count. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -498,7 +499,7 @@ describe('the automatic update row', () => {
 		'See the log',
 		'Try again',
 		// the notice after an automatic update (CoreService)
-		'ReCasaOS updated itself to {version} last night',
+		'ZrinkOS updated itself to {version} last night',
 		'Release notes',
 		// an image-managed core
 		'Updated with the system',
@@ -1581,11 +1582,12 @@ describe('the settings categories', () => {
 		}
 	})
 
-	it('keeps all 45 rows, each in one category', () => {
-		// the dashboard style row draws its own (DashboardStyleRow.vue)
+	it('keeps all 46 rows, each in one category') {
+		// the dashboard style and profile rows draw their own (DashboardStyleRow.vue, ProfileRow.vue)
 		const rows = panel.match(/class="[^"]*\b_row\b[^"]*"/g)
 		expect(rows).toHaveLength(44)
 		expect(panel).toContain('<DashboardStyleRow')
+		expect(panel).toContain('<ProfileRow')
 		const perCategory = Object.fromEntries(sections.map(({ id }) => [id, (sectionText(id).match(/class="[^"]*\b_row\b[^"]*"/g) ?? []).length]))
 		expect(perCategory).toEqual({ display: 13, system: 10, storage: 2, docker: 7, accounts: 4, monitoring: 3, updates: 5 })
 	})
@@ -1654,7 +1656,7 @@ describe('the settings categories', () => {
 			expect(sectionText(category), id).toContain(binding)
 		}
 		// and no row of the panel is left out of the search
-		expect(panel.match(/settingsRowOut\('/g)).toHaveLength(45)
+		expect(panel.match(/settingsRowOut\('/g)).toHaveLength(46)
 	})
 
 	it('shows every category while searching, and no tab as the open one', () => {

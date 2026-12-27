@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS auto-update notice and release-notes link. See NOTICE. -->
 <template>
 	<Swiper v-if="!noticesOnly || noticeLength !== 0" v-bind="swiperOptions" @swiper="setSwiper" @slide-change-transition-start="$messageBus('youshouldknow_slide')">
 		<SwiperSlide v-for="(noticeCard, key) in noticesData" :key="key" :class="{ _singleWidth: showFullCard }">
@@ -200,9 +201,9 @@ export default {
 				queue: false,
 				ariaCloseLabel: this.$t('Close'),
 				message: [
-					h('p', this.$t('ReCasaOS updated itself to {version} last night', { version: last.version })),
+					h('p', this.$t('ZrinkOS updated itself to {version} last night', { version: last.version })),
 					h('a', {
-						href: `https://github.com/ReCasaOS/CasaOS-Install/releases/tag/${encodeURIComponent(last.version)}`,
+						href: `https://github.com/zrinkos/ZrinkOS-Install/releases/tag/${encodeURIComponent(last.version)}`,
 						target: '_blank',
 						rel: 'noopener noreferrer',
 					}, this.$t('Release notes')),
