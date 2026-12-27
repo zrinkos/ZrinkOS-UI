@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-27: use the ZrinkOS storage wording key after the label rename. See NOTICE. -->
 <template>
 	<div class="mb-5 mt-2 pri-border">
 		<div :class="false" class="is-flex mb-4 mt-4 ml-6">
@@ -15,7 +16,7 @@
 
 							<p class="has-text-left is-size-7 has-text-grey-light	">{{ $t('Single Drive Storage') }}, <span
 								class="is-uppercase">{{ item.fsType }}</span>
-								<b-tooltip :label="$t('CasaOS reserves 1% of file space when creating storage in EXT4 format.')"
+								<b-tooltip :label="$t('ZrinkOS reserves 1% of file space when creating storage in EXT4 format.')"
 									append-to-body>
 									<b-icon class="mr-2 " icon="question-outline" pack="casa" size="is-small"></b-icon>
 								</b-tooltip>
