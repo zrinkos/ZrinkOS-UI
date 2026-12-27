@@ -125,6 +125,16 @@ export function rememberAccount(user, storage) {
 	if (index >= 0) {
 		list[index] = merged
 	} else {
+		// at capacity, make room for the account just used by dropping the least recently used one
+		if (list.length >= MAX_ACCOUNTS) {
+			let oldest = 0
+			for (let i = 1; i < list.length; i++) {
+				if (list[i].lastUsed < list[oldest].lastUsed) {
+					oldest = i
+				}
+			}
+			list.splice(oldest, 1)
+		}
 		list.push(merged)
 	}
 	write(storage, list)

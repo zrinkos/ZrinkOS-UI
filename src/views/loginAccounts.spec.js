@@ -89,12 +89,23 @@ describe('the accounts the login page offers', () => {
 		expect(lastUsedAccount(broken)).toBeNull()
 	})
 
-	it('keeps at most fifty accounts', () => {
+	it('keeps at most fifty accounts, the newest included', () => {
 		for (let id = 1; id <= 60; id++) {
 			rememberAccount({ id, username: `user${id}` })
 		}
-		expect(knownAccounts()).toHaveLength(50)
-		expect(knownAccounts()[0].id).toBe(1)
+		const accounts = knownAccounts()
+		expect(accounts).toHaveLength(50)
+		expect(accounts.map(a => a.id)).toEqual(Array.from({ length: 50 }, (_, i) => i + 11))
+		expect(accounts[accounts.length - 1].username).toBe('user60')
+
+		// using an older account keeps it, and the next new one still makes room for itself
+		rememberAccount({ id: 11, username: 'user11' })
+		rememberAccount({ id: 61, username: 'user61' })
+		const ids = knownAccounts().map(a => a.id)
+		expect(ids).toHaveLength(50)
+		expect(ids).toContain(11)
+		expect(ids).toContain(61)
+		expect(ids).not.toContain(12)
 	})
 })
 
