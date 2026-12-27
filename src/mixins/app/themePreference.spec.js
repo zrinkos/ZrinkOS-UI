@@ -281,9 +281,38 @@ describe('the look of Desktop mode', () => {
 		}
 	})
 
+	it('follows a theme chosen in another tab, on a home too', () => {
+		const root = { dataset: {} }
+		const entries = { theme: 'light' }
+		const window = new EventTarget()
+		vi.stubGlobal('window', window)
+		vi.stubGlobal('localStorage', fakeStorage(entries))
+		vi.stubGlobal('document', { documentElement: root, querySelector: () => null })
+		try {
+			let home = true
+			followDesk(() => home)
+			const changed = key => window.dispatchEvent(Object.assign(new Event('storage'), { key }))
+			entries.theme = 'dark'
+			changed('theme')
+			expect(root.dataset).toEqual({ theme: 'dark' })
+			delete entries.theme
+			changed('theme')
+			expect(root.dataset).toEqual({ theme: 'light' })
+			entries.theme = 'dark'
+			changed(null)
+			expect(root.dataset).toEqual({ theme: 'dark' })
+			home = false
+			delete entries.theme
+			changed('theme')
+			expect(root.dataset).toEqual({ theme: 'light' })
+		} finally {
+			vi.unstubAllGlobals()
+		}
+	})
+
 	// the same rules are written twice: in the page for the first paint, and here
 	it.each([{}, { theme: 'dark' }, { theme: 'dark', [DESK_KEY]: 'daylight' }, { theme: 'light', [DESK_KEY]: 'aurora' }, { [DESK_KEY]: 'dusk' }, { [DESK_KEY]: 'daylight+contrast' }, { theme: 'dark', [DESK_KEY]: 'blue' }])('paints the first time as it does after: %j', (entries) => {
-		const script = readFileSync('index.html', 'utf8').match(/<script>\s*(try \{\s*var theme[\s\S]*?)<\/script>/)[1]
+		const script = readFileSync('index.html', 'utf8').match(/<script>\s*(try \{[\s\S]*?var theme[\s\S]*?)<\/script>/)[1]
 		const first = { root: { dataset: {} }, meta: { content: '' } }
 		runInNewContext(script, { localStorage: fakeStorage(entries), matchMedia: fakeMatchMedia(false), document: { documentElement: first.root, querySelector: () => first.meta } })
 		const then = dressed(entries)
@@ -293,5 +322,19 @@ describe('the look of Desktop mode', () => {
 		else
 			applyThemePreference(readThemePreference(then.storage), then)
 		expect(first).toEqual({ root: then.root, meta: then.meta })
+	})
+
+	it('keeps following the OS on the first paint when storage is blocked', () => {
+		const script = readFileSync('index.html', 'utf8').match(/<script>\s*(try \{[\s\S]*?var theme[\s\S]*?)<\/script>/)[1]
+		for (const [osDark, expected] of [[true, 'dark'], [false, 'light']]) {
+			const first = { root: { dataset: {} }, meta: { content: '' } }
+			runInNewContext(script, {
+				localStorage: throwingStorage,
+				matchMedia: fakeMatchMedia(osDark),
+				document: { documentElement: first.root, querySelector: () => first.meta },
+			})
+			expect(first.root.dataset).toEqual({ theme: expected })
+			expect(first.meta.content).toBe(expected === 'dark' ? '#1f2023' : '#ffffff')
+		}
 	})
 })

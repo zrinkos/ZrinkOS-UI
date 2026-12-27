@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Modified by ZrinkOS on 2026-12-21: profile settings row, ZrinkOS wording and settings row count. See NOTICE.
+// Modified by ZrinkOS on 2026-12-21 and 2026-12-27: profile settings row, ZrinkOS wording, settings row count and appearance kept in step across tabs. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -1646,5 +1646,22 @@ describe('what Desktop mode asks of the bar it covers', () => {
 			await TopBar.methods.openUpdate.call(vm)
 			expect(vm.showUpdateModal).toHaveBeenCalledTimes(found?.need_update ? 1 : 0)
 		}
+	})
+})
+
+describe('the appearance select across tabs', () => {
+	it('follows a theme chosen in another tab, and listens while mounted', () => {
+		localStorage.setItem('theme', 'dark')
+		const vm = { theme: 'light' }
+		TopBar.methods.onThemeStorage.call(vm, { key: 'theme' })
+		expect(vm.theme).toBe('dark')
+		vm.theme = 'light'
+		TopBar.methods.onThemeStorage.call(vm, { key: 'something-else' })
+		expect(vm.theme).toBe('light')
+		localStorage.clear()
+		TopBar.methods.onThemeStorage.call(vm, { key: null })
+		expect(vm.theme).toBe('system')
+		expect(source).toMatch(/addEventListener\('storage', this\.onThemeStorage\)/)
+		expect(source).toMatch(/removeEventListener\('storage', this\.onThemeStorage\)/)
 	})
 })

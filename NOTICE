@@ -141,6 +141,25 @@ Added files, created by ZrinkOS on 2026-12-27:
 - src/components/account/LoginAccounts.spec.js
 - src/views/loginAccounts.js
 - src/views/loginAccounts.spec.js
+- src/store/state.spec.js
+
+Modified files, changed further by ZrinkOS on 2026-12-27 (code review fixes:
+theme first paint with blocked storage and appearance kept in step across tabs;
+newest account kept when the login chooser is full; startup survives damaged or
+blocked browser storage; ZrinkOS storage wording key):
+- index.html
+- src/components/Apps/AppsInstallationLocation.vue
+- src/components/TopBar.spec.js
+- src/components/TopBar.vue
+- src/components/dashboard/netInterface.js
+- src/mixins/app/appLaunchPreference.js
+- src/mixins/app/appLaunchPreference.spec.js
+- src/mixins/app/themePreference.js
+- src/mixins/app/themePreference.spec.js
+- src/store/state.js
+- src/views/loginAccounts.js
+- src/views/loginAccounts.spec.js
+- this NOTICE file (2026-12-27)
 
 The modified text files carry a change notice in their header; the JSON files
 carry a "_zrinkos_notice" entry; binary icon files cannot carry comments and

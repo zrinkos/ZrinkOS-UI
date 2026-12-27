@@ -174,6 +174,10 @@ export function setDesk(look, contrast = false, env) {
  */
 export function followDesk(onHome = () => false) {
 	window.addEventListener('storage', (event) => {
+		// another tab chose a theme: this one follows, on a home too (a desktop look still decides there)
+		if (event.key === THEME_KEY || event.key === null) {
+			applyThemePreference(readThemePreference())
+		}
 		// null: the whole storage was cleared
 		if ((event.key === DESK_KEY || event.key === null) && !onHome()) {
 			wear(readDesk())
