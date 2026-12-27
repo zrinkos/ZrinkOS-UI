@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-27: a browser that blocks storage falls back to the default app launching preference. See NOTICE.
 export const APP_LAUNCH_IFRAME_KEY = 'appLaunchInIframe'
 export const APP_LAUNCH_EXCEPTIONS_KEY = 'appLaunchExceptions'
 export const APP_LAUNCH_INSTALLED_NEW_TAB_KEY = 'appLaunchInstalledNewTab'
@@ -83,31 +84,37 @@ export function builtinOpensInNewTab(launchId, state) {
  */
 export function readAppLaunchPreference(storage) {
 	const store = storage || (typeof localStorage === 'undefined' ? null : localStorage)
+	const defaults = { inIframe: true, exceptions: [...DEFAULT_APP_LAUNCH_EXCEPTIONS], installedInNewTab: false }
 
 	if (!store) {
-		return { inIframe: true, exceptions: [...DEFAULT_APP_LAUNCH_EXCEPTIONS], installedInNewTab: false }
+		return defaults
 	}
-
-	const stored = store.getItem(APP_LAUNCH_IFRAME_KEY)
-	let exceptions = [...DEFAULT_APP_LAUNCH_EXCEPTIONS]
 
 	try {
-		const raw = store.getItem(APP_LAUNCH_EXCEPTIONS_KEY)
-		if (raw) {
-			const parsed = JSON.parse(raw)
-			if (Array.isArray(parsed)) {
-				exceptions = parsed
+		const stored = store.getItem(APP_LAUNCH_IFRAME_KEY)
+		let exceptions = [...DEFAULT_APP_LAUNCH_EXCEPTIONS]
+
+		try {
+			const raw = store.getItem(APP_LAUNCH_EXCEPTIONS_KEY)
+			if (raw) {
+				const parsed = JSON.parse(raw)
+				if (Array.isArray(parsed)) {
+					exceptions = parsed
+				}
 			}
+		} catch {
+			// A corrupted entry falls back to the defaults rather than breaking every
+			// app launch on the dashboard.
+		}
+
+		return {
+			inIframe: stored === null ? true : stored === 'true',
+			exceptions,
+			installedInNewTab: store.getItem(APP_LAUNCH_INSTALLED_NEW_TAB_KEY) === 'true',
 		}
 	} catch {
-		// A corrupted entry falls back to the defaults rather than breaking every
-		// app launch on the dashboard.
-	}
-
-	return {
-		inIframe: stored === null ? true : stored === 'true',
-		exceptions,
-		installedInNewTab: store.getItem(APP_LAUNCH_INSTALLED_NEW_TAB_KEY) === 'true',
+		// Blocked storage: the defaults hold for this page load.
+		return defaults
 	}
 }
 
