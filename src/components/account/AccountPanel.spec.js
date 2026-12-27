@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-27: expect the account's name and avatar to be remembered for the login chooser. See NOTICE.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import AccountPanel from '@/components/account/AccountPanel.vue'
+import { knownAccounts } from '@/views/loginAccounts'
 
 vi.mock('@/assets/lang', () => ({ default: { en_us: {} } }))
 
@@ -125,6 +127,60 @@ describe('renaming the account', () => {
 		expect(ctx.user).toBe(full) // the field edits the account as read
 		expect(ctx.goto).toHaveBeenCalledWith(1)
 		expect(ctx.isLoading).toBe(false)
+	})
+})
+
+// The login page offers this browser's accounts; the panel keeps the chooser's
+// copy of the account in step with a rename and a new picture.
+describe('remembering the account for the login chooser', () => {
+	beforeEach(() => localStorage.clear())
+
+	it('remembers the new name read after a rename', async () => {
+		const full = { id: 1, username: 'owner', avatar: '/var/lib/casaos/1/avatar.png', updated_at: 't1' }
+		const ctx = {
+			$api: { users: {
+				setUserInfo: vi.fn(() => Promise.resolve({ data: { success: 200, data: { id: 1, username: 'owner' } } })),
+				getUserInfo: vi.fn(() => Promise.resolve({ data: { success: 200, data: full } })),
+			} },
+			$store: { state: { user: { id: 1, username: 'owner' } }, commit: vi.fn() },
+			user: { id: 1, username: 'owner' },
+			goto: vi.fn(),
+			isLoading: false,
+			refreshUser: AccountPanel.methods.refreshUser,
+		}
+		localStorage.setItem('access_token', 'a1')
+
+		await AccountPanel.methods.saveUser.call(ctx)
+
+		expect(knownAccounts()).toEqual([
+			expect.objectContaining({ id: 1, username: 'owner', avatar: '/var/lib/casaos/1/avatar.png' }),
+		])
+	})
+
+	it('remembers a new picture with a fresh stamp so the old one is not shown again', async () => {
+		const ctx = {
+			$api: { users: {
+				saveAvatar: vi.fn(() => Promise.resolve({
+					data: { success: 200, data: { id: 1, username: 'root', avatar: '/var/lib/casaos/1/avatar.png', updated_at: 't2' } },
+				})),
+			} },
+			$store: { state: { user: { id: 1, username: 'root', avatar: '/var/lib/casaos/1/avatar.png', updated_at: 't1' } } },
+			user: { id: 1, username: 'root' },
+			result: { canvas: { toDataURL: () => 'data:image/png;base64,abc' } },
+			$buefy: { toast: { open: vi.fn() } },
+			$t: key => key,
+			isLoading: true,
+			state: 4,
+		}
+		AccountPanel.methods.saveAvatar.call(ctx)
+		await vi.waitFor(() => expect(ctx.$buefy.toast.open).toHaveBeenCalled())
+
+		const [account] = knownAccounts()
+		expect(account).toMatchObject({ id: 1, username: 'root', avatar: '/var/lib/casaos/1/avatar.png' })
+		expect(account.updated_at).not.toBe('t1')
+		expect(account.updated_at).toBeTruthy()
+		expect(ctx.isLoading).toBe(false)
+		expect(ctx.state).toBe(1)
 	})
 })
 

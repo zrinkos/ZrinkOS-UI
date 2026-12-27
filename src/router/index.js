@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-27: remember the signed-in account for the login chooser on logout. See NOTICE.
 /*
  * @LastEditors: zhanghengxin ezreal.zhang@icewhale.org
  * @LastEditTime: 2022/12/1 下午8:21
@@ -12,6 +13,7 @@ import { forgetKey, LOGIN_PORT_KEY, LOGIN_USER_KEY } from '@/components/logsAndT
 import { forgetDesktop } from '@/desktop/forget'
 import api from '@/service/api'
 import store from '@/store'
+import { rememberAccount } from '@/views/loginAccounts'
 import { loginStyleOf } from '@/views/loginStyle'
 import route from './route.js'
 
@@ -80,6 +82,15 @@ router.beforeEach(async (to, from, next) => {
 	// Before any await: a refused refresh sends the signed-out login page here (logout() in service.js),
 	// and forgetting the tokens after needInit() forgot a sign-in that landed while it was on its way.
 	if (to.path === '/logout') {
+		// keep the account the session held in the browser's login chooser before the session is forgotten
+		try {
+			const signedIn = JSON.parse(localStorage.getItem('user') || 'null')
+			if (signedIn) {
+				rememberAccount(signedIn)
+			}
+		} catch {
+			// a damaged row is no account to remember
+		}
 		forgetTokens()
 		store.commit('CLEAR_USER')
 		localStorage.removeItem('wallpaper')

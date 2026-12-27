@@ -123,6 +123,25 @@ Added files, created by ZrinkOS on 2026-12-21:
 - src/components/settings/ProfileRow.spec.js
 - src/components/settings/ProfileRow.vue
 
+Modified files, changed further by ZrinkOS on 2026-12-27 (login account chooser
+with each account's own avatar, remembered after sign-out):
+- src/components/account/AccountPanel.vue
+- src/components/account/AccountPanel.spec.js
+- src/components/settings/AccountsModal.vue
+- src/components/settings/AccountsModal.spec.js
+- src/router/index.js
+- src/router/index.spec.js
+- src/views/Login.vue
+- src/views/Login.spec.js
+- src/views/Welcome.vue
+- this NOTICE file (2026-12-27)
+
+Added files, created by ZrinkOS on 2026-12-27:
+- src/components/account/LoginAccounts.vue
+- src/components/account/LoginAccounts.spec.js
+- src/views/loginAccounts.js
+- src/views/loginAccounts.spec.js
+
 The modified text files carry a change notice in their header; the JSON files
 carry a "_zrinkos_notice" entry; binary icon files cannot carry comments and
 are documented here.

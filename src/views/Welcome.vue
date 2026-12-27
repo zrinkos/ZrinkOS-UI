@@ -7,7 +7,7 @@
   * Copyright (c) 2022 by IceWhale, All Rights Reserved.
   -->
 
-<!-- Modified by ZrinkOS on 2026-12-20 and 2026-12-21: ZrinkOS branding, the first-boot profile step and the ZrinkOS first-steps link. See NOTICE. -->
+<!-- Modified by ZrinkOS on 2026-12-20, 2026-12-21 and 2026-12-27: ZrinkOS branding, the first-boot profile step, the ZrinkOS first-steps link and remembering the first account for the login chooser. See NOTICE. -->
 
 <template>
 	<div id="login-page" class="is-flex is-justify-content-center is-align-items-center">
@@ -121,6 +121,7 @@ import { markRaw } from 'vue'
 import doneAnimation from '@/assets/ani/done.json'
 import smoothReflow from '@/mixins/smoothReflow'
 import { saveAccountProfile } from '@/profile'
+import { rememberAccount } from '@/views/loginAccounts'
 
 export default {
 
@@ -263,6 +264,7 @@ export default {
 				localStorage.setItem('refresh_token', userRes.data.data.token.refresh_token)
 				localStorage.setItem('expires_at', userRes.data.data.token.expires_at)
 				localStorage.setItem('user', JSON.stringify(userRes.data.data.user))
+				rememberAccount(userRes.data.data.user)
 
 				this.$store.commit('SET_NEED_INITIALIZATION', false)
 				this.$store.commit('SET_INIT_KEY', '')

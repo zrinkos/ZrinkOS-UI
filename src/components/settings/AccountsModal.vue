@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-27: remember accounts for the login chooser. See NOTICE. -->
 <template>
 	<div class="modal-card accounts-modal touch-targets">
 		<header class="modal-card-head has-tile">
@@ -164,6 +165,7 @@ import MemberFoldersModal from '@/components/filebrowser/shared/MemberFoldersMod
 import PathPicker from '@/components/VirtualMachines/PathPicker.vue'
 import { createAccount, deleteAccount, listAccounts, setFolders, setRights } from '@/service/accounts'
 import { forgetApp, listOrphans } from '@/service/visibility'
+import { forgetAccount, syncAccounts } from '@/views/loginAccounts'
 
 // the names Samba takes for a share account, as the core checks them
 const SHARE_NAME = /^[a-z_][a-z0-9_-]{0,30}$/
@@ -239,6 +241,8 @@ export default {
 				const accounts = (await listAccounts()).data.data || []
 				if (ticket === this.refreshTicket) {
 					this.accounts = accounts
+					// the login page can offer every account, the second one included, after sign-out
+					syncAccounts(accounts)
 				}
 			} catch (e) {
 				if (ticket === this.refreshTicket) {
@@ -491,6 +495,7 @@ export default {
 					this.error = ''
 					try {
 						await deleteAccount(account.id)
+						forgetAccount(account.id)
 					} catch (e) {
 						this.error = this.reason(e, this.$t('The account could not be deleted'))
 					}
