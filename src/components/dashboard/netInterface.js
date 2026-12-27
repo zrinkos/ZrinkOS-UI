@@ -1,10 +1,15 @@
+// Modified by ZrinkOS on 2026-12-27: a browser that blocks storage reads no card instead of failing at startup. See NOTICE.
 // The network card the dashboard follows (CasaOS#291): '' is Automatic, else a card's name. The account's copy is on the box
 // (UserService custom storage), localStorage the copy read before the box answers.
 export const NET_INTERFACE_KEY = 'networkInterface'
 export const NET_INTERFACE_SERVER_KEY = 'network_interface'
 
 export function readNetInterface() {
-	return (typeof localStorage === 'undefined' ? '' : localStorage.getItem(NET_INTERFACE_KEY)) || ''
+	try {
+		return (typeof localStorage === 'undefined' ? '' : localStorage.getItem(NET_INTERFACE_KEY)) || ''
+	} catch {
+		return ''
+	}
 }
 
 // Buefy's menu items are anchors with no href, which Enter and Space do not click.
@@ -41,14 +46,18 @@ export async function loadAccountNetInterface(api, store) {
 
 // The pick of before was an index in the list, kept by this browser (`networkId`): read once, as the name it points at, and dropped.
 export function migrateNetPick(store, list) {
-	const old = localStorage.getItem('networkId')
-	if (old === null || !list?.length) {
-		return
-	}
-	localStorage.removeItem('networkId')
-	const name = old === '' ? undefined : list[Number(old)]?.name
-	// a choice kept by name since, this browser's or the account's, wins
-	if (name && localStorage.getItem(NET_INTERFACE_KEY) === null) {
-		store.commit('SET_NETWORK_INTERFACE', name)
+	try {
+		const old = localStorage.getItem('networkId')
+		if (old === null || !list?.length) {
+			return
+		}
+		localStorage.removeItem('networkId')
+		const name = old === '' ? undefined : list[Number(old)]?.name
+		// a choice kept by name since, this browser's or the account's, wins
+		if (name && localStorage.getItem(NET_INTERFACE_KEY) === null) {
+			store.commit('SET_NETWORK_INTERFACE', name)
+		}
+	} catch {
+		// a browser that refuses its storage keeps no old choice to migrate
 	}
 }

@@ -1,4 +1,4 @@
-// Modified by ZrinkOS on 2026-12-20: profile state, read from the browser cache. See NOTICE.
+// Modified by ZrinkOS on 2026-12-20 and 2026-12-27: profile state, read from the browser cache; damaged or blocked browser storage no longer crashes startup. See NOTICE.
 import { readNetInterface } from '@/components/dashboard/netInterface'
 import { getDefaultWallpaperPath } from '@/components/wallpaper/wallpaperUtils'
 import { desktopSceneKey } from '@/desktop/forget'
@@ -21,7 +21,24 @@ function storedUser() {
 // The username, when this browser last saw that account on Desktop mode's scene (SET_DESKTOP_SCENE)
 function storedDesktopScene() {
 	const { username } = storedUser()
-	return username && localStorage.getItem(desktopSceneKey(username)) ? username : ''
+	if (!username) {
+		return ''
+	}
+	try {
+		return localStorage.getItem(desktopSceneKey(username)) ? username : ''
+	} catch {
+		return ''
+	}
+}
+
+// The network shares this browser last saved: anything unreadable or not a list is none
+function storedNetworkStorage() {
+	try {
+		const parsed = JSON.parse(localStorage.getItem('networkStorage'))
+		return Array.isArray(parsed) ? parsed : []
+	} catch {
+		return []
+	}
 }
 
 export const FILE_SORT_STORAGE_KEY = 'casaos-filebrowser-sort'
@@ -107,7 +124,7 @@ const state = {
 	},
 
 	// Samba and nfs data
-	networkStorage: (typeof localStorage !== 'undefined' && JSON.parse(localStorage.getItem('networkStorage'))) || [],
+	networkStorage: storedNetworkStorage(),
 
 	// shortcut data
 	shortcutData: [],

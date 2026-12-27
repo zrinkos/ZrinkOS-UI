@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-27: blocked browser storage falls back to the defaults. See NOTICE.
 import { describe, expect, it, vi } from 'vitest'
 import {
 	builtinOpensInNewTab,
@@ -105,6 +106,19 @@ describe('readAppLaunchPreference', () => {
 		const preference = readAppLaunchPreference(fakeStorage({ appLaunchExceptions: '{"a":1}' }))
 
 		expect(preference.exceptions).toEqual(DEFAULT_APP_LAUNCH_EXCEPTIONS)
+	})
+
+	it('falls back to the defaults when the browser blocks storage', () => {
+		const denied = {
+			getItem: () => {
+				throw new Error('blocked')
+			},
+		}
+		expect(readAppLaunchPreference(denied)).toEqual({
+			inIframe: true,
+			exceptions: DEFAULT_APP_LAUNCH_EXCEPTIONS,
+			installedInNewTab: false,
+		})
 	})
 })
 
