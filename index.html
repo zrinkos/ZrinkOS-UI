@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Modified by ZrinkOS on 2026-12-20: ZrinkOS title, language and browser shell; browser icons updated 2026-12-21. See NOTICE. -->
+<!-- Modified by ZrinkOS on 2026-12-20 and 2026-12-27: ZrinkOS title, language and browser shell; browser icons updated 2026-12-21; first-paint theme still follows the OS when storage is blocked. See NOTICE. -->
 <!-- data-theme is the theme switch: Bulma 1 only follows the OS on its own
      through an unguarded @media (prefers-color-scheme: dark) block, so the
      attribute always carries a concrete value. "light" here is the no-JS
@@ -25,12 +25,23 @@
 	     decides instead (CasaOS#342). -->
 	<script>
 		try {
-			var theme = localStorage.getItem('theme')
-			theme = theme === 'light' || theme === 'dark'
-				? theme
-				: (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+			// each storage read is guarded on its own: a browser that blocks storage still follows the OS
+			var theme = null
+			try {
+				theme = localStorage.getItem('theme')
+			} catch (e) {}
+			if (theme !== 'light' && theme !== 'dark') {
+				var osDark = false
+				try {
+					osDark = matchMedia('(prefers-color-scheme: dark)').matches
+				} catch (e) {}
+				theme = osDark ? 'dark' : 'light'
+			}
 			var colour = theme === 'dark' ? '#1f2023' : '#ffffff'
-			var desk = (localStorage.getItem('recasaos.desktop.skin') || '').split('+')
+			var desk = []
+			try {
+				desk = (localStorage.getItem('recasaos.desktop.skin') || '').split('+')
+			} catch (e) {}
 			var look = { aurora: ['dark', '#091222'], dusk: ['dark', '#181b2e'], daylight: ['light', '#ffffff'] }[desk[0]]
 			if (look) {
 				if (desk[1] === 'contrast') {

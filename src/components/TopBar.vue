@@ -1,4 +1,4 @@
-<!-- Modified by ZrinkOS on 2026-12-21: profile settings row and ZrinkOS app-launch wording. See NOTICE. -->
+<!-- Modified by ZrinkOS on 2026-12-21 and 2026-12-27: profile settings row, ZrinkOS app-launch wording and appearance kept in step across tabs. See NOTICE. -->
 <template>
 	<div class="navbar top-bar is-flex is-align-items-center _fixed-height">
 		<div class="navbar-brand ml-4 _fixed-height">
@@ -1215,7 +1215,7 @@ import { defineAsyncComponent } from 'vue'
 import messages from '@/assets/lang'
 import { currentToken, keepUser, signedInAs } from '@/desktop/signedIn'
 import events from '@/events/events'
-import { readThemePreference, setThemePreference } from '@/mixins/app/themePreference'
+import { readThemePreference, setThemePreference, THEME_KEY } from '@/mixins/app/themePreference'
 import { mixin } from '@/mixins/mixin'
 import { knownLanguage } from '@/plugins/language'
 import { listMonitors } from '@/service/monitors'
@@ -1515,6 +1515,9 @@ export default {
 	},
 	mounted() {
 		this.getUserInfo()
+		if (this.onThemeStorage) {
+			window.addEventListener('storage', this.onThemeStorage)
+		}
 		// what a `user` session never asks: the box's own settings and state
 		this.getLogs()
 		if (this.canWrite) {
@@ -1529,6 +1532,9 @@ export default {
 		this.$EventBus.$on('casaUI:openUpdate', this.openUpdate)
 	},
 	beforeUnmount() {
+		if (this.onThemeStorage) {
+			window.removeEventListener('storage', this.onThemeStorage)
+		}
 		this.$EventBus.$off(events.TELEMETRY_CHANGED, this.onTelemetryChanged)
 		this.$EventBus.$off('casaUI:openSettings', this.toggleSettings)
 		this.$EventBus.$off('casaUI:openBackups', this.showBackupDestinations)
@@ -1708,6 +1714,13 @@ export default {
 		 **************************************************/
 		setThemePreference(value) {
 			setThemePreference(value)
+		},
+
+		// another tab changed the appearance: the select shows the stored choice
+		onThemeStorage(event) {
+			if (event.key === THEME_KEY || event.key === null) {
+				this.theme = readThemePreference()
+			}
 		},
 
 		/*************************************************

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Modified by ZrinkOS on 2026-12-21: profile settings row, ZrinkOS wording and settings row count. See NOTICE.
+// Modified by ZrinkOS on 2026-12-21 and 2026-12-27: profile settings row, ZrinkOS wording, settings row count and appearance kept in step across tabs. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -1718,5 +1718,22 @@ describe('closing the Settings menu on a phone (CasaOS#420)', () => {
 		expect(source).toMatch(/<button :aria-label="\$t\('Close'\)" class="close-button _settings-close" type="button" @click="\$refs\.settingsDrop\.toggle\(\)">/)
 		expect(source).toMatch(/\._settings-close\.close-button \{\s*display: none;/)
 		expect(source).toMatch(/\._settings-head \._settings-close \{\s*display: flex;/)
+	})
+})
+
+describe('the appearance select across tabs', () => {
+	it('follows a theme chosen in another tab, and listens while mounted', () => {
+		localStorage.setItem('theme', 'dark')
+		const vm = { theme: 'light' }
+		TopBar.methods.onThemeStorage.call(vm, { key: 'theme' })
+		expect(vm.theme).toBe('dark')
+		vm.theme = 'light'
+		TopBar.methods.onThemeStorage.call(vm, { key: 'something-else' })
+		expect(vm.theme).toBe('light')
+		localStorage.clear()
+		TopBar.methods.onThemeStorage.call(vm, { key: null })
+		expect(vm.theme).toBe('system')
+		expect(source).toMatch(/addEventListener\('storage', this\.onThemeStorage\)/)
+		expect(source).toMatch(/removeEventListener\('storage', this\.onThemeStorage\)/)
 	})
 })
