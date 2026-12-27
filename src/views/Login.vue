@@ -1,4 +1,4 @@
-<!-- Modified by ZrinkOS on 2026-12-21: ZrinkOS mark and greeting. See NOTICE. -->
+<!-- Modified by ZrinkOS on 2026-12-21 and 2026-12-27: ZrinkOS mark and greeting, account chooser with each account's own avatar. See NOTICE. -->
 <template>
 	<!-- The new login page (beta, opt-in in the settings menu): one card over the
 		wallpaper, the greeting top left, the logo on the right, the form at the
@@ -19,6 +19,10 @@
 					class="login-error" role="alert" type="is-danger">
 					{{ message }}
 				</b-notification>
+
+				<LoginAccounts v-if="accounts.length && !preAuth && !newCodes" class="login-account-picker"
+					:accounts="accounts" :selected="selectedAccount ? selectedAccount.username : ''"
+					@select="selectAccount" />
 
 				<div v-if="newCodes" class="login-new-codes">
 					<p class="login-hint mb-3">{{ $t('That was your last recovery code: here are 8 new ones. They are shown once: save them before you go on.') }}</p>
@@ -76,9 +80,13 @@
 
 	<div v-else id="login-page" class="is-flex is-justify-content-center is-align-items-center ">
 		<div v-if="!isLoading" class="login-panel step4">
-			<div class="is-flex is-justify-content-center pb-3 ">
+			<div v-if="accounts.length && !preAuth && !newCodes" class="login-account-picker">
+				<LoginAccounts :accounts="accounts" :selected="selectedAccount ? selectedAccount.username : ''"
+					@select="selectAccount" />
+			</div>
+			<div v-else class="is-flex is-justify-content-center pb-3 ">
 				<div class="has-text-centered">
-					<b-image :src-fallback="$asset('/img/account/default-avatar.svg')" src="/v1/users/image?path=/var/lib/casaos/1/avatar.png" class="is-128x128" rounded></b-image>
+					<b-image :src="currentAvatar" :src-fallback="$asset('/img/account/default-avatar.svg')" class="is-128x128" rounded></b-image>
 				</div>
 
 			</div>
@@ -135,11 +143,13 @@
 
 <script>
 import { Field as VeeField, Form as VeeForm } from 'vee-validate'
+import LoginAccounts from '@/components/account/LoginAccounts.vue'
 import RecoveryCodesList from '@/components/account/RecoveryCodesList.vue'
 import { learnGround } from '@/desktop/ground'
 import { afterLogin } from '@/router/afterLogin'
 import { getPasskey, isBrowserError, isCancel, passkeyUnavailable } from '@/service/passkey'
 import { getUser, startSession } from '@/service/session'
+import { avatarUrl, knownAccounts, lastUsedAccount, rememberAccount } from '@/views/loginAccounts'
 
 // what the box says about an address it refuses (10018)
 const PASSKEY_REASONS = {
@@ -152,12 +162,15 @@ export default {
 
 	name: 'login-page',
 	components: {
+		LoginAccounts,
 		RecoveryCodesList,
 		VeeField,
 		VeeForm,
 	},
 	data() {
 		return {
+			// accounts this browser has seen, for the chooser
+			accounts: [],
 			username: '',
 			// ticked: the session stays on this device; not ticked: it ends with the tab (CasaOS#394)
 			keepSignedIn: true,
@@ -198,9 +211,30 @@ export default {
 		remember() {
 			return this.keepSignedIn && !this.endsWithBrowser
 		},
+		// the account whose card is chosen in the chooser, if the name typed is one of them
+		selectedAccount() {
+			return this.accounts.find(account => account.username === this.username) || null
+		},
+		// the classic page's single picture while the chooser is away (second factor, new codes)
+		currentAvatar() {
+			return avatarUrl(this.selectedAccount) || this.$asset('/img/account/default-avatar.svg')
+		},
 	},
 	beforeMount() {
-		this.username = getUser()?.username || ''
+		let storedUser = null
+		try {
+			const userString = localStorage.getItem('user')
+			if (userString) {
+				storedUser = JSON.parse(userString)
+			}
+		} catch {
+			storedUser = null
+		}
+		if (storedUser) {
+			rememberAccount(storedUser)
+		}
+		this.accounts = knownAccounts()
+		this.username = storedUser?.username || lastUsedAccount()?.username || ''
 	},
 	mounted() {
 		document.querySelector('.modal.is-active ')?.remove()
@@ -218,6 +252,17 @@ export default {
 
 		submit() {
 			return this.recoveryLogin ? this.signInWithRecoveryCode() : this.login()
+		},
+		// a card of the chooser picks the account and moves on to its password
+		selectAccount(username) {
+			if (this.username !== username) {
+				this.username = username
+				this.password = ''
+				this.recoveryCode = ''
+				this.touched = { username: false, password: false }
+				this.notificationShow = false
+			}
+			this.focusInput(this.recoveryLogin ? '.recovery-field input' : 'input[type="password"]')
 		},
 		toggleRecoveryLogin() {
 			this.recoveryLogin = !this.recoveryLogin
@@ -365,6 +410,8 @@ export default {
 		keepSignIn(data, remember) {
 			// one box for password, passkey and 2FA: they all end here
 			startSession(data.token, data.user, remember)
+			// the chooser keeps this account, with its own picture, after sign-out
+			rememberAccount(data.user)
 
 			this.$store.commit('SET_USER', data.user)
 			this.$store.commit('SET_ACCESS_TOKEN', data.token.access_token)
@@ -434,6 +481,14 @@ export default {
 
 		&.step4 {
 			width: 28rem;
+		}
+	}
+
+	.login-account-picker {
+		margin-bottom: 1rem;
+
+		.login-accounts {
+			justify-content: center;
 		}
 	}
 }
@@ -531,6 +586,14 @@ export default {
 		grid-column: 1 / 3;
 		grid-row: 3;
 		margin-top: 2rem;
+	}
+
+	.login-account-picker {
+		margin-bottom: 1.5rem;
+
+		.login-accounts {
+			justify-content: flex-start;
+		}
 	}
 
 	// the fields on the left, the arrow at the bottom right

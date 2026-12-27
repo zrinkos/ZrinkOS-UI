@@ -1,11 +1,13 @@
 // @vitest-environment happy-dom
-// Modified by ZrinkOS on 2026-12-21: expect the ZrinkOS greeting and mark. See NOTICE.
+// Modified by ZrinkOS on 2026-12-21 and 2026-12-27: expect the ZrinkOS greeting and mark, and the account chooser. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { assetUrl } from '@/plugins/assetUrl'
 import i18n from '@/plugins/i18n'
 import Login from '@/views/Login.vue'
+import { avatarUrl, knownAccounts, LOGIN_ACCOUNTS_KEY } from '@/views/loginAccounts'
 import '@/plugins/vee-validate'
 
 // require.context has no Vite equivalent; an empty table makes $t return its key.
@@ -519,6 +521,133 @@ describe.each(['beta', 'classic'])('sign in with a recovery code on the %s page'
 		await flushPromises()
 		expect(wrapper.text()).not.toContain('Sign in with a recovery code')
 		expect(wrapper.text()).toContain('Use a recovery code instead')
+		wrapper.unmount()
+	})
+})
+
+// The chooser lists the accounts this browser has seen, each with its own
+// picture, instead of the one hardcoded owner avatar the classic page showed.
+describe('the account chooser on the login pages', () => {
+	const known = [
+		{ id: 1, username: 'root', avatar: '/var/lib/casaos/1/avatar.png', updated_at: 't1', lastUsed: 10 },
+		{ id: 2, username: 'ann', avatar: '/var/lib/casaos/2/avatar.png', updated_at: 't2', lastUsed: 20 },
+	]
+
+	function seedKnown(accounts = known) {
+		localStorage.setItem(LOGIN_ACCOUNTS_KEY, JSON.stringify(accounts))
+	}
+
+	function mountLogin(style = 'classic', users = {}) {
+		const login = vi.fn(() => Promise.resolve({ data: { success: 200, data: { ...session, user: { ...session.user, totp_enabled: false } } } }))
+		const $api = { users: { login, ...users } }
+		const $router = { push: vi.fn() }
+		const $store = { state: { loginStyle: style }, commit: vi.fn() }
+		const wrapper = mount(Login, { global: { plugins: [Buefy, i18n], mocks: { $api, $router, $store, $route: { query: {} } } } })
+		return { wrapper, $router, login }
+	}
+
+	beforeEach(() => localStorage.clear())
+
+	it('shows each known account with its own avatar and preselects the last one used', () => {
+		seedKnown()
+		const { wrapper } = mountLogin('classic')
+		const cards = wrapper.findAll('.login-account')
+
+		expect(cards).toHaveLength(2)
+		expect(cards.map(card => card.find('.login-account-name').text())).toEqual(['root', 'ann'])
+		expect(cards[0].find('img').attributes('src')).toBe(avatarUrl(known[0]))
+		expect(cards[1].find('img').attributes('src')).toBe(avatarUrl(known[1]))
+		expect(cards[0].find('img').attributes('src')).not.toBe(cards[1].find('img').attributes('src'))
+		expect(cards[1].classes()).toContain('is-selected')
+		expect(wrapper.findAll('input')[0].element.value).toBe('ann')
+		wrapper.unmount()
+	})
+
+	it('selects a card and clears what was typed for another account', async () => {
+		seedKnown()
+		const { wrapper } = mountLogin('classic')
+		await wrapper.findAll('input')[1].setValue('secret')
+
+		await wrapper.findAll('.login-account')[0].trigger('click')
+		await flushPromises()
+
+		expect(wrapper.findAll('input')[0].element.value).toBe('root')
+		expect(wrapper.findAll('input')[1].element.value).toBe('')
+		expect(wrapper.findAll('.login-account')[0].classes()).toContain('is-selected')
+		expect(wrapper.findAll('.login-account')[1].classes()).not.toContain('is-selected')
+		wrapper.unmount()
+	})
+
+	it('still lets an account that is not in the list be typed by hand', async () => {
+		seedKnown()
+		const { wrapper } = mountLogin('classic')
+		await wrapper.findAll('input')[0].setValue('newbie')
+
+		expect(wrapper.findAll('.login-account').some(card => card.classes().includes('is-selected'))).toBe(false)
+		expect(wrapper.findAll('input')[0].element.value).toBe('newbie')
+		wrapper.unmount()
+	})
+
+	it('shows the default picture instead of the hardcoded owner avatar when no account is known', () => {
+		const { wrapper } = mountLogin('classic')
+
+		expect(wrapper.find('.login-panel img').attributes('src')).toBe(assetUrl('/img/account/default-avatar.svg'))
+		expect(wrapper.vm.$el.outerHTML).not.toContain('/var/lib/casaos/1/avatar.png')
+		wrapper.unmount()
+	})
+
+	it('shows the chosen account on the second factor instead of every card', async () => {
+		seedKnown()
+		const preAuth = () => Promise.resolve({ data: { success: 10014, data: { pre_auth_token: 't', expires_at: Date.now() / 1000 + 300 } } })
+		const { wrapper } = mountLogin('classic', { login: preAuth })
+		await wrapper.findAll('input')[1].setValue('secret')
+		await wrapper.find('button.is-primary').trigger('click')
+		await flushPromises()
+
+		expect(wrapper.findAll('.login-account')).toHaveLength(0)
+		expect(wrapper.find('.login-panel img').attributes('src')).toBe(avatarUrl(known[1]))
+		wrapper.unmount()
+	})
+
+	it('remembers an account that signs in, with its avatar, for after sign-out', async () => {
+		const login = vi.fn(() => Promise.resolve({
+			data: {
+				success: 200,
+				data: {
+					token: session.token,
+					user: { id: 2, username: 'ann', avatar: '/var/lib/casaos/2/avatar.png', totp_enabled: false },
+				},
+			},
+		}))
+		const { wrapper } = mountLogin('classic', { login })
+		await wrapper.findAll('input')[0].setValue('ann')
+		await wrapper.findAll('input')[1].setValue('secret')
+		await wrapper.find('button.is-primary').trigger('click')
+		await flushPromises()
+
+		expect(knownAccounts()).toEqual([
+			expect.objectContaining({ id: 2, username: 'ann', avatar: '/var/lib/casaos/2/avatar.png' }),
+		])
+		wrapper.unmount()
+	})
+
+	it('brings a session already stored in this browser into the chooser', () => {
+		localStorage.setItem('user', JSON.stringify({ id: 1, username: 'root', avatar: '/var/lib/casaos/1/avatar.png' }))
+		const { wrapper } = mountLogin('classic')
+
+		expect(knownAccounts()).toEqual([
+			expect.objectContaining({ id: 1, username: 'root', avatar: '/var/lib/casaos/1/avatar.png' }),
+		])
+		expect(wrapper.find('.login-account img').attributes('src')).toBe(avatarUrl(knownAccounts()[0]))
+		wrapper.unmount()
+	})
+
+	it('shows the chooser on the new login page too', () => {
+		seedKnown()
+		const { wrapper } = mountLogin('beta')
+
+		expect(wrapper.findAll('.login-beta .login-account')).toHaveLength(2)
+		expect(wrapper.findAll('.login-beta .login-account img')[0].attributes('src')).toBe(avatarUrl(known[0]))
 		wrapper.unmount()
 	})
 })

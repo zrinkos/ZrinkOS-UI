@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-27: remember the account's name and avatar for the login chooser. See NOTICE. -->
 <template>
 	<div class="modal-card account-panel w-424">
 		<VeeForm v-slot="{ handleSubmit }" as="span">
@@ -172,6 +173,7 @@ import { Field as VeeField, Form as VeeForm } from 'vee-validate'
 import { Cropper, Preview } from 'vue-advanced-cropper'
 import { currentToken, keepUser } from '@/desktop/signedIn'
 import { getAccessToken, sameSession, saveTokens, saveUser, sessionMark } from '@/service/session'
+import { rememberAccount } from '@/views/loginAccounts'
 import ConfirmIdentity from './ConfirmIdentity.vue'
 import PasskeyPanel from './PasskeyPanel.vue'
 import PasswordlessPanel from './PasswordlessPanel.vue'
@@ -376,7 +378,10 @@ export default {
 				const userRes = await this.$api.users.getUserInfo()
 				this.$store.commit('SET_USER', userRes.data.data)
 				// a renamed account stays the one this browser is signed in as: its settings still save
-				keepUser(userRes.data.data, askedWith)
+				const kept = keepUser(userRes.data.data, askedWith)
+				if (kept) {
+					rememberAccount(userRes.data.data)
+				}
 				return true
 			} catch (error) {
 				console.error(error.response?.message || error.message)
@@ -467,7 +472,16 @@ export default {
 		async saveAvatar() {
 			this.isLoading = true
 			const imageData = this.result.canvas.toDataURL()
-			this.$api.users.saveAvatar({ file: imageData }).then(() => {
+			this.$api.users.saveAvatar({ file: imageData }).then((res) => {
+				const saved = res?.data?.data || {}
+				const current = this.$store?.state?.user || this.user || {}
+				rememberAccount({
+					...current,
+					...saved,
+					avatar: saved.avatar || current.avatar || '',
+					// the picture keeps its path: a fresh stamp keeps browsers from showing the old one
+					updated_at: new Date().toISOString(),
+				})
 				this.$buefy.toast.open({
 					message: this.$t(`Update successful`),
 					type: 'is-success',

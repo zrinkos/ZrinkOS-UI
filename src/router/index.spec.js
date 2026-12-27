@@ -1,9 +1,11 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-27: expect the logout to keep the account for the login chooser. See NOTICE.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { keepKey, keptKey } from '@/components/logsAndTerminal/terminalLogin'
 import router from '@/router'
 import api from '@/service/api'
 import store from '@/store'
+import { knownAccounts, LOGIN_ACCOUNTS_KEY } from '@/views/loginAccounts'
 
 // The real store pulls webpack-only asset requires in with its state; its
 // mutations are all the guard touches.
@@ -72,6 +74,22 @@ describe('forgetting the session', () => {
 		await router.push('/logout')
 
 		expect(keptKey()).toBeNull()
+	})
+
+	it('keeps the signed-in account in the login chooser, and the accounts already known', async () => {
+		localStorage.setItem(LOGIN_ACCOUNTS_KEY, JSON.stringify([
+			{ id: 1, username: 'root', avatar: '/var/lib/casaos/1/avatar.png', updated_at: 't1', lastUsed: 5 },
+		]))
+		localStorage.setItem('user', JSON.stringify({ id: 2, username: 'ann', avatar: '/var/lib/casaos/2/avatar.png' }))
+		signedIn()
+
+		await router.push('/logout')
+
+		expect(knownAccounts().map(a => a.username)).toEqual(['root', 'ann'])
+		expect(knownAccounts()[0]).toMatchObject({ avatar: '/var/lib/casaos/1/avatar.png', lastUsed: 5 })
+		expect(knownAccounts()[1]).toMatchObject({ id: 2, avatar: '/var/lib/casaos/2/avatar.png' })
+		expect(localStorage.getItem('user')).toBeNull()
+		expect(localStorage.getItem('access_token')).toBeNull()
 	})
 
 	it('clears the store too when the system asks to be set up again', async () => {

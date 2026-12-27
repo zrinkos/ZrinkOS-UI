@@ -7,7 +7,7 @@
   * Copyright (c) 2022 by IceWhale, All Rights Reserved.
   -->
 
-<!-- Modified by ZrinkOS on 2026-12-20 and 2026-12-21: ZrinkOS branding, the first-boot profile step and the ZrinkOS first-steps link. See NOTICE. -->
+<!-- Modified by ZrinkOS on 2026-12-20, 2026-12-21 and 2026-12-27: ZrinkOS branding, the first-boot profile step, the ZrinkOS first-steps link and remembering the first account for the login chooser. See NOTICE. -->
 
 <template>
 	<div id="login-page" class="is-flex is-justify-content-center is-align-items-center">
@@ -122,6 +122,7 @@ import doneAnimation from '@/assets/ani/done.json'
 import smoothReflow from '@/mixins/smoothReflow'
 import { startSession } from '@/service/session'
 import { saveAccountProfile } from '@/profile'
+import { rememberAccount } from '@/views/loginAccounts'
 
 export default {
 
@@ -262,6 +263,8 @@ export default {
 			if (userRes.data.success == 200) {
 				// the installer's own session: kept on this device (CasaOS#394)
 				startSession(userRes.data.data.token, userRes.data.data.user, true)
+				// the chooser keeps this account, with its own picture, after sign-out
+				rememberAccount(userRes.data.data.user)
 
 				this.$store.commit('SET_NEED_INITIALIZATION', false)
 				this.$store.commit('SET_INIT_KEY', '')

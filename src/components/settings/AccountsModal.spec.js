@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-27: expect accounts to be remembered for the login chooser. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -6,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { reactive } from 'vue'
 import i18n from '@/plugins/i18n'
 import getters from '@/store/getters'
+import { knownAccounts, LOGIN_ACCOUNTS_KEY } from '@/views/loginAccounts'
 import AccountsModal from './AccountsModal.vue'
 
 const api = vi.hoisted(() => ({ listAccounts: vi.fn(), createAccount: vi.fn(), deleteAccount: vi.fn(), setRights: vi.fn(), setFolders: vi.fn() }))
@@ -13,6 +15,8 @@ vi.mock('@/components/VirtualMachines/PathPicker.vue', () => ({ default: { rende
 vi.mock('@/service/accounts', () => api)
 const visibility = vi.hoisted(() => ({ listOrphans: vi.fn(), forgetApp: vi.fn() }))
 vi.mock('@/service/visibility', () => visibility)
+
+beforeEach(() => localStorage.clear())
 
 const ok = data => Promise.resolve({ data: { success: 200, data } })
 const accounts = [
@@ -72,6 +76,26 @@ describe('the Accounts screen', () => {
 		await flushPromises()
 		expect(api.deleteAccount).toHaveBeenCalledWith(2)
 		expect(api.listAccounts).toHaveBeenCalledTimes(2)
+	})
+
+	it('remembers the listed accounts for the login chooser, keeping known avatars, and forgets a deleted one', async () => {
+		localStorage.setItem(LOGIN_ACCOUNTS_KEY, JSON.stringify([
+			{ id: 1, username: 'root', avatar: '/var/lib/casaos/1/avatar.png', updated_at: 't1', lastUsed: 5 },
+		]))
+		await open('admin')
+
+		expect(knownAccounts().map(a => a.username)).toEqual(['root', 'ann'])
+		expect(knownAccounts()[0]).toMatchObject({ id: 1, avatar: '/var/lib/casaos/1/avatar.png', lastUsed: 5 })
+		expect(knownAccounts()[1]).toMatchObject({ id: 2, avatar: '' })
+
+		// the box answers the next list without ann
+		api.deleteAccount.mockImplementation(() => {
+			api.listAccounts.mockImplementation(() => ok([accounts[0]]))
+			return ok({})
+		})
+		await wrapper.find('button.delete-account').trigger('click')
+		await flushPromises()
+		expect(knownAccounts().map(a => a.username)).toEqual(['root'])
 	})
 
 	it('creating an account calls createAccount and refreshes the list', async () => {
