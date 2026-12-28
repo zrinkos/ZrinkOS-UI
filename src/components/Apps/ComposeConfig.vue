@@ -34,7 +34,7 @@
 								<h3 class="cc-title">{{ cardName('image') }}</h3>
 								<p class="cc-desc">{{ $t(SECTION_DESCRIPTIONS.image) }}</p>
 								<!-- A service with a build section runs the image built on this box from its
-						Dockerfile. It may name no image at all, and CasaOS never builds, so there
+						Dockerfile. It may name no image at all, and ZrinkOS never builds, so there
 						is no image or tag to pick here, and none to require: required, it blocked
 						every save of such an app before a request was even sent. -->
 								<b-field v-if="service.build" :label="$t('Docker Image')" class="mb-3">

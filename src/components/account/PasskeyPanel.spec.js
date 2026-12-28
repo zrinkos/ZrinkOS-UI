@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -154,8 +155,8 @@ describe('passkeyPanel', () => {
 	})
 
 	it.each([
-		['not_https', 'Passkeys need an https:// address with a domain name. Open ReCasaOS at that address to add one.'],
-		['ip_address', 'Passkeys need an https:// address with a domain name. Open ReCasaOS at that address to add one.'],
+		['not_https', 'Passkeys need an https:// address with a domain name. Open ZrinkOS at that address to add one.'],
+		['ip_address', 'Passkeys need an https:// address with a domain name. Open ZrinkOS at that address to add one.'],
 		['unsupported', 'This browser cannot use passkeys.'],
 	])('replaces the add button on a page that cannot use them (%s)', async (reason, text) => {
 		passkeyUnavailable.mockReturnValue(reason)
@@ -280,7 +281,7 @@ describe('the passkeys line of the account panel', () => {
 describe('the strings', () => {
 	it.each(['en_US', 'fr_FR', 'pt_BR'])('exist in %s', (lang) => {
 		const json = JSON.parse(readFileSync(`src/assets/lang/${lang}.json`, 'utf8'))
-		for (const key of ['Passkeys', 'Add a passkey', 'Passkey', 'A passkey signs in through {origin} only.', 'Passkeys need an https:// address with a domain name. Open ReCasaOS at that address to add one.', 'This browser cannot use passkeys. Open ReCasaOS in a recent browser to add one.', 'Created {date}', 'Works on {domain}', 'Passkey last used {date}', 'Passkey never used', 'No passkeys', 'Confirm your password to delete this passkey. This signs out your other sessions. One already open keeps working for up to 3 hours.', 'Your browser refused passkeys on this page. If the address shows a certificate warning, open ReCasaOS at an address with a trusted certificate.', 'Your browser could not use a passkey. Try again, or sign in with your password.', 'Set a password first: this is the last passkey of an account without a password.'])
+		for (const key of ['Passkeys', 'Add a passkey', 'Passkey', 'A passkey signs in through {origin} only.', 'Passkeys need an https:// address with a domain name. Open ZrinkOS at that address to add one.', 'This browser cannot use passkeys. Open ZrinkOS in a recent browser to add one.', 'Created {date}', 'Works on {domain}', 'Passkey last used {date}', 'Passkey never used', 'No passkeys', 'Confirm your password to delete this passkey. This signs out your other sessions. One already open keeps working for up to 3 hours.', 'Your browser refused passkeys on this page. If the address shows a certificate warning, open ZrinkOS at an address with a trusted certificate.', 'Your browser could not use a passkey. Try again, or sign in with your password.', 'Set a password first: this is the last passkey of an account without a password.'])
 			expect(json[key], key).toBeTruthy()
 	})
 })

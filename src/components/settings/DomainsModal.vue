@@ -458,7 +458,7 @@ export default {
 				this.view = domains.data.data
 			} catch (error) {
 				this.error = tooOld(error)
-					? this.$t('This box is too old for domains: update ReCasaOS.')
+					? this.$t('This box is too old for domains: update ZrinkOS.')
 					: this.$t('The domains could not be loaded: {error}', { error: this.messageOf(error) })
 			}
 		},

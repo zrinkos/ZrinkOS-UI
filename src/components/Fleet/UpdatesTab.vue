@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="fleet-updates">
 		<div v-if="error" class="fleet-error" role="status">
@@ -8,7 +9,7 @@
 		<template v-else>
 			<div class="fleet-toolbar">
 				<span class="fleet-toolbar-gap"></span>
-				<b-button :disabled="!releases.length" rounded size="is-small" type="is-primary" @click="confirmRelease">{{ $t('Update ReCasaOS') }} ({{ releases.length }})</b-button>
+				<b-button :disabled="!releases.length" rounded size="is-small" type="is-primary" @click="confirmRelease">{{ $t('Update ZrinkOS') }} ({{ releases.length }})</b-button>
 				<b-button :disabled="!selected.length" rounded size="is-small" @click="confirmPackages">{{ $t('Update packages') }} ({{ selected.length }})</b-button>
 				<b-button :disabled="!withApps.length" rounded size="is-small" @click="confirmApps">{{ $t('Update apps') }} ({{ withApps.length }})</b-button>
 			</div>
@@ -35,7 +36,7 @@
 
 					<div class="fleet-tiles">
 						<div class="fleet-tile is-low" data-tile="release">
-							<span class="fleet-tile-label">{{ $t('ReCasaOS') }}</span>
+							<span class="fleet-tile-label">{{ $t('ZrinkOS') }}</span>
 							<span v-if="isUpdating(row)" class="fleet-tile-value is-small">{{ $t('Updating…') }}</span>
 							<template v-else-if="row.current">
 								<span class="fleet-tile-value is-small">{{ row.current }}<template v-if="row.available && row.latest"> → {{ row.latest }}</template></span>
@@ -245,7 +246,7 @@ export default {
 		},
 		confirmRelease() {
 			this.confirm(
-				this.$t('Update ReCasaOS on {count} boxes?', { count: this.releases.length }),
+				this.$t('Update ZrinkOS on {count} boxes?', { count: this.releases.length }),
 				this.$t('Each box goes offline for a few minutes and comes back with its new version.'),
 				this.$t('Update'),
 				async () => {

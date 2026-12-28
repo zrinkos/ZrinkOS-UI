@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -12,7 +13,7 @@ const fr = JSON.parse(read(lang('fr_FR.json')))
 const pt = JSON.parse(read(lang('pt_BR.json')))
 
 // words that are the same in French
-const SAME = ['Version', 'Boxes', 'Box', 'Services', 'Service', 'Image', 'Copies', 'Variables', 'Stack {name}', 'Applications', 'Actions', 'ReCasaOS', 'OS', 'Destination', 'Journal', 'Cluster', '{n} min', '{h} h {m} min']
+const SAME = ['Version', 'Boxes', 'Box', 'Services', 'Service', 'Image', 'Copies', 'Variables', 'Stack {name}', 'Applications', 'Actions', 'ZrinkOS', 'OS', 'Destination', 'Journal', 'Cluster', '{n} min', '{h} h {m} min']
 
 const sources = [
 	...readdirSync(folder).filter(f => /\.(?:vue|js)$/.test(f) && !f.endsWith('.spec.js')).map(f => join(folder, f)),

@@ -5,8 +5,8 @@ import { shareLink } from './share'
 // a share button cannot quietly start pointing somewhere else.
 const content = {
 	url: 'https://github.com/ReCasaOS/CasaOS',
-	title: 'I\'m using CasaOS',
-	description: 'I\'m using CasaOS',
+	title: 'I\'m using ZrinkOS',
+	description: 'I\'m using ZrinkOS',
 	hashtags: 'homecloud,opensource',
 }
 
@@ -14,9 +14,9 @@ describe('shareLink', () => {
 	it('builds the Facebook url with only the first hashtag', () => {
 		expect(shareLink('facebook', content)).toBe(
 			'https://www.facebook.com/sharer/sharer.php'
-			+ '?u=https%3A%2F%2Fgithub.com%2FReCasaOS%2FCasaOS'
-			+ '&title=I\'m%20using%20CasaOS'
-			+ '&description=I\'m%20using%20CasaOS'
+			+ '?u=https%3A%2F%2Fgithub.com%2FZrinkOS%2FZrinkOS'
+			+ '&title=I\'m%20using%20ZrinkOS'
+			+ '&description=I\'m%20using%20ZrinkOS'
 			+ '&quote=&hashtag=%23homecloud',
 		)
 	})
@@ -24,8 +24,8 @@ describe('shareLink', () => {
 	it('builds the Twitter url with the raw hashtag list', () => {
 		expect(shareLink('twitter', content)).toBe(
 			'https://twitter.com/intent/tweet'
-			+ '?text=I\'m%20using%20CasaOS'
-			+ '&url=https%3A%2F%2Fgithub.com%2FReCasaOS%2FCasaOS'
+			+ '?text=I\'m%20using%20ZrinkOS'
+			+ '&url=https%3A%2F%2Fgithub.com%2FZrinkOS%2FZrinkOS'
 			+ '&hashtags=homecloud,opensource',
 		)
 	})
@@ -33,8 +33,8 @@ describe('shareLink', () => {
 	it('builds the Reddit url, which takes no hashtags', () => {
 		expect(shareLink('reddit', content)).toBe(
 			'https://www.reddit.com/submit'
-			+ '?url=https%3A%2F%2Fgithub.com%2FReCasaOS%2FCasaOS'
-			+ '&title=I\'m%20using%20CasaOS',
+			+ '?url=https%3A%2F%2Fgithub.com%2FZrinkOS%2FZrinkOS'
+			+ '&title=I\'m%20using%20ZrinkOS',
 		)
 	})
 

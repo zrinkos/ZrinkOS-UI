@@ -1,10 +1,11 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { NOT_IN_DEMO } from '@/demo.js'
 
 // The public demo's sentences (CasaOS#362), in English and in the languages kept by hand; Crowdin brings the others.
-const KEYS = ['Demo: nothing here is real, and nothing you do leaves this browser.', 'Install ReCasaOS', NOT_IN_DEMO]
+const KEYS = ['Demo: nothing here is real, and nothing you do leaves this browser.', 'Install ZrinkOS', NOT_IN_DEMO]
 const LANGS = ['en_US', 'fr_FR', 'pt_BR']
 
 describe('the demo sentences', () => {

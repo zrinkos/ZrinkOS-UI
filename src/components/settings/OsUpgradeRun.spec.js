@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { mount } from '@vue/test-utils'
 import Buefy, { BModal } from 'buefy'
@@ -483,7 +484,7 @@ describe('the state card', () => {
 
 		expect(text('.os-run-hint-message')).toContain('The upgrade has printed nothing for 30 minutes.')
 		expect(texts('.os-run-hint .os-copy-text')).toEqual(commands)
-		expect(text('.os-run-hint-note')).toBe('ReCasaOS never runs these for you.')
+		expect(text('.os-run-hint-note')).toBe('ZrinkOS never runs these for you.')
 		expect(buttonLabels()).toEqual(['Stop and put the machine back'])
 		await wrapper.find('.os-run-hint .os-copy-button').trigger('click')
 		await tick()
@@ -940,7 +941,7 @@ describe('the confirmation windows', () => {
 		expect(texts('.os-run-dialog-line')[2]).toBe('This cannot be undone. To close the run afterwards you will have to type a word that this page gives you.')
 	})
 
-	it('say what an abort puts back, and a take-over that ReCasaOS stops acting', async () => {
+	it('say what an abort puts back, and a take-over that ZrinkOS stops acting', async () => {
 		await open(caseOf('rehearsing'))
 		await press('.os-run-button.is-abort')
 		expect(texts('.os-run-dialog-line')[0]).toContain('the machine is put back as it was')
@@ -951,7 +952,7 @@ describe('the confirmation windows', () => {
 		await open(caseOf('awaiting_reboot'))
 		await press('.os-run-button.is-takeover')
 		expect(text('.os-run-dialog-title')).toBe('Take the run over?')
-		expect(texts('.os-run-dialog-line')[0]).toBe('ReCasaOS stops acting on this run: nothing is launched from now on.')
+		expect(texts('.os-run-dialog-line')[0]).toBe('ZrinkOS stops acting on this run: nothing is launched from now on.')
 		await press('.os-run-dialog-ok')
 		expect(calls.ackOsUpgrade).toHaveBeenCalledWith({ action: 'manual', word: '' })
 	})

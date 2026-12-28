@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 /**
  * What the dashboard makes of the plan of the upgrade: GET /v1/sys/os/upgrade/plan (how the job is going,
  * and the plan when it is done) and GET /v1/sys/os/upgrade/runbook (the text with which to do the hop by hand).
@@ -99,18 +100,18 @@ export function phaseOf(phase) {
 /** The problems of a plan, by code (the core's: pkg/osplan/plan.go). */
 export const PLAN_PROBLEMS = {
 	removal_protected: [
-		'The upgrade would remove {name}, which ReCasaOS protects (it matches {pattern}). This blocks the upgrade.',
-		'The upgrade would remove {name}, which ReCasaOS protects. This blocks the upgrade.',
-		'The upgrade would remove a package that ReCasaOS protects. This blocks the upgrade.',
+		'The upgrade would remove {name}, which ZrinkOS protects (it matches {pattern}). This blocks the upgrade.',
+		'The upgrade would remove {name}, which ZrinkOS protects. This blocks the upgrade.',
+		'The upgrade would remove a package that ZrinkOS protects. This blocks the upgrade.',
 	],
 	removal_essential: [
 		'The upgrade would remove {name}, a package the system cannot work without. This blocks the upgrade.',
 		'The upgrade would remove a package the system cannot work without. This blocks the upgrade.',
 	],
 	removal_manual: [
-		'The upgrade would remove {name} ({version}), a package installed by hand, as far as ReCasaOS can tell. You would have to accept this.',
-		'The upgrade would remove {name}, a package installed by hand, as far as ReCasaOS can tell. You would have to accept this.',
-		'The upgrade would remove a package installed by hand, as far as ReCasaOS can tell. You would have to accept this.',
+		'The upgrade would remove {name} ({version}), a package installed by hand, as far as ZrinkOS can tell. You would have to accept this.',
+		'The upgrade would remove {name}, a package installed by hand, as far as ZrinkOS can tell. You would have to accept this.',
+		'The upgrade would remove a package installed by hand, as far as ZrinkOS can tell. You would have to accept this.',
 	],
 	// What is true of every package of this finding: after the full upgrade it would still be at the version it has now. Some are counted by
 	// apt as not upgraded (a package on hold whose version in the next release is older than the installed one: `unlisted` is how many of
@@ -206,14 +207,14 @@ export const PLAN_UPDATE_KINDS = {
 
 /** Why a plan could not be made, by the core's code (the job's error, and the 409 that refuses the request). */
 export const PLAN_ERRORS = {
-	not_root: ['ReCasaOS does not run as root on this machine, so it cannot plan the upgrade.'],
-	hop_not_planned: ['ReCasaOS cannot plan the upgrade from this release yet.'],
+	not_root: ['ZrinkOS does not run as root on this machine, so it cannot plan the upgrade.'],
+	hop_not_planned: ['ZrinkOS cannot plan the upgrade from this release yet.'],
 	// `unknown`: the machine could not be asked who it is (a command that failed or took too long), which says nothing of whether
 	// a plan can be made for it
 	identity_unsupported: {
 		by: 'unknown',
 		variants: { true: ['The machine could not be asked just now whether a plan can be made for it, so no plan was made. Try again in a moment.'] },
-		text: ['This machine is not one that a plan can be made for: it is not a release that ReCasaOS knows how to upgrade, or it has no later one.'],
+		text: ['This machine is not one that a plan can be made for: it is not a release that ZrinkOS knows how to upgrade, or it has no later one.'],
 	},
 	busy: {
 		by: 'unknown',
@@ -249,10 +250,10 @@ export const PLAN_ERRORS = {
 	plan_unparsed: {
 		by: 'reason',
 		variants: { not_fully_installed: ['A package on this machine is half installed or half configured, so there is no plan until it is mended. Run dpkg --configure -a in a console, then make the plan again.'] },
-		text: ['ReCasaOS could not understand what apt said, so it makes no partial plan.'],
+		text: ['ZrinkOS could not understand what apt said, so it makes no partial plan.'],
 	},
 	timeout: ['The plan took too long and was stopped. Nothing was changed on the machine. Try again.'],
-	canceled: ['The plan was stopped because ReCasaOS was stopping. Try again.'],
+	canceled: ['The plan was stopped because ZrinkOS was stopping. Try again.'],
 	internal: ['The plan failed unexpectedly. Nothing was changed on the machine. Try again.'],
 }
 
@@ -273,11 +274,11 @@ const APT_LINE = /^(?:E:|W:|Err:)/
 
 export const PLAN_SAID_APT = 'What apt said, as the machine reported it'
 // for a code this window does not know: the core's words, whoever they are
-export const PLAN_SAID_CORE = 'What ReCasaOS said, as the machine reported it'
+export const PLAN_SAID_CORE = 'What ZrinkOS said, as the machine reported it'
 
 /** Why the call itself failed, by what the call said: never by the core's words. */
 export const PLAN_CALL_ERRORS = {
-	unavailable: 'This version of ReCasaOS cannot make this plan yet. Update ReCasaOS, then try again.',
+	unavailable: 'This version of ZrinkOS cannot make this plan yet. Update ZrinkOS, then try again.',
 	timeout: 'The request took too long. Try again.',
 	failed: 'The request could not be completed. Try again.',
 }
@@ -804,7 +805,7 @@ export function planText(plan) {
 	const view = planView(plan, 'en')
 	if (!view)
 		return ''
-	const lines = ['ReCasaOS upgrade plan', `plan: ${view.id || '(no id)'}`, `hop: ${view.hop || '-'}`]
+	const lines = ['ZrinkOS upgrade plan', `plan: ${view.id || '(no id)'}`, `hop: ${view.hop || '-'}`]
 	lines.push(`made: ${clean(plan.made_at, 40) || '-'}   expires: ${clean(plan.expires_at, 40) || '-'}`)
 	lines.push(`verdict: ${view.verdict}`, '')
 	lines.push(`Findings (${view.problems.length})`)

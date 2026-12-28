@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 // The rows of the desktop's right-click menus. A row: { kind: 'item'|'radio'|'head'|'rule',
 // label?, params?, action?, checked? }. Labels are i18n keys; DesktopRoot carries out the actions.
 import { withoutContainer } from '@/components/Apps/gitApps'
@@ -88,7 +89,7 @@ export function appMenu(app, layout, { where, owner = false, watch = null }) {
 	}
 	// a container nothing here manages, as its Classic card: made an app of the box (CasaOS#384)
 	if (owner && app.kind === 'app' && app.raw?.app_type === 'container')
-		rows.push({ kind: 'rule' }, { kind: 'item', label: 'Import to CasaOS', action: 'manage:import' }, { kind: 'rule' })
+		rows.push({ kind: 'rule' }, { kind: 'item', label: 'Import to ZrinkOS', action: 'manage:import' }, { kind: 'rule' })
 	// a link is the account's own: changed or removed by whoever may manage apps
 	if (owner && app.kind === 'link') {
 		rows.push(

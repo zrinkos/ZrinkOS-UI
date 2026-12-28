@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { describe, expect, it } from 'vitest'
 import {
 	addressForm,
@@ -251,7 +252,7 @@ describe('disks', () => {
 		expect(diskGiB(undefined)).toBe(0)
 	})
 
-	it('grows the disks CasaOS created, running or off', () => {
+	it('grows the disks ZrinkOS created, running or off', () => {
 		const running = { state: 'running', managed: true }
 		expect(diskActions(running, boot).resize).toBe(true)
 		expect(diskActions(running, foreign).resize).toBe(false)
@@ -267,7 +268,7 @@ describe('disks', () => {
 		expect(diskActions({ state: 'running', managed: true }, extra).remove).toBe(false)
 	})
 
-	it('adds disks to VMs CasaOS created', () => {
+	it('adds disks to VMs ZrinkOS created', () => {
 		expect(canAddDisk({ state: 'running', managed: true })).toBe(true)
 		expect(canAddDisk({ state: 'shut-off', managed: true })).toBe(true)
 		expect(canAddDisk({ state: 'creating', managed: true })).toBe(false)
@@ -326,7 +327,7 @@ describe('port forwards', () => {
 describe('networks', () => {
 	const host = { network: 'casaos', bridges: ['br0'], links: ['enp3s0'] }
 
-	it('offers the CasaOS network, the bridges and macvtap on the wired cards', () => {
+	it('offers the ZrinkOS network, the bridges and macvtap on the wired cards', () => {
 		expect(networkOptions(host).map(o => o.value)).toEqual(['casaos', 'bridge:br0', 'macvtap:enp3s0'])
 		expect(networkOptions({ network: 'casaos' }).map(o => o.label)).toEqual(['NAT (casaos)'])
 	})
@@ -342,7 +343,7 @@ describe('networks', () => {
 		expect(networkLabel({ type: 'user' })).toBe('user')
 	})
 
-	it('sends a network only when it is not the CasaOS one', () => {
+	it('sends a network only when it is not the ZrinkOS one', () => {
 		const form = { ...createDefaults(host), title: 'x' }
 		expect(createRequest(form).network).toBeUndefined()
 		expect(createRequest({ ...form, network: 'bridge:br0' }).network).toEqual({ mode: 'bridge', source: 'br0' })
@@ -425,7 +426,7 @@ describe('createRequest and the address', () => {
 	const host = { network: 'casaos', network_subnet: '192.168.123.0/24' }
 	const form = { ...createDefaults(host), title: 'x' }
 
-	it('asks for DHCP or a chosen address on the CasaOS network only', () => {
+	it('asks for DHCP or a chosen address on the ZrinkOS network only', () => {
 		expect(createRequest(form).network).toBeUndefined()
 		expect(createRequest({ ...form, address: { mode: 'dhcp', ip: '' } }).network).toEqual({ mode: 'casaos', address: 'dhcp' })
 		expect(createRequest({ ...form, address: { mode: 'fixed', ip: ' 192.168.123.9 ' } }).network).toEqual({ mode: 'casaos', address: '192.168.123.9' })

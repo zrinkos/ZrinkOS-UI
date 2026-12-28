@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import en from '@/assets/lang/en_US.json'
@@ -5,7 +6,7 @@ import fr from '@/assets/lang/fr_FR.json'
 import { canCheckReadiness, DETAIL_FORMAT, DETAIL_LABELS, detailLabel, FIX_BROKEN, formatSize, READINESS_ACTIONS, READINESS_CHECKS, READINESS_KEYS, READINESS_OWN_SENTENCES, READINESS_REASONS, readinessView } from './osReadiness'
 
 // what the window says of a check that did not finish, under its title
-const DID_NOT_FINISH = 'ReCasaOS could not finish this check, so it counts it as a blocker until it can. Check again in a moment.'
+const DID_NOT_FINISH = 'ZrinkOS could not finish this check, so it counts it as a blocker until it can. Check again in a moment.'
 
 // The codes of the readiness spec, pinned here: the dashboard, the CI proof and the copy of the
 // report the owner keeps all use them. A code added to the table without the spec, or dropped
@@ -292,11 +293,11 @@ describe('the data of the core\'s own checks', () => {
 	// the modules check: a note that says which modules are paused, and a blocker that names the ones that are not ready
 	it('says the modules that are paused, and the ones that are not ready, by name', () => {
 		const note = row('modules', 'info', { modules: ['virt', 'vuln-scan'] })
-		expect(note.sentence.key).toMatch(/^These ReCasaOS modules are paused during the upgrade/)
+		expect(note.sentence.key).toMatch(/^These ZrinkOS modules are paused during the upgrade/)
 		expect(note.sentence.params).toEqual({ names: 'virt, vuln-scan' })
 
 		const blocker = row('modules', 'refuse', { modules: ['vuln-scan'], reasons: ['no_os_upgrade'] })
-		expect(blocker.sentence.key).toMatch(/^These ReCasaOS modules are not ready/)
+		expect(blocker.sentence.key).toMatch(/^These ZrinkOS modules are not ready/)
 		expect(blocker.sentence.params).toEqual({ names: 'vuln-scan' })
 	})
 
@@ -346,7 +347,7 @@ describe('a check that did not answer', () => {
 	it('names a check it does not know by the core\'s title', () => {
 		const found = row('from_the_future', 'refuse', { unknown: true })
 		expect(found.title).toEqual({ text: 'title of from_the_future' })
-		expect(found.sentence.key).toMatch(/^ReCasaOS could not finish this check/)
+		expect(found.sentence.key).toMatch(/^ZrinkOS could not finish this check/)
 	})
 
 	it('is not one when unknown is anything but true', () => {
@@ -418,8 +419,8 @@ describe('a check that did not answer', () => {
 			expect(found.unknown).toBe(true)
 		})
 
-		it('tells the owner of a ReCasaOS that is too old to update it, and not that there is no upgrade from his release', () => {
-			expect(READINESS_OWN_SENTENCES.stale).toMatch(/Update ReCasaOS/)
+		it('tells the owner of a ZrinkOS that is too old to update it, and not that there is no upgrade from his release', () => {
+			expect(READINESS_OWN_SENTENCES.stale).toMatch(/Update ZrinkOS/)
 			expect(READINESS_OWN_SENTENCES.stale).toMatch(/eighteen months/)
 			expect(READINESS_OWN_SENTENCES.stale).not.toMatch(/no upgrade|not a Debian/i)
 		})
@@ -431,7 +432,7 @@ describe('a check that did not answer', () => {
 			expect(found.reason).toEqual({ text: 'the core says' })
 		})
 
-		it('is a blocker for a ReCasaOS that is too old, with every other check shown beside it', () => {
+		it('is a blocker for a ZrinkOS that is too old, with every other check shown beside it', () => {
 			const view = readinessView(report([check('unsupported_os', 'refuse', { unknown: true, reason: 'stale' }), check('held', 'ok')], { state: 'blocked' }))
 
 			expect(view.blockers.map(r => r.code)).toEqual(['unsupported_os'])
@@ -795,15 +796,15 @@ describe('what the final core really sends', () => {
 
 	// [c15] the check runs on Ubuntu as well as on Debian, and on one folder as well as on three. [c5] [c11] The refusal is ReCasaOS's own, for now: Debian's
 	// notes say the upgrade converts such a system, so the sentence does not say what a release requires.
-	it('says ReCasaOS refuses for now and what to do, and neither what a release requires nor a distribution nor how many folders', () => {
+	it('says ZrinkOS refuses for now and what to do, and neither what a release requires nor a distribution nor how many folders', () => {
 		for (const sentence of [].concat(READINESS_CHECKS.merged_usr.text)) {
 			expect(sentence).not.toMatch(/Debian|Ubuntu|\b\d\d\b|release|requires|needs/)
 			expect(sentence).not.toMatch(/^The folders/)
 			expect(sentence).not.toMatch(/by hand/)
-			expect(sentence).toMatch(/ReCasaOS refuses to upgrade such a system for now, because it has not proven here that the upgrade converts it/)
+			expect(sentence).toMatch(/ZrinkOS refuses to upgrade such a system for now, because it has not proven here that the upgrade converts it/)
 			expect(sentence).toMatch(/convert it first \(the usrmerge package does it\), then check again\.$/)
 			expect(fr[sentence]).not.toMatch(/exige|suivante|version|à la main/)
-			expect(fr[sentence]).toMatch(/Pour l'instant, ReCasaOS refuse de mettre à niveau un tel système, faute d'avoir prouvé ici que la mise à niveau le convertit/)
+			expect(fr[sentence]).toMatch(/Pour l'instant, ZrinkOS refuse de mettre à niveau un tel système, faute d'avoir prouvé ici que la mise à niveau le convertit/)
 			expect(fr[sentence]).toMatch(/convertissez-le d'abord \(le paquet usrmerge le fait\), puis relancez la vérification\.$/)
 		}
 		expect(row('merged_usr', 'refuse', { directories: ['/lib'] }).sentence.params).toEqual({ names: '/lib' })
@@ -1329,13 +1330,13 @@ describe('docker_down', () => {
 	const sentence = () => row('docker_down', 'warn').sentence.key
 
 	it('says Docker is not running or does not answer, and to start it or to find out why it does not answer', () => {
-		expect(sentence()).toMatch(/^Docker is not running, or does not answer, so ReCasaOS cannot see your containers or tell which ones would not come back after the upgrade\. /)
+		expect(sentence()).toMatch(/^Docker is not running, or does not answer, so ZrinkOS cannot see your containers or tell which ones would not come back after the upgrade\. /)
 		expect(sentence()).toMatch(/Start Docker, or find out why it does not answer, then check again\.$/)
 		expect(row('docker_down', 'warn').details).toEqual([])
 	})
 
 	it('says it in French the same way', () => {
-		expect(fr[sentence()]).toMatch(/^Docker ne tourne pas, ou ne répond pas : ReCasaOS ne peut donc pas voir vos conteneurs/)
+		expect(fr[sentence()]).toMatch(/^Docker ne tourne pas, ou ne répond pas : ZrinkOS ne peut donc pas voir vos conteneurs/)
 		expect(fr[sentence()]).toMatch(/Démarrez Docker, ou cherchez pourquoi il ne répond pas, puis relancez la vérification\.$/)
 	})
 

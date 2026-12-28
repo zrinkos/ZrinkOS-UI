@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -1237,7 +1238,7 @@ describe('what the Classic dashboard shows, in Desktop mode', () => {
 		localStorage.clear()
 	})
 
-	it('rings for a new ReCasaOS and a failed backup, and each notice asks the top bar for its window', async () => {
+	it('rings for a new ZrinkOS and a failed backup, and each notice asks the top bar for its window', async () => {
 		const { backupStatus } = await import('@/service/backupStatus')
 		const { wrapper, bus } = mountDesktop({ saved: { ...emptyLayout(), seeded: true } })
 		await settle()

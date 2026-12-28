@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -70,7 +71,7 @@ describe('a card of a module', () => {
 		expect(wrapper.emitted('loaded')[0][0]).toEqual({ name: 'wake-on-lan', icon: 'network-outline' })
 	})
 
-	it('shows the owner of a module that is not ReCasaOS\'s', async () => {
+	it('shows the owner of a module that is not ZrinkOS\'s', async () => {
 		const wrapper = mountCard({ module: { ...entry, foreign: true, owner: 'inkly' } })
 		await flushPromises()
 		expect(wrapper.find('.module-card-owner').text()).toBe('by inkly')

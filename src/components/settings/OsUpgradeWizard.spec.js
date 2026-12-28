@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -38,7 +39,7 @@ const REPORT = {
 	},
 	counts: { refuse: 0, warn: 0, ok: 1, info: 0 },
 	checks: [{ code: 'ram', severity: 'ok', title: 't', detail: 'd', data: { unknown: false }, action: 'none' }],
-	text: 'ReCasaOS readiness report\nstate: ready\n',
+	text: 'ZrinkOS readiness report\nstate: ready\n',
 }
 
 const core = {}

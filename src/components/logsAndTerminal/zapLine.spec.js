@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { describe, expect, it } from 'vitest'
 import { parseZapLine, parseZapLog } from './zapLine'
 
@@ -12,7 +13,7 @@ describe('parseZapLine', () => {
 	})
 
 	it('reads a line without fields', () => {
-		expect(parseZapLine(`${T}\tinfo\tCasaOS main service is listening...`)).toMatchObject({ level: 'info', message: 'CasaOS main service is listening...', fields: [] })
+		expect(parseZapLine(`${T}\tinfo\tZrinkOS main service is listening...`)).toMatchObject({ level: 'info', message: 'ZrinkOS main service is listening...', fields: [] })
 	})
 
 	it('cuts a long array to its first items and says how many more', () => {

@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -145,7 +146,7 @@ describe('docker on a line of its own', () => {
 
 		const line = w.find('.docker-line').text()
 		expect(line).toContain('Installed as a snap.')
-		expect(line).toContain('ReCasaOS cannot see updates of a snap. Update it with the command below.')
+		expect(line).toContain('ZrinkOS cannot see updates of a snap. Update it with the command below.')
 		expect(line).not.toContain('Docker is up to date.')
 		expect(w.find('pre.docker-command').text()).toBe('sudo snap refresh docker')
 	})
@@ -154,7 +155,7 @@ describe('docker on a line of its own', () => {
 		const w = await open({ getSystemPackages: check({ docker: { installed: true, origin: 'unknown', version: '24.0.5', updates: [], manual_command: '' } }) })
 
 		const line = w.find('.docker-line').text()
-		expect(line).toContain('Installed from a source ReCasaOS does not recognise.')
+		expect(line).toContain('Installed from a source ZrinkOS does not recognise.')
 		expect(line).toContain('offer no update for it')
 		expect(line).not.toContain('Docker is up to date.')
 		expect(w.find('.docker-line pre').exists()).toBe(false)
@@ -163,7 +164,7 @@ describe('docker on a line of its own', () => {
 	it('says it has no command when it has updates for a source it does not know', async () => {
 		const w = await open({ getSystemPackages: check({ docker: { ...docker, origin: 'unknown', manual_command: '' } }) })
 
-		expect(w.find('.docker-line').text()).toContain('ReCasaOS does not know how Docker was installed here, so it shows no command.')
+		expect(w.find('.docker-line').text()).toContain('ZrinkOS does not know how Docker was installed here, so it shows no command.')
 		expect(w.find('.docker-line pre').exists()).toBe(false)
 	})
 
@@ -248,7 +249,7 @@ const enginePackages = [
 // packages that are not installed yet: Docker 29 needs nftables, Docker 28 did not
 const nftables = { name: 'nftables', current_version: '', candidate_version: '1.0.6-2+deb11u2', new: true }
 const libnftables = { name: 'libnftables1', current_version: '', candidate_version: '1.0.6-2+deb11u2', new: true }
-const planRefusal = 'The update would go beyond Docker\'s own packages and the few new ones they need, or could not be planned, so ReCasaOS will not run it.'
+const planRefusal = 'The update would go beyond Docker\'s own packages and the few new ones they need, or could not be planned, so ZrinkOS will not run it.'
 const dockerIdle = { supported: true, state: 'idle', outcome: '', error: '', error_code: '', exit_code: null, started_at: '', completed_at: '', from: '', to: '', not_returned: [], rollback_command: '', log: '' }
 const dockerRun = extra => ({ ...dockerIdle, ...extra })
 const running = dockerRun({ state: 'running', from: '28.0.4', started_at: '2026-10-09T10:00:00Z' })
@@ -354,14 +355,14 @@ describe('the button that updates Docker', () => {
 
 	it.each([
 		['unsupported', 'This machine cannot update Docker from here.'],
-		['origin', 'ReCasaOS only updates a Docker installed from Docker\'s own repository, and this one was not.'],
-		['held', 'The Docker packages are on hold, and a hold is deliberate: ReCasaOS does not override it. To update anyway, use the command below.'],
-		['daemon', 'ReCasaOS cannot reach Docker right now, so it will not update it. Check that Docker is running.'],
-		['swarm', 'This machine is part of a Docker swarm, which ReCasaOS does not update.'],
+		['origin', 'ZrinkOS only updates a Docker installed from Docker\'s own repository, and this one was not.'],
+		['held', 'The Docker packages are on hold, and a hold is deliberate: ZrinkOS does not override it. To update anyway, use the command below.'],
+		['daemon', 'ZrinkOS cannot reach Docker right now, so it will not update it. Check that Docker is running.'],
+		['swarm', 'This machine is part of a Docker swarm, which ZrinkOS does not update.'],
 		['plan', planRefusal],
-		['disk', 'There is less than 1 GiB of free disk space where the update needs it, so ReCasaOS will not start it. Free some space and check again.'],
+		['disk', 'There is less than 1 GiB of free disk space where the update needs it, so ZrinkOS will not start it. Free some space and check again.'],
 		['dpkg', 'A previous package operation was left unfinished on this machine. Finish it first, then check again.'],
-		['something-new', 'ReCasaOS did not update Docker.'],
+		['something-new', 'ZrinkOS did not update Docker.'],
 	])('refused with the code "%s": no button, this sentence, and the command to type', async (refusal, sentence) => {
 		const w = await openDocker({ getSystemPackages: dockerPackages({ available: false, refusal }) })
 
@@ -911,7 +912,7 @@ describe('starting the Docker update', () => {
 		await w.find('.docker-confirm-button').trigger('click')
 		await flushPromises()
 
-		expect(w.text()).toContain('ReCasaOS did not update Docker.')
+		expect(w.text()).toContain('ZrinkOS did not update Docker.')
 		expect(w.text().split(reason).length - 1).toBe(1)
 	})
 
@@ -968,8 +969,8 @@ describe('starting the Docker update', () => {
 	// "maintenance" carries a fact the sentence does not (which unit is running): the core's words stay under it
 	it.each([
 		['maintenance', [], 1, 'Another update or package operation is running on this machine. Try again when it is done.'],
-		['apps', ['nextcloud', 'immich'], 0, 'Some apps are busy right now, or ReCasaOS could not check. Try again in a few minutes. Busy apps: nextcloud, immich.'],
-		['apps', [], 0, 'Some apps are busy right now, or ReCasaOS could not check. Try again in a few minutes.'],
+		['apps', ['nextcloud', 'immich'], 0, 'Some apps are busy right now, or ZrinkOS could not check. Try again in a few minutes. Busy apps: nextcloud, immich.'],
+		['apps', [], 0, 'Some apps are busy right now, or ZrinkOS could not check. Try again in a few minutes.'],
 	])('for "%s" says it is a matter of waiting, with no new check of the packages', async (code, detail, shown, sentence) => {
 		const reason = 'english reason'
 		const getSystemPackages = vi.fn(dockerPackages())
@@ -2215,7 +2216,7 @@ describe('updating Docker while its packages are on hold', () => {
 	const names = ['docker-ce', 'docker-ce-cli', 'containerd.io']
 	const onHold = { held: true, held_packages: names }
 	const lineSentence = 'The Docker packages are on hold (docker-ce, docker-ce-cli, containerd.io). The Update Docker button updates them anyway, once you confirm, and puts the hold back afterwards.'
-	const notice = 'Docker\'s packages are on hold (docker-ce, docker-ce-cli, containerd.io). This update goes ahead anyway, as the terminal command with --allow-change-held-packages would. That command drops the hold on the packages it updates: ReCasaOS puts it back when the update has ended, and tells you whether it did.'
+	const notice = 'Docker\'s packages are on hold (docker-ce, docker-ce-cli, containerd.io). This update goes ahead anyway, as the terminal command with --allow-change-held-packages would. That command drops the hold on the packages it updates: ZrinkOS puts it back when the update has ended, and tells you whether it did.'
 	const tick = 'I know the packages are on hold and I want to update anyway'
 	const box = w => w.find('.docker-held-confirm input')
 	const confirmButton = w => w.find('.docker-confirm-button')
@@ -2278,7 +2279,7 @@ describe('updating Docker while its packages are on hold', () => {
 			const w = await openDocker({ getSystemPackages: dockerPackages({ available: false, refusal: 'held' }) })
 
 			expect(w.find('.docker-update-button').exists()).toBe(false)
-			expect(w.find('.docker-refusal').text()).toContain('a hold is deliberate: ReCasaOS does not override it. To update anyway, use the command below.')
+			expect(w.find('.docker-refusal').text()).toContain('a hold is deliberate: ZrinkOS does not override it. To update anyway, use the command below.')
 			expect(w.find('.docker-held').exists()).toBe(false)
 		})
 
@@ -2629,8 +2630,8 @@ describe('updating Docker while its packages are on hold', () => {
 			// The confirmation the person pressed a button in is gone, and the Docker line below is not in the live region: the refusal
 			// of the new check is said at the top, like the code of any other 409, and the Docker line does not repeat it.
 			const refusals = [
-				['disk', [], 'There is less than 1 GiB of free disk space where the update needs it, so ReCasaOS will not start it. Free some space and check again.'],
-				['apps', ['nextcloud', '', null, 'immich'], 'Some apps are busy right now, or ReCasaOS could not check. Try again in a few minutes. Busy apps: nextcloud, immich.'],
+				['disk', [], 'There is less than 1 GiB of free disk space where the update needs it, so ZrinkOS will not start it. Free some space and check again.'],
+				['apps', ['nextcloud', '', null, 'immich'], 'Some apps are busy right now, or ZrinkOS could not check. Try again in a few minutes. Busy apps: nextcloud, immich.'],
 			]
 			const afterAHold = [
 				['the 409 names the packages and the new check says nothing of a hold', { refusal_detail: names }, {}],
@@ -2856,7 +2857,7 @@ describe('the Docker update\'s words', () => {
 		'This Docker version also needs a package that is not installed yet: {names}.',
 		'This Docker version also needs these packages that are not installed yet: {names}.',
 		'Blocked by: {names}.',
-		'The update would go beyond Docker\'s own packages and the few new ones they need, or could not be planned, so ReCasaOS will not run it.',
+		'The update would go beyond Docker\'s own packages and the few new ones they need, or could not be planned, so ZrinkOS will not run it.',
 		'The update would have gone beyond Docker\'s own packages and the few new ones they need, so it was stopped before anything changed.',
 		'The update could not be started, so nothing was changed.',
 		'Preparing the Docker update... your apps keep running.',
@@ -2884,7 +2885,7 @@ describe('the Docker update\'s words', () => {
 		'In a test, the packages went back and Docker started, but the containers did not start again by themselves. Your images and volumes are in /var/lib/docker; check journalctl -u docker and your apps from the dashboard.',
 		'Going back to the previous major version is not supported: in a test the containers did not start again.',
 		'The Docker packages are on hold ({names}). The Update Docker button updates them anyway, once you confirm, and puts the hold back afterwards.',
-		'Docker\'s packages are on hold ({names}). This update goes ahead anyway, as the terminal command with --allow-change-held-packages would. That command drops the hold on the packages it updates: ReCasaOS puts it back when the update has ended, and tells you whether it did.',
+		'Docker\'s packages are on hold ({names}). This update goes ahead anyway, as the terminal command with --allow-change-held-packages would. That command drops the hold on the packages it updates: ZrinkOS puts it back when the update has ended, and tells you whether it did.',
 		'I know the packages are on hold and I want to update anyway',
 		'The Docker packages were put on hold since this window last checked, so the update did not start. It can still go ahead if you confirm it: press Update Docker again.',
 		'The hold on Docker\'s packages is in place again.',
@@ -2916,7 +2917,7 @@ describe('the Docker update\'s words', () => {
 	// the name of a command is not translated: the person types it
 	it('keeps the names of the commands in both languages', () => {
 		const unconfirmed = 'The hold on Docker\'s packages could not be confirmed after the update: check with apt-mark showhold.'
-		const notice = 'Docker\'s packages are on hold ({names}). This update goes ahead anyway, as the terminal command with --allow-change-held-packages would. That command drops the hold on the packages it updates: ReCasaOS puts it back when the update has ended, and tells you whether it did.'
+		const notice = 'Docker\'s packages are on hold ({names}). This update goes ahead anyway, as the terminal command with --allow-change-held-packages would. That command drops the hold on the packages it updates: ZrinkOS puts it back when the update has ended, and tells you whether it did.'
 
 		for (const [key, command] of [[unconfirmed, 'apt-mark showhold'], [notice, '--allow-change-held-packages']]) {
 			expect(en[key]).toContain(command)
@@ -2925,13 +2926,13 @@ describe('the Docker update\'s words', () => {
 	})
 
 	// a French that says the hold is left alone, or that nobody puts it back, would be the old promise again in other words
-	it('says in French that the update drops the hold, that ReCasaOS puts it back, and that the offer may have changed for a hold', () => {
+	it('says in French that the update drops the hold, that ZrinkOS puts it back, and that the offer may have changed for a hold', () => {
 		const line = 'The Docker packages are on hold ({names}). The Update Docker button updates them anyway, once you confirm, and puts the hold back afterwards.'
-		const notice = 'Docker\'s packages are on hold ({names}). This update goes ahead anyway, as the terminal command with --allow-change-held-packages would. That command drops the hold on the packages it updates: ReCasaOS puts it back when the update has ended, and tells you whether it did.'
+		const notice = 'Docker\'s packages are on hold ({names}). This update goes ahead anyway, as the terminal command with --allow-change-held-packages would. That command drops the hold on the packages it updates: ZrinkOS puts it back when the update has ended, and tells you whether it did.'
 
 		expect(fr[line]).toContain('puis remet le blocage en place')
 		expect(fr[notice]).toContain('Cette commande lève le blocage des paquets qu\'elle met à jour')
-		expect(fr[notice]).toContain('ReCasaOS le remet en place quand la mise à jour est terminée, et vous dit s\'il l\'a fait')
+		expect(fr[notice]).toContain('ZrinkOS le remet en place quand la mise à jour est terminée, et vous dit s\'il l\'a fait')
 		expect(fr['The hold on Docker\'s packages is in place again.']).toContain('de nouveau en place')
 		// the box and the notice are above the footer that carries this sentence (see "shows a notice and a box to tick before the tables")
 		expect(fr['Tick the box above to continue.']).toContain('ci-dessus')

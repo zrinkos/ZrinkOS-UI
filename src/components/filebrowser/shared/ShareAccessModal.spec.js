@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { describe, expect, it, vi } from 'vitest'
 import ShareAccessModal from '@/components/filebrowser/shared/ShareAccessModal.vue'
 
@@ -118,7 +119,7 @@ describe('changing an existing share', () => {
 
 // A CasaOS without members reads username alone: without it a protected share
 // would be created, or edited back, as a guest share open to anybody.
-describe('a box whose CasaOS knows no members', () => {
+describe('a box whose ZrinkOS knows no members', () => {
 	it('gets the account that can write as username, else the first', async () => {
 		const { vm, update, save } = modal({ id: 4, path: '/DATA/flare', members: [{ username: 'anna', read_only: true }] })
 

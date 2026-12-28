@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { describe, expect, it } from 'vitest'
 import { appEntry, BOX_NAME, certText, leaveWarning, reasonText, sharedApps, shareErrorText, tunnelText } from './shareWords.js'
 
@@ -27,7 +28,7 @@ describe('the wording of the public sharing', () => {
 	it('says why sharing is not available', () => {
 		expect(reasonText('remote-access', t)).toBe('Public sharing goes through remote access: turn it on first.')
 		expect(reasonText('relay', t)).toBe('This relay does not support public sharing yet.')
-		expect(reasonText('gateway', t)).toBe('This box\'s gateway is too old for public sharing: update ReCasaOS.')
+		expect(reasonText('gateway', t)).toBe('This box\'s gateway is too old for public sharing: update ZrinkOS.')
 		expect(reasonText('master', t)).toBe('Waiting for the master to register this box at the relay. Update the master if this lasts.')
 		expect(reasonText('other', t)).toBe('Public sharing is not available on this box.')
 		expect(reasonText('', t)).toBe('')

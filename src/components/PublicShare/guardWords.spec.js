@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { describe, expect, it } from 'vitest'
 import { actionText, countryName, guardErrorText, reasonText, relayReasonText } from './guardWords.js'
 import { shareErrorText } from './shareWords.js'
@@ -53,7 +54,7 @@ describe('the words of the protection', () => {
 		})
 
 		it('keeps the generic sentence for the Gateway\'s long path and a bad request', () => {
-			const generic = 'The settings were refused. Try again, or update ReCasaOS.'
+			const generic = 'The settings were refused. Try again, or update ZrinkOS.'
 			expect(guardErrorText(err('bad_policy:apps["host"].policy.waf'), t)).toBe(generic)
 			expect(guardErrorText(err('bad_request'), t)).toBe(generic)
 		})
@@ -66,7 +67,7 @@ describe('the words of the protection', () => {
 		})
 
 		it('says the same for an old gateway when sharing an app', () => {
-			const sentence = 'This box\'s gateway is too old to protect shared apps: update ReCasaOS.'
+			const sentence = 'This box\'s gateway is too old to protect shared apps: update ZrinkOS.'
 			expect(guardErrorText(err('gateway_unsupported'), t)).toBe(sentence)
 			expect(shareErrorText(err('gateway_unsupported'), t)).toBe(sentence)
 		})

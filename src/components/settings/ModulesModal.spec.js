@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { mount } from '@vue/test-utils'
 import Buefy, { BModal } from 'buefy'
@@ -198,7 +199,7 @@ describe('the list of modules', () => {
 		expect(text('.modules-description')).toContain('Create and run virtual machines')
 		expect(text('.modules-description')).toContain('A virtual machine can be given a USB device')
 		expect(text('.modules-tier')).toBe('Community')
-		expect(text('.modules-tier-sentence')).toBe('Written outside ReCasaOS, reviewed when it entered the catalogue, not tested by ReCasaOS.')
+		expect(text('.modules-tier-sentence')).toBe('Written outside ZrinkOS, reviewed when it entered the catalogue, not tested by ZrinkOS.')
 		expect(text('.modules-offered')).toBe('Version offered: v0.1.0')
 		expect(wrapper.find('.modules-install').exists()).toBe(true)
 		expect(wrapper.find('.modules-install').text()).toBe('Install')
@@ -209,10 +210,10 @@ describe('the list of modules', () => {
 	describe('who wrote the module', () => {
 		const foreign = { repository: 'someone/CasaOS-Virt', foreign: true }
 
-		it('says a module written outside ReCasaOS, with a link to its repository', async () => {
+		it('says a module written outside ZrinkOS, with a link to its repository', async () => {
 			await open(listRaw([moduleRaw(foreign)]))
 
-			expect(text('.modules-origin')).toContain('Written by someone, not by ReCasaOS.')
+			expect(text('.modules-origin')).toContain('Written by someone, not by ZrinkOS.')
 			const link = wrapper.find('.modules-origin-link')
 			expect(link.text()).toBe('See its repository')
 			expect(link.attributes('href')).toBe('https://github.com/someone/CasaOS-Virt')
@@ -220,10 +221,10 @@ describe('the list of modules', () => {
 			expect(link.attributes('rel')).toBe('noopener noreferrer')
 		})
 
-		it('says "written outside ReCasaOS" with no name and no link when the repository is refused', async () => {
+		it('says "written outside ZrinkOS" with no name and no link when the repository is refused', async () => {
 			await open(listRaw([moduleRaw({ repository: 'javascript:alert(1)', foreign: true })]))
 
-			expect(text('.modules-origin')).toBe('Written outside ReCasaOS.')
+			expect(text('.modules-origin')).toBe('Written outside ZrinkOS.')
 			expect(wrapper.find('.modules-origin-link').exists()).toBe(false)
 			expect(wrapper.find('.modules-origin a').exists()).toBe(false)
 		})
@@ -239,7 +240,7 @@ describe('the list of modules', () => {
 			i18n.global.locale = 'fr_fr'
 			await open(listRaw([moduleRaw(foreign)]))
 
-			expect(text('.modules-origin')).toContain('Écrit par someone, pas par ReCasaOS.')
+			expect(text('.modules-origin')).toContain('Écrit par someone, pas par ZrinkOS.')
 			expect(text('.modules-origin-link')).toBe('Voir son dépôt')
 		})
 	})
@@ -330,7 +331,7 @@ describe('the list of modules', () => {
 			expect(calls.getModules).toHaveBeenCalledTimes(1)
 		})
 
-		it('says the catalogue that cannot be read in its own words, and not that ReCasaOS no longer offers the module', async () => {
+		it('says the catalogue that cannot be read in its own words, and not that ZrinkOS no longer offers the module', async () => {
 			await open(listRaw([owned()]))
 			calls.setModuleAutoUpdate.mockImplementation(failure(refused('catalogue', {})))
 			await input().setValue(true)
@@ -442,7 +443,7 @@ describe('the list of modules', () => {
 	it('says a module of the core in its words', async () => {
 		await open(listRaw([moduleRaw({ tier: 'core' })]))
 
-		expect(text('.modules-tier')).toBe('Maintained by ReCasaOS')
+		expect(text('.modules-tier')).toBe('Maintained by ZrinkOS')
 		expect(text('.modules-tier-sentence')).toBe(TIERS.core.sentence)
 	})
 
@@ -467,8 +468,8 @@ describe('the list of modules', () => {
 		expect(text('.modules-unsupported')).toContain('This machine cannot have this module.')
 		expect(texts('.modules-reason')).toEqual([
 			'This operating system is not one that the module supports.',
-			'This release of ReCasaOS is too old for the module. Update ReCasaOS first.',
-			'ReCasaOS gave a reason that this page does not know: brand_new.',
+			'This release of ZrinkOS is too old for the module. Update ZrinkOS first.',
+			'ZrinkOS gave a reason that this page does not know: brand_new.',
 		])
 		expect(wrapper.find('.modules-install').exists()).toBe(false)
 		expect(wrapper.find('.modules-remove').exists()).toBe(false)
@@ -485,7 +486,7 @@ describe('the list of modules', () => {
 	it('says a module that the catalogue no longer has, and offers to remove it', async () => {
 		await open(listRaw([moduleRaw({ catalogue: false, tier: '', tag: '', installed: { version: 'v0.1.0' }, system: { supported: false, reasons: ['catalogue'] } })]))
 
-		expect(text('.modules-gone')).toBe('ReCasaOS no longer offers this module.')
+		expect(text('.modules-gone')).toBe('ZrinkOS no longer offers this module.')
 		expect(wrapper.find('.modules-unsupported').exists()).toBe(false)
 		expect(wrapper.find('.modules-remove').exists()).toBe(true)
 		expect(wrapper.find('.modules-install').exists()).toBe(false)
@@ -672,7 +673,7 @@ describe('the plan of an install', () => {
 		await press('.modules-details-toggle')
 		expect(text('.modules-size-archive')).toBe('Download of the module: 3 MiB')
 		expect(text('.modules-archive-url')).toBe(`The module comes from: ${URL_OK}`)
-		expect(text('.modules-dialog-tier-sentence')).toBe('Written outside ReCasaOS, reviewed when it entered the catalogue, not tested by ReCasaOS.')
+		expect(text('.modules-dialog-tier-sentence')).toBe('Written outside ZrinkOS, reviewed when it entered the catalogue, not tested by ZrinkOS.')
 		expect(text('.modules-stay')).toBe('The packages stay on the machine if you remove the module later.')
 		expect(wrapper.findAll('.modules-check')).toHaveLength(9)
 		expect(wrapper.findAll('.modules-check').every(check => check.classes().includes('is-passed'))).toBe(true)
@@ -703,7 +704,7 @@ describe('the plan of an install', () => {
 		await installDialog({ packages: { to_install: ['a'], to_upgrade: [], download_bytes: 1, extra_bytes: 1, known: false } })
 
 		expect(wrapper.find('.modules-size-download').exists()).toBe(false)
-		expect(text('.modules-size-unknown')).toBe('ReCasaOS could not tell how much apt downloads.')
+		expect(text('.modules-size-unknown')).toBe('ZrinkOS could not tell how much apt downloads.')
 	})
 
 	it('lists at most 100 packages', async () => {
@@ -1018,11 +1019,11 @@ describe('the install', () => {
 		await press('.modules-dialog-ok')
 
 		expect(text('.modules-dialog .modules-call-sentence')).toBe(REASONS.busy)
-		expect(text('.modules-dialog .modules-call-detail')).toBe('Reported by ReCasaOS: an upgrade of the operating system is open')
+		expect(text('.modules-dialog .modules-call-detail')).toBe('Reported by ZrinkOS: an upgrade of the operating system is open')
 		await press('.modules-dialog-cancel')
 
 		expect(text('.modules-busy-sentence')).toBe(REASONS.busy)
-		expect(text('.modules-busy-detail')).toBe('Reported by ReCasaOS: an upgrade of the operating system is open')
+		expect(text('.modules-busy-detail')).toBe('Reported by ZrinkOS: an upgrade of the operating system is open')
 		expect(wrapper.find('.modules-install').attributes('disabled')).toBeDefined()
 		expect(calls.getModules).toHaveBeenCalledTimes(2)
 
@@ -1039,7 +1040,7 @@ describe('the install', () => {
 		await press('.modules-dialog-cancel')
 
 		expect(wrapper.find('.modules-busy').exists()).toBe(true)
-		expect(text('.modules-busy-detail')).toBe('Reported by ReCasaOS: dpkg is locked')
+		expect(text('.modules-busy-detail')).toBe('Reported by ZrinkOS: dpkg is locked')
 		expect(wrapper.find('.modules-install').attributes('disabled')).toBeDefined()
 	})
 
@@ -1288,12 +1289,12 @@ describe('the job', () => {
 			await tick(MODULE_POLL_MS.running)
 			await tick(POLL_MS.error * 3)
 
-			expect(text('.modules-outage-message')).toBe('ReCasaOS does not answer. It may be restarting. This page tries again by itself.')
+			expect(text('.modules-outage-message')).toBe('ZrinkOS does not answer. It may be restarting. This page tries again by itself.')
 			expect(text('.modules-outage-elapsed')).toMatch(/^No answer for \d+ s\.$/)
-			expect(text('.modules-live')).toBe('ReCasaOS does not answer. It may be restarting. This page tries again by itself.')
+			expect(text('.modules-live')).toBe('ZrinkOS does not answer. It may be restarting. This page tries again by itself.')
 
 			await tick(RESTART_LOOK_AFTER_MS)
-			expect(text('.modules-outage-message')).toContain('ReCasaOS has not answered for')
+			expect(text('.modules-outage-message')).toContain('ZrinkOS has not answered for')
 			expect(text('.modules-outage-message')).toContain('Look at the machine')
 			expect(text('.modules-outage-message')).not.toContain('waiting for you')
 			expect(wrapper.find('.modules-outage').html()).toContain('is-danger')
@@ -1425,9 +1426,9 @@ describe('the job', () => {
 
 		it.each([
 			['start_failed', 'start', 'The service of the module would not start.'],
-			['start_failed', '', 'ReCasaOS could not start the job. Nothing was changed.'],
+			['start_failed', '', 'ZrinkOS could not start the job. Nothing was changed.'],
 			['route_timeout', 'route', REASONS.route_timeout],
-			['brand_new', 'unpack', 'ReCasaOS gave a reason that this page does not know: brand_new.'],
+			['brand_new', 'unpack', 'ZrinkOS gave a reason that this page does not know: brand_new.'],
 		])('says the code %s of the step %j in its sentence', async (code, step, sentence) => {
 			await stopped({ code, step, undo: 'rolled_back' })
 
@@ -1438,7 +1439,7 @@ describe('the job', () => {
 			await stopped({ code: 'start_failed', step: 'start', undo: 'rolled_back', kept_packages: ['qemu-utils', 'libvirt-daemon-system'] })
 
 			expect(text('.modules-kept-some')).toBe('These are the packages the module needs: qemu-utils, libvirt-daemon-system. Some may have been on the machine before the install.')
-			expect(text('.modules-kept-purge')).toContain('ReCasaOS never runs it.')
+			expect(text('.modules-kept-purge')).toContain('ZrinkOS never runs it.')
 			expect(text('.modules-kept-command code')).toBe('apt-get purge qemu-utils libvirt-daemon-system')
 			await wrapper.find('.modules-kept-command button').trigger('click')
 			await settle()
@@ -1699,7 +1700,7 @@ describe('the remove', () => {
 		await press('.modules-dialog-ok')
 		await press('.modules-dialog-cancel')
 
-		expect(text('.modules-busy-detail')).toBe('Reported by ReCasaOS: a package manager holds the lock')
+		expect(text('.modules-busy-detail')).toBe('Reported by ZrinkOS: a package manager holds the lock')
 		expect(wrapper.find('.modules-remove').attributes('disabled')).toBeDefined()
 	})
 
@@ -2093,7 +2094,7 @@ describe('a plan that cannot be confirmed says why', () => {
 		expect(text('.modules-dialog .modules-unhold-command code')).toBe('apt-mark unhold ovmf')
 	})
 
-	it('says a release of ReCasaOS that cannot be told as that, and not as one that is too old', async () => {
+	it('says a release of ZrinkOS that cannot be told as that, and not as one that is too old', async () => {
 		await open()
 		await installDialog({ refused: 'recasaos', plan_id: '', checks: okChecks().map(check => check.code === 'recasaos' ? { ...check, ok: false, detail: 'unknown' } : check) })
 
@@ -2142,7 +2143,7 @@ describe('what a window says while the core cannot be read', () => {
 		calls.getModuleStatus.mockImplementation(failure(refused('internal', {}, 500)))
 		await tick(MODULE_POLL_MS.running)
 
-		expect(text('.modules-outage-message')).toContain('ReCasaOS answered with an error. This page tries again by itself.')
+		expect(text('.modules-outage-message')).toContain('ZrinkOS answered with an error. This page tries again by itself.')
 		expect(text('.modules-outage-message')).toContain('internal')
 		expect(wrapper.find('.modules-outage').text()).not.toMatch(/restarting/)
 	})
@@ -2153,7 +2154,7 @@ describe('what a window says while the core cannot be read', () => {
 		calls.getModuleStatus.mockImplementation(failure({ response: { status: 502, data: '<html>' } }))
 		await tick(MODULE_POLL_MS.running)
 
-		expect(text('.modules-outage-message')).toBe('ReCasaOS does not answer. It may be restarting. This page tries again by itself.')
+		expect(text('.modules-outage-message')).toBe('ZrinkOS does not answer. It may be restarting. This page tries again by itself.')
 	})
 
 	// the clock of the silence goes on across a tab that was hidden: the page was not asking, and the core was no more answering
@@ -2162,7 +2163,7 @@ describe('what a window says while the core cannot be read', () => {
 		calls.getModuleStatus.mockReset()
 		calls.getModuleStatus.mockImplementation(failure({ code: 'ERR_NETWORK', request: {} }))
 		await tick(MODULE_POLL_MS.running)
-		expect(text('.modules-outage-message')).toContain('ReCasaOS does not answer')
+		expect(text('.modules-outage-message')).toContain('ZrinkOS does not answer')
 
 		Object.defineProperty(document, 'hidden', { value: true, configurable: true })
 		document.dispatchEvent(new Event('visibilitychange'))
@@ -2173,7 +2174,7 @@ describe('what a window says while the core cannot be read', () => {
 		await tick(0)
 
 		expect(calls.getModuleStatus).toHaveBeenCalledTimes(2)
-		expect(text('.modules-outage-message')).toContain('ReCasaOS has not answered for 20 min')
+		expect(text('.modules-outage-message')).toContain('ZrinkOS has not answered for 20 min')
 		expect(wrapper.find('.modules-outage').html()).toContain('is-danger')
 	})
 
@@ -2188,7 +2189,7 @@ describe('what a window says while the core cannot be read', () => {
 		document.dispatchEvent(new Event('visibilitychange'))
 		await tick(0)
 
-		expect(text('.modules-outage-message')).toBe('ReCasaOS does not answer. It may be restarting. This page tries again by itself.')
+		expect(text('.modules-outage-message')).toBe('ZrinkOS does not answer. It may be restarting. This page tries again by itself.')
 		expect(wrapper.find('.modules-outage-elapsed').exists()).toBe(false)
 	})
 })
@@ -2230,7 +2231,7 @@ describe('the busy flag', () => {
 
 		expect(text('.modules-busy-sentence')).toBe(REASONS.busy)
 		expect(text('.modules-busy-message')).toBe(TEXT.busy.os_upgrade)
-		expect(text('.modules-busy-detail')).toBe('Reported by ReCasaOS: the upgrade flag is open')
+		expect(text('.modules-busy-detail')).toBe('Reported by ZrinkOS: the upgrade flag is open')
 	})
 
 	it('asks again for the list and for the jobs when Check again is pressed, and follows a job it finds', async () => {
@@ -2852,7 +2853,7 @@ describe('the page', () => {
 		i18n.global.locale = 'fr_fr'
 		await open()
 
-		expect(text('.modules-tier-sentence')).toBe('Écrit hors de ReCasaOS, relu à son entrée au catalogue, non testé par ReCasaOS.')
+		expect(text('.modules-tier-sentence')).toBe('Écrit hors de ZrinkOS, relu à son entrée au catalogue, non testé par ZrinkOS.')
 		expect(text('.modules-offered')).toBe('Version proposée : v0.1.0')
 		expect(wrapper.find('.modules-install').text()).toBe('Installer')
 	})
@@ -2881,7 +2882,7 @@ describe('the update of an installed module', () => {
 		wrapper.find('.modules-update-button').element.focus()
 		await press('.modules-update-button')
 	}
-	describe('a module written outside ReCasaOS', () => {
+	describe('a module written outside ZrinkOS', () => {
 		const foreign = { repository: 'someone/CasaOS-Virt', foreign: true }
 		const ok = () => wrapper.find('.modules-dialog-ok')
 		const tick = async (selector) => {
@@ -2893,12 +2894,12 @@ describe('the update of an installed module', () => {
 			await open(listRaw([moduleRaw(foreign)]))
 			await installDialog()
 
-			expect(text('.modules-dialog-origin')).toContain('Written by someone, not by ReCasaOS.')
+			expect(text('.modules-dialog-origin')).toContain('Written by someone, not by ZrinkOS.')
 			expect(text('.modules-dialog-origin')).toContain('It runs with every right on this machine.')
 			const link = wrapper.find('.modules-dialog-origin a')
 			expect(link.attributes('href')).toBe('https://github.com/someone/CasaOS-Virt')
 			expect([link.attributes('target'), link.attributes('rel')]).toEqual(['_blank', 'noopener noreferrer'])
-			expect(text('.modules-dialog-understood')).toBe('I understand that ReCasaOS did not write this module')
+			expect(text('.modules-dialog-understood')).toBe('I understand that ZrinkOS did not write this module')
 			expect(ok().attributes('disabled')).toBeDefined()
 
 			await tick('.modules-dialog-understood input')
@@ -2945,7 +2946,7 @@ describe('the update of an installed module', () => {
 			await open(listRaw([moduleRaw({ repository: '../x', foreign: true })]))
 			await installDialog()
 
-			expect(text('.modules-dialog-origin')).toContain('Written outside ReCasaOS.')
+			expect(text('.modules-dialog-origin')).toContain('Written outside ZrinkOS.')
 			expect(wrapper.find('.modules-dialog-origin a').exists()).toBe(false)
 		})
 
@@ -2980,7 +2981,7 @@ describe('the update of an installed module', () => {
 			const checks = [{ code: 'catalogue', ok: true, detail: '' }, { code: 'withdrawn', ok: false, detail: reason }]
 			await open(listRaw([moduleRaw(foreign)]))
 			await installDialog({ refused: 'withdrawn', plan_id: '', checks })
-			expect(text('.modules-refused')).toContain(`ReCasaOS withdrew this version from the catalogue: ${reason}`)
+			expect(text('.modules-refused')).toContain(`ZrinkOS withdrew this version from the catalogue: ${reason}`)
 			expect(wrapper.find('.modules-refused b').exists()).toBe(false)
 
 			await press('.modules-dialog-cancel')
@@ -2988,7 +2989,7 @@ describe('the update of an installed module', () => {
 			await tick('.modules-dialog-understood input')
 			calls.installModule.mockImplementation(failure(refused('withdrawn', { reason, checks })))
 			await press('.modules-dialog-ok')
-			expect(text('.modules-dialog .modules-call-sentence')).toBe(`ReCasaOS withdrew this version from the catalogue: ${reason}`)
+			expect(text('.modules-dialog .modules-call-sentence')).toBe(`ZrinkOS withdrew this version from the catalogue: ${reason}`)
 		})
 
 		describe('the origin is read after the plan', () => {
@@ -2999,7 +3000,7 @@ describe('the update of an installed module', () => {
 				calls.getModules.mockImplementation(() => answer(listRaw([moduleRaw(foreign)])))
 				await installDialog()
 
-				expect(text('.modules-dialog-origin')).toContain('Written by someone, not by ReCasaOS.')
+				expect(text('.modules-dialog-origin')).toContain('Written by someone, not by ZrinkOS.')
 				expect(ok().attributes('disabled')).toBeDefined()
 			})
 
@@ -3073,7 +3074,7 @@ describe('the update of an installed module', () => {
 			it('says the new owner when the module now comes from another repository', async () => {
 				await replanned(listRaw([moduleRaw({ repository: 'other/CasaOS-Virt', foreign: true })]))
 
-				expect(text('.modules-dialog-origin')).toContain('Written by other, not by ReCasaOS.')
+				expect(text('.modules-dialog-origin')).toContain('Written by other, not by ZrinkOS.')
 				expect(wrapper.find('.modules-dialog-origin a').attributes('href')).toBe('https://github.com/other/CasaOS-Virt')
 				expect(ok().attributes('disabled')).toBeDefined()
 			})
@@ -3104,7 +3105,7 @@ describe('the update of an installed module', () => {
 			await open(listRaw([moduleRaw(foreign)]))
 			await installDialog()
 
-			expect(text('.modules-dialog-understood')).toBe('Je comprends que ReCasaOS n\'a pas écrit ce module')
+			expect(text('.modules-dialog-understood')).toBe('Je comprends que ZrinkOS n\'a pas écrit ce module')
 			expect(text('.modules-dialog-origin')).toContain('Il s\'exécute avec tous les droits sur cette machine.')
 		})
 	})
@@ -3223,7 +3224,7 @@ describe('the update of an installed module', () => {
 			expect(text('.modules-update-added-heading')).toBe('These packages will be installed')
 			expect(texts('.modules-added li')).toEqual(['qemu-img'])
 			expect(texts('.modules-dropped li')).toEqual(['old-helper'])
-			expect(text('.modules-dropped-note')).toBe('They stay on the machine: ReCasaOS never removes a package.')
+			expect(text('.modules-dropped-note')).toBe('They stay on the machine: ZrinkOS never removes a package.')
 			// the list of what apt installs is the one above: it is not said twice
 			expect(wrapper.findAll('.modules-dialog .modules-names:not(.modules-added):not(.modules-dropped):not(.modules-upgrades)')).toHaveLength(0)
 			expect(text('.modules-size-download')).toBe('Download of the packages: 1 MiB')
@@ -3343,7 +3344,7 @@ describe('the update of an installed module', () => {
 
 			expect(text('.modules-dialog-title')).toBe('Mettre à jour Virtual machines')
 			expect(text('.modules-dialog-ok')).toBe('Mettre à jour le module')
-			expect(text('.modules-dropped-note')).toBe('Ils restent sur la machine : ReCasaOS ne supprime jamais un paquet.')
+			expect(text('.modules-dropped-note')).toBe('Ils restent sur la machine : ZrinkOS ne supprime jamais un paquet.')
 		})
 	})
 

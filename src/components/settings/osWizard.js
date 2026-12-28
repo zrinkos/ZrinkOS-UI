@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 /**
  * The guided journey of the upgrade of the operating system, as a function of the views the window already has: the status of the run, the
  * readiness report and the plan. Nothing here asks the core or keeps anything: the window can be reloaded, or opened in another browser, and
@@ -93,7 +94,7 @@ export const TEXT = {
 // What the person does next, by where the journey stands.
 export const NEXT = {
 	reading: 'Reading the state of the machine.',
-	unknown: 'This page does not know the state of the operation. Look at the machine, or update ReCasaOS.',
+	unknown: 'This page does not know the state of the operation. Look at the machine, or update ZrinkOS.',
 	unavailable: 'The upgrade guide is not available for this machine.',
 	stale: 'The state shown is the last one that was read. This page keeps asking.',
 	stopped: 'The operation stopped at this step. Read why below and use the buttons of the operation.',

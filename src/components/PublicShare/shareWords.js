@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 // The words of the public sharing, from what the core sends. Pure: `t` is this.$t, and every key is a literal
 // call of t with a string so that shareKeys.spec.js finds it. Nothing here builds a public URL: the core sends them.
 
@@ -16,7 +17,7 @@ export function reasonText(reason, t) {
 		case '': return ''
 		case 'remote-access': return t('Public sharing goes through remote access: turn it on first.')
 		case 'relay': return t('This relay does not support public sharing yet.')
-		case 'gateway': return t('This box\'s gateway is too old for public sharing: update ReCasaOS.')
+		case 'gateway': return t('This box\'s gateway is too old for public sharing: update ZrinkOS.')
 		case 'master': return t('Waiting for the master to register this box at the relay. Update the master if this lasts.')
 		default: return t('Public sharing is not available on this box.')
 	}
@@ -24,7 +25,7 @@ export function reasonText(reason, t) {
 
 // the 400 of the core when the Gateway has no protection routes (sharing an app or writing the protection)
 export function gatewayUnsupportedText(t) {
-	return t('This box\'s gateway is too old to protect shared apps: update ReCasaOS.')
+	return t('This box\'s gateway is too old to protect shared apps: update ZrinkOS.')
 }
 
 export function certText(cert, locale, t) {

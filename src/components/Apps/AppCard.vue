@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div :class="{ 'is-compact': compact, 'has-readings': apiWidgets.length > 0 }" :role="compact ? 'button' : undefined" :tabindex="compact ? 0 : undefined" class="common-card is-flex is-align-items-center is-justify-content-center  app-card"
 		@click="compact && openFromCard($event)" @contextmenu="openMenuFromCard" @touchstart.passive="heldByTouch = false" @touchend="liftAfterMenu" @keydown.enter.self="compact && openFromCard($event)" @mouseleave="hover = true" @mouseover="onOver">
@@ -317,7 +318,7 @@
 							{{ stoppedForBackup }}
 						</p>
 						<p v-if="item.compose_load_error" class="one-line has-text-warning _facts" :title="item.compose_load_error">
-							{{ $t('CasaOS cannot read its compose file.') }}
+							{{ $t('ZrinkOS cannot read its compose file.') }}
 						</p>
 					</div>
 				</div>
@@ -553,7 +554,7 @@ export default {
 			if (this.isRecreating) {
 				return this.$t('Recreating')
 			} else if (this.isContainerApp) {
-				return this.$t('Import to CasaOS')
+				return this.$t('Import to ZrinkOS')
 			} else if (this.item.app_type === 'system') {
 				return this.$t('Open')
 			} else if (this.isUpdating) {
@@ -1281,7 +1282,7 @@ export default {
 			this.closeMenu()
 			this.$buefy.dialog.confirm({
 				title: this.$t('Attention'),
-				message: escape(this.$t('Delete {name}? What CasaOS cloned, built or started for it goes with it; the repository itself is not touched.', { name: this.containerName })),
+				message: escape(this.$t('Delete {name}? What ZrinkOS cloned, built or started for it goes with it; the repository itself is not touched.', { name: this.containerName })),
 				type: 'is-dark',
 				confirmText: this.$t('Delete'),
 				cancelText: this.$t('Cancel'),
@@ -1360,7 +1361,7 @@ export default {
 			this.closeMenu()
 			this.$buefy.dialog.confirm({
 				title: this.$t('Attention'),
-				message: escape(this.$t('{name} will be stopped and replaced by a new container running the newest image. Its volumes and bind mounts are carried over with the data in them; anything written elsewhere inside the container is lost with it. Its settings are copied from the container as it runs now, and CasaOS keeps no copy of them: this container was imported, not installed by CasaOS. If no newer image is published, nothing is touched.', { name: this.containerName })),
+				message: escape(this.$t('{name} will be stopped and replaced by a new container running the newest image. Its volumes and bind mounts are carried over with the data in them; anything written elsewhere inside the container is lost with it. Its settings are copied from the container as it runs now, and ZrinkOS keeps no copy of them: this container was imported, not installed by ZrinkOS. If no newer image is published, nothing is touched.', { name: this.containerName })),
 				type: 'is-dark',
 				confirmText: this.$t('Recreate container'),
 				cancelText: this.$t('Cancel'),

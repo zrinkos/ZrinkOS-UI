@@ -88,7 +88,7 @@
 								<template v-if="row.online && row.version">
 									<b-tag v-if="isUpdating(row)" size="is-small" type="is-info">{{ $t('Updating…') }}</b-tag>
 									<!-- the master updates from its own settings: for it the tag only says so -->
-									<button v-else-if="row.version.available && row.version.latest && !row.self" :title="$t('Update ReCasaOS on {name}?', { name: row.name })" class="tag is-small is-info fleet-update" type="button" @click="confirmUpdate(row)">{{ $t('Update available: {version}', { version: row.version.latest }) }}</button>
+									<button v-else-if="row.version.available && row.version.latest && !row.self" :title="$t('Update ZrinkOS on {name}?', { name: row.name })" class="tag is-small is-info fleet-update" type="button" @click="confirmUpdate(row)">{{ $t('Update available: {version}', { version: row.version.latest }) }}</button>
 									<b-tag v-else-if="row.version.available && row.version.latest" :title="$t('Update the master from its own settings')" size="is-small" type="is-info">{{ $t('Update available: {version}', { version: row.version.latest }) }}</b-tag>
 									<b-tag v-else size="is-small" type="is-success">{{ $t('Up to date') }}</b-tag>
 								</template>
@@ -405,7 +405,7 @@ export default {
 		// asked first, as on the Updates tab: the box goes offline while it updates
 		confirmUpdate(row) {
 			this.$buefy.dialog.confirm({
-				title: this.$t('Update ReCasaOS on {name}?', { name: row.name }),
+				title: this.$t('Update ZrinkOS on {name}?', { name: row.name }),
 				message: this.$t('The box goes offline for a few minutes and comes back with its new version.'),
 				type: 'is-warning',
 				hasIcon: true,
@@ -526,7 +526,7 @@ export default {
 			if (!row.online) {
 				return this.$t('The box is offline')
 			}
-			return row.canHandover ? '' : this.$t('Update ReCasaOS on it first')
+			return row.canHandover ? '' : this.$t('Update ZrinkOS on it first')
 		},
 		// asked first, with what the change leaves behind: the boxes away, the boxes too old, the alert channels
 		confirmHandover(row) {

@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { readFileSync } from 'node:fs'
 import { flushPromises, mount } from '@vue/test-utils'
@@ -170,7 +171,7 @@ describe('the domains settings', () => {
 
 	it('says a core without domains is too old', async () => {
 		const wrapper = await open({ list: refuse('Not Found', 404) })
-		expect(wrapper.find('[data-domains-error]').text()).toBe('This box is too old for domains: update ReCasaOS.')
+		expect(wrapper.find('[data-domains-error]').text()).toBe('This box is too old for domains: update ZrinkOS.')
 		expect(wrapper.find('[data-domain-form]').exists()).toBe(false)
 	})
 

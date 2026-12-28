@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { describe, expect, it } from 'vitest'
 import { emptyLayout } from '../layout/schema'
 import { appMenu, appMoreMenu, appsMenu, deskMenu, folderMenu, powerMenu, sortMenu, viewMenu, widgetMenu } from './menus'
@@ -217,7 +218,7 @@ describe('the update choices of an app', () => {
 		}
 	})
 
-	it('keeps them from an app git deploys and one ReCasaOS does not run', () => {
+	it('keeps them from an app git deploys and one ZrinkOS does not run', () => {
 		expect(rows({ ...v2, before_update: true, git: {} })).toEqual([])
 		expect(rows({ app_type: 'v1app', before_update: true })).toEqual([])
 	})

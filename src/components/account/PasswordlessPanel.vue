@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="passwordless-panel">
 		<template v-if="step === 'codes'">
@@ -52,7 +53,7 @@
 			</p>
 			<ConfirmIdentity v-if="step === 'confirm'" passkey-only @confirmed="token => goPasswordless(token)" />
 			<p v-else-if="unavailable" class="has-text-emphasis-04 has-text-gray-font _unavailable">
-				{{ unavailable === 'unsupported' ? $t('This browser cannot use passkeys. Open ReCasaOS in a recent browser to add one.') : $t('Passkeys need an https:// address with a domain name. Open ReCasaOS at that address to add one.') }}
+				{{ unavailable === 'unsupported' ? $t('This browser cannot use passkeys. Open ZrinkOS in a recent browser to add one.') : $t('Passkeys need an https:// address with a domain name. Open ZrinkOS at that address to add one.') }}
 			</p>
 			<p v-else-if="!here" class="has-text-emphasis-04 has-text-gray-font _no-passkey-here">
 				{{ $t('Add a passkey for this address first.') }}

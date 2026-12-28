@@ -1,11 +1,12 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<section class="modal-card-body git-repo-tab">
 		<b-message v-if="error" size="is-small" type="is-danger">{{ error }}</b-message>
 
 		<b-message v-if="gitApp.origin === 'adoptable'" size="is-small" type="is-info">
 			{{ followable
-				? $t('This app runs from a git work tree. Nothing changes until you act here: the first action makes CasaOS follow its repository.')
-				: $t('This folder is not on a branch with a remote, so CasaOS cannot follow its repository yet.') }}
+				? $t('This app runs from a git work tree. Nothing changes until you act here: the first action makes ZrinkOS follow its repository.')
+				: $t('This folder is not on a branch with a remote, so ZrinkOS cannot follow its repository yet.') }}
 		</b-message>
 		<b-message v-if="gitApp.blocked" size="is-small" type="is-danger">
 			{{ $t('A rollback failed, so automatic rebuilds are stopped. Deploy or revert by hand to resume them.') }}

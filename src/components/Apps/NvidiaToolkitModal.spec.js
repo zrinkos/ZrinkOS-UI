@@ -26,7 +26,7 @@ const REFUSALS = {
 	tools: 'This box lacks a tool the installation needs: curl, gpg. Install it from the system\'s packages, then try again.',
 	running: 'An installation is already running.',
 	maintenance: 'Another update is running on this box. Try again when it is over.',
-	apps: 'Some apps are busy right now, or ReCasaOS could not check. Try again in a few minutes.',
+	apps: 'Some apps are busy right now, or ZrinkOS could not check. Try again in a few minutes.',
 	nothing: 'The toolkit is already installed.',
 	unsupported: 'The toolkit cannot be installed from here on this system.',
 }
@@ -189,7 +189,7 @@ describe('starting the NVIDIA toolkit installation', () => {
 		expect(w.find('[data-nvidia-refusal]').text()).toContain('jellyfin, plex')
 	})
 
-	it('says ReCasaOS could not check when the busy apps come with no names', async () => {
+	it('says ZrinkOS could not check when the busy apps come with no names', async () => {
 		const w = await open({ startNvidiaToolkit: vi.fn().mockRejectedValue(refusal('apps', [])) })
 		await install().trigger('click')
 		await flushPromises()

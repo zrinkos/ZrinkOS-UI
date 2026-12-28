@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -31,7 +32,7 @@ const KEYS = [
 	'This box lacks a tool the installation needs: {names}. Install it from the system\'s packages, then try again.',
 	'An installation is already running.',
 	'Another update is running on this box. Try again when it is over.',
-	'Some apps are busy right now, or ReCasaOS could not check. Try again in a few minutes.',
+	'Some apps are busy right now, or ZrinkOS could not check. Try again in a few minutes.',
 	'The toolkit is already installed.',
 	'The toolkit cannot be installed from here on this system.',
 	'This box did not pass the checks made before the installation. Nothing was installed.',

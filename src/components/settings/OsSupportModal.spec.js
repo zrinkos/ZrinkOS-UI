@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -141,11 +142,11 @@ describe('the operating system window', () => {
 		expect(wrapper.find('.os-extended').text()).toBe('Extended security maintenance is offered separately: Ubuntu Pro (ESM), until around April 2032.')
 	})
 
-	it('names the next release and says ReCasaOS cannot upgrade yet', () => {
+	it('names the next release and says ZrinkOS cannot upgrade yet', () => {
 		open(BULLSEYE)
 
 		expect(wrapper.find('.os-next').text()).toBe('Debian 12 (bookworm) is the next release.')
-		expect(wrapper.find('.os-cannot').text()).toBe('ReCasaOS cannot upgrade the operating system for you yet.')
+		expect(wrapper.find('.os-cannot').text()).toBe('ZrinkOS cannot upgrade the operating system for you yet.')
 	})
 
 	// no automatic way back: the snapshot is what goes back, the console is for a machine that does not start
@@ -453,7 +454,7 @@ describe('the operating system window in French', () => {
 		expect(wrapper.find('.os-status').text()).toBe('Les mises à jour de sécurité gratuites pour Debian GNU/Linux 11 (bullseye) ont pris fin le 31 août 2026.')
 		expect(wrapper.find('.os-extended').text()).toBe('Une maintenance de sécurité étendue est proposée séparément : Debian ELTS (Freexian), jusqu\'au 30 juin 2031.')
 		expect(wrapper.find('.os-next').text()).toBe('Debian 12 (bookworm) est la prochaine version.')
-		expect(wrapper.find('.os-cannot').text()).toBe('ReCasaOS ne peut pas encore mettre à niveau le système d\'exploitation à votre place.')
+		expect(wrapper.find('.os-cannot').text()).toBe('ZrinkOS ne peut pas encore mettre à niveau le système d\'exploitation à votre place.')
 		expect(wrapper.find('.os-snapshot').text()).toBe('Une mise à niveau n\'a pas de retour arrière automatique : un instantané (snapshot) de la machine est ce qui permet de revenir en arrière, et l\'accès console sert quand la machine ne démarre plus. Faites un instantané avant toute mise à niveau.')
 		expect(wrapper.find('.os-link a').text()).toBe('Notes de version')
 		expect(wrapper.findAll('button').map(b => b.text())).toContain('Fermer')
@@ -534,7 +535,7 @@ describe('the run section of the operating system window', () => {
 	})
 
 	// the sentence is true while nothing can be done: it is not said above a section that does it
-	it('no longer says that ReCasaOS cannot upgrade when the run section is there to start the upgrade', async () => {
+	it('no longer says that ZrinkOS cannot upgrade when the run section is there to start the upgrade', async () => {
 		await openWith(BULLSEYE, IDLE)
 
 		expect(wrapper.find('.os-wizard-guide').exists()).toBe(true)
@@ -563,7 +564,7 @@ describe('the run section of the operating system window', () => {
 		await flushPromises()
 
 		expect(wrapper.find('.os-run').exists()).toBe(false)
-		expect(wrapper.find('.os-cannot').text()).toBe('ReCasaOS cannot upgrade the operating system for you yet.')
+		expect(wrapper.find('.os-cannot').text()).toBe('ZrinkOS cannot upgrade the operating system for you yet.')
 	})
 
 	it('still says it while the core has not answered, and when it does not answer', async () => {
@@ -622,7 +623,7 @@ describe('the language files', () => {
 		...SUPPORT_SENTENCES,
 		...EXTENDED_SENTENCES,
 		'{name} is the next release.',
-		'ReCasaOS cannot upgrade the operating system for you yet.',
+		'ZrinkOS cannot upgrade the operating system for you yet.',
 		'There is no automatic way back from an upgrade: a snapshot of the machine is what lets you go back, and console access is for when the machine does not start. Take a snapshot before any upgrade.',
 		'Release notes',
 		'Upgrade guide',

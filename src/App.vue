@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div id="app" :class="{ 'is-dark-bg': $route.meta.showBackground }" class="is-flex is-flex-direction-column" :style="{ '--vh': vh }">
 		<component :is="demoBanner" v-if="demoBanner" />
@@ -144,7 +145,7 @@ export default {
 | __  |___|     |___ ___ ___|     |   __|
 |    -| -_|   --| .'|_ -| .'|  |  |__   |
 |__|__|___|_____|__,|___|__,|_____|_____|
--- ReCasaOS, built on CasaOS by IceWhale --
+-- ZrinkOS --
 `, `font-family: monospace`)
 
 		this.$buefy.config.setOptions(customIconConfig)

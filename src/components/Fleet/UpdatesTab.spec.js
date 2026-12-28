@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -84,14 +85,14 @@ describe('the Updates tab', () => {
 		expect(toolbarButton('Update packages').text()).toContain('(0)')
 	})
 
-	it('excludes the master\'s own row from "Update ReCasaOS"', async () => {
+	it('excludes the master\'s own row from "Update ZrinkOS"', async () => {
 		await mountTab()
 		await check(rowOf('Home'))
 		await check(rowOf('Shop'))
-		expect(toolbarButton('Update ReCasaOS').text()).toContain('(1)')
-		await toolbarButton('Update ReCasaOS').trigger('click')
+		expect(toolbarButton('Update ZrinkOS').text()).toContain('(1)')
+		await toolbarButton('Update ZrinkOS').trigger('click')
 		await flushPromises()
-		expect(document.body.textContent).toContain('Update ReCasaOS on 1 boxes?')
+		expect(document.body.textContent).toContain('Update ZrinkOS on 1 boxes?')
 		dialogButton('Update').click()
 		await flushPromises()
 		expect(relayCalls('a', 'post')).toEqual([])
@@ -208,7 +209,7 @@ describe('the Updates tab', () => {
 		await mountTab()
 		await check(rowOf('Home'))
 		await check(rowOf('Shop'))
-		await toolbarButton('Update ReCasaOS').trigger('click')
+		await toolbarButton('Update ZrinkOS').trigger('click')
 		await flushPromises()
 		dialogButton('Update').click()
 		await flushPromises()

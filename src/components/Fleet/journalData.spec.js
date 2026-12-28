@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { describe, expect, it } from 'vitest'
 import { journalPage } from '../../../mock/stats-stub/journal.js'
 import { ACTION_WORDS } from './fleetWords'
@@ -23,7 +24,7 @@ describe('a journal line', () => {
 	it('words an action by its route, with its target and the box answer', () => {
 		const line = lineOf({ kind: 'action', route: 'POST /v2/virt_management/vms/{id}/reboot', target: 'win11', status: 200 }, t)
 		expect(line).toMatchObject({ text: 'Virtual machine win11 restarted', result: 'Succeeded', tone: 'success' })
-		expect(lineOf({ kind: 'action', route: 'POST /v1/sys/update', result: 'offline' }, t)).toMatchObject({ text: 'ReCasaOS update started', result: 'Box offline', tone: 'danger' })
+		expect(lineOf({ kind: 'action', route: 'POST /v1/sys/update', result: 'offline' }, t)).toMatchObject({ text: 'ZrinkOS update started', result: 'Box offline', tone: 'danger' })
 		expect(lineOf({ kind: 'action', route: 'POST /v1/sys/update', status: 409 }, t).result).toBe('Refused (409)')
 		expect(lineOf({ kind: 'action', route: 'POST /v1/sys/update', result: 'cancelled' }, t)).toMatchObject({ result: 'Sent, answer not seen', tone: '' })
 		expect(lineOf({ kind: 'action', route: 'PUT /v1/sys/state/restart', result: 'sent' }, t)).toMatchObject({ text: 'Restart asked', result: 'Sent', tone: '' })
@@ -41,11 +42,11 @@ describe('a journal line', () => {
 	})
 
 	it('words an update that waited for its box, to its end', () => {
-		expect(lineOf({ kind: 'queue_added', route: 'POST /v1/sys/update' }, t)).toMatchObject({ text: 'ReCasaOS update asked, it waits for the box', tone: '' })
-		expect(lineOf({ kind: 'queue_sent' }, t).text).toBe('Waiting ReCasaOS update sent')
-		expect(lineOf({ kind: 'queue_cancelled' }, t).text).toBe('Waiting ReCasaOS update cancelled')
-		expect(lineOf({ kind: 'queue_expired' }, t)).toMatchObject({ text: 'Waiting ReCasaOS update dropped, the box stayed away too long', tone: 'danger' })
-		expect(lineOf({ kind: 'queue_failed' }, t)).toMatchObject({ text: 'Waiting ReCasaOS update given up, the box came back but did not take it', tone: 'danger' })
+		expect(lineOf({ kind: 'queue_added', route: 'POST /v1/sys/update' }, t)).toMatchObject({ text: 'ZrinkOS update asked, it waits for the box', tone: '' })
+		expect(lineOf({ kind: 'queue_sent' }, t).text).toBe('Waiting ZrinkOS update sent')
+		expect(lineOf({ kind: 'queue_cancelled' }, t).text).toBe('Waiting ZrinkOS update cancelled')
+		expect(lineOf({ kind: 'queue_expired' }, t)).toMatchObject({ text: 'Waiting ZrinkOS update dropped, the box stayed away too long', tone: 'danger' })
+		expect(lineOf({ kind: 'queue_failed' }, t)).toMatchObject({ text: 'Waiting ZrinkOS update given up, the box came back but did not take it', tone: 'danger' })
 	})
 
 	it('says an installation was asked, never that it started: the result beside it says what the box answered', () => {

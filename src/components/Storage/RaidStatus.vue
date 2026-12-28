@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="raid-status">
 		<p class="is-flex is-align-items-center is-flex-wrap-wrap is-gap-1">
@@ -25,7 +26,7 @@
 				<b-button v-else-if="canCheck" :loading="isBusy" rounded size="is-small" @click="run('raidCheck', $t('{name} is being checked in the background.', { name: array.name }))">{{ $t('Check now') }}</b-button>
 			</span>
 		</p>
-		<p v-if="isBtrfs && !array.managed" class="mt-2 is-size-7 _has-text-gray">{{ $t('Made outside ReCasaOS: manage it by hand.') }}</p>
+		<p v-if="isBtrfs && !array.managed" class="mt-2 is-size-7 _has-text-gray">{{ $t('Made outside ZrinkOS: manage it by hand.') }}</p>
 		<p v-if="array.reason && array.state !== 'ok'" class="mt-2 is-size-7 has-text-danger">{{ array.reason }}</p>
 		<!-- the monthly scrub of a Btrfs mirror ReCasaOS made, at an hour that can be changed -->
 		<p v-if="isBtrfs && array.managed && array.scrub_hour !== undefined" class="mt-2 is-flex is-align-items-center is-flex-wrap-wrap is-gap-1 is-size-7">

@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="passkey-panel">
 		<template v-if="step === 'password'">
@@ -29,7 +30,7 @@
 
 		<template v-else>
 			<p v-if="unavailable" class="has-text-emphasis-04 has-text-gray-font mb-3 _unavailable">
-				{{ unavailable === 'unsupported' ? $t('This browser cannot use passkeys. Open ReCasaOS in a recent browser to add one.') : $t('Passkeys need an https:// address with a domain name. Open ReCasaOS at that address to add one.') }}
+				{{ unavailable === 'unsupported' ? $t('This browser cannot use passkeys. Open ZrinkOS in a recent browser to add one.') : $t('Passkeys need an https:// address with a domain name. Open ZrinkOS at that address to add one.') }}
 			</p>
 			<p v-else class="is-size-7 _has-text-gray mb-3 _scope">
 				{{ $t('A passkey signs in through {origin} only.', { origin }) }}
@@ -182,7 +183,7 @@ export default {
 				} else if (isBrowserError(err) && err.refused) {
 					// the browser would not ask at all, most often over the box's self-signed certificate
 					this.backToList()
-					this.error = this.$t('Your browser refused passkeys on this page. If the address shows a certificate warning, open ReCasaOS at an address with a trusted certificate.')
+					this.error = this.$t('Your browser refused passkeys on this page. If the address shows a certificate warning, open ZrinkOS at an address with a trusted certificate.')
 				} else {
 					this.fail(err)
 				}

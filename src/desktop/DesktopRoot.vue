@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div ref="root" class="desktop-root" :class="{ 'is-phone': isPhone, 'is-dragging': wm.dragging, 'is-big-text': look.biggerText, 'is-high-contrast': look.highContrast, 'is-light': isLight, 'is-own-wall': layout.wallpaper === 'mine' }" :data-theme="layout.theme" :style="accentStyle" @click="onClick" @contextmenu.prevent.stop="openDeskMenu" @pointerdown.capture="onPress" @keydown.esc="onEscape">
 		<NightScene v-if="layout.wallpaper === 'scene'" :theme="layout.theme" />
@@ -765,7 +766,7 @@ export default {
 				if (this.$.isUnmounted || !signedInAs(this.noticesOf))
 					return
 				if (data?.need_update && version)
-					this.notices?.add({ kind: 'os-update', subject: String(version), words: 'ReCasaOS {version} is available', params: { version }, level: 'ok' }, { quietFor: DAY_MS })
+					this.notices?.add({ kind: 'os-update', subject: String(version), words: 'ZrinkOS {version} is available', params: { version }, level: 'ok' }, { quietFor: DAY_MS })
 			} catch {
 				// no answer: said at the next sign-in
 			}

@@ -8,7 +8,7 @@ describe('codeParts', () => {
 	it('picks the literal words of the hints', () => {
 		expect(codes('One KEY=VALUE per line; a line starting with # is a comment.')).toEqual(['KEY=VALUE', '#'])
 		expect(codes('Reference a key from the Compose file as ${KEY}.')).toEqual(['${KEY}'])
-		expect(codes('Keys set by CasaOS (TZ, PUID, PGID) cannot be overridden here.')).toEqual(['TZ', 'PUID', 'PGID'])
+		expect(codes('Keys set by ZrinkOS (TZ, PUID, PGID) cannot be overridden here.')).toEqual(['TZ', 'PUID', 'PGID'])
 		expect(codes('Quote values as in a Docker Compose .env file.')).toEqual(['.env'])
 	})
 

@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -24,7 +25,7 @@ vi.mock('clipboard-copy', () => ({ default: copy }))
 // From the project root: import.meta.url is not a file URL under happy-dom.
 const source = readFileSync('src/components/settings/OsUpgradeReadiness.vue', 'utf8')
 
-const TEXT = 'ReCasaOS readiness report\nstate: blocked\n'
+const TEXT = 'ZrinkOS readiness report\nstate: blocked\n'
 
 // GET /v1/sys/os/readiness for the owner's machine, as the core answers it
 function check(code, severity, data = {}, extra = {}) {
@@ -195,7 +196,7 @@ describe('the answer', () => {
 		const rows = blockers.findAll('.os-check')
 		expect(rows).toHaveLength(2)
 		expect(rows[0].find('.os-check-title').text()).toBe('Held packages')
-		expect(rows[0].find('.os-check-sentence').text()).toBe('Some packages are on hold (libc6, libssl3). A hold is a deliberate choice, so ReCasaOS never lifts it for you, and the upgrade can fail halfway when it cannot update them.')
+		expect(rows[0].find('.os-check-sentence').text()).toBe('Some packages are on hold (libc6, libssl3). A hold is a deliberate choice, so ZrinkOS never lifts it for you, and the upgrade can fail halfway when it cannot update them.')
 		expect(rows[0].find('.os-check-action').text()).toBe('Release the holds you no longer need (sudo apt-mark unhold, then the package name), then check again.')
 		expect(rows[1].find('.os-check-title').text()).toBe('Pending restart')
 		expect(rows[1].find('.os-check-action').text()).toBe('Restart the machine, then check again.')
@@ -265,7 +266,7 @@ describe('the answer', () => {
 		expect(wrapper.find('.os-readiness-result').text()).toBe('Not ready: 1 blocker')
 		const row = wrapper.find('.os-check')
 		expect(row.find('.os-check-title').text()).toBe('Package manager state')
-		expect(row.find('.os-check-sentence').text()).toBe('ReCasaOS could not finish this check, so it counts it as a blocker until it can. Check again in a moment.')
+		expect(row.find('.os-check-sentence').text()).toBe('ZrinkOS could not finish this check, so it counts it as a blocker until it can. Check again in a moment.')
 		expect(row.find('.os-check-reason').text()).toBe('timed out after 5s')
 	})
 
@@ -274,12 +275,12 @@ describe('the answer', () => {
 		const checks = [check('apps', 'refuse', { unknown: true, reason: 'tool_missing' }, { detail: 'This could not be checked: a tool it needs is not installed.' })]
 
 		await run({ ...REPORT, checks })
-		expect(wrapper.find('.os-check-sentence').text()).toBe('ReCasaOS could not finish this check, so it counts it as a blocker until it can. Check again in a moment.')
+		expect(wrapper.find('.os-check-sentence').text()).toBe('ZrinkOS could not finish this check, so it counts it as a blocker until it can. Check again in a moment.')
 		expect(wrapper.find('.os-check-reason').text()).toBe('A tool this check needs is not installed on this machine.')
 
 		i18n.global.locale = 'fr_fr'
 		await run({ ...REPORT, checks }, { props: { locale: 'fr_fr' } })
-		expect(wrapper.find('.os-check-sentence').text()).toBe('ReCasaOS n\'a pas pu terminer ce contrôle : il le compte comme bloquant tant qu\'il n\'a pas abouti. Relancez la vérification dans un instant.')
+		expect(wrapper.find('.os-check-sentence').text()).toBe('ZrinkOS n\'a pas pu terminer ce contrôle : il le compte comme bloquant tant qu\'il n\'a pas abouti. Relancez la vérification dans un instant.')
 		expect(wrapper.find('.os-check-reason').text()).toBe('Un outil dont ce contrôle a besoin n\'est pas installé sur cette machine.')
 		expect(wrapper.text()).not.toContain('This could not be checked')
 	})
@@ -362,13 +363,13 @@ describe('rows of the final core', () => {
 	})
 
 	// [c3]: a table of releases more than eighteen months old is a ReCasaOS to update, and not a release with no upgrade
-	it('says this ReCasaOS is too old to know the releases, as a blocker, with the other checks beside it, in both languages', async () => {
-		const report = { state: 'blocked', checks: [check('unsupported_os', 'refuse', { unknown: true, reason: 'stale', id: 'debian', version_id: '12' }, { detail: 'The table of the releases that this ReCasaOS carries was written on 2026-10-09, more than eighteen months ago.' }), check('merged_usr', 'ok')] }
+	it('says this ZrinkOS is too old to know the releases, as a blocker, with the other checks beside it, in both languages', async () => {
+		const report = { state: 'blocked', checks: [check('unsupported_os', 'refuse', { unknown: true, reason: 'stale', id: 'debian', version_id: '12' }, { detail: 'The table of the releases that this ZrinkOS carries was written on 2026-10-09, more than eighteen months ago.' }), check('merged_usr', 'ok')] }
 
 		await run(report)
 		expect(wrapper.find('.os-readiness-result').text()).toBe('Not ready: 1 blocker')
 		expect(wrapper.find('.os-check-title').text()).toBe('Operating system version')
-		expect(wrapper.find('.os-check-sentence').text()).toMatch(/^This ReCasaOS is too old to know the releases: .*Update ReCasaOS/)
+		expect(wrapper.find('.os-check-sentence').text()).toMatch(/^This ZrinkOS is too old to know the releases: .*Update ZrinkOS/)
 		expect(wrapper.find('.os-check-reason').exists()).toBe(false)
 		expect(wrapper.find('.os-check-details').exists()).toBe(false)
 		expect(wrapper.find('.os-readiness-group.is-others summary').text()).toBe('Other checks (passed: 1, notes: 0)')
@@ -377,7 +378,7 @@ describe('rows of the final core', () => {
 
 		i18n.global.locale = 'fr_fr'
 		await run(report, { props: { locale: 'fr_fr' } })
-		expect(wrapper.find('.os-check-sentence').text()).toMatch(/^Cette version de ReCasaOS est trop ancienne pour connaître les versions : .*Mettez ReCasaOS à jour/)
+		expect(wrapper.find('.os-check-sentence').text()).toMatch(/^Cette version de ZrinkOS est trop ancienne pour connaître les versions : .*Mettez ZrinkOS à jour/)
 		expect(wrapper.find('.os-check-reason').exists()).toBe(false)
 	})
 
@@ -403,15 +404,15 @@ describe('rows of the final core', () => {
 		await run(report)
 		let rows = wrapper.findAll('.os-check-sentence').map(sentence => sentence.text())
 		expect(rows[0]).toMatch(/^Docker is on this machine, but it does not come from Docker's own repository: .*a snap whose service is stopped/)
-		expect(rows[1]).toMatch(/^Some of the system folders are not links to \/usr \(\/bin, \/lib\), as they are in the merged \/usr layout\. ReCasaOS refuses to upgrade such a system for now/)
-		expect(rows[2]).toMatch(/^Docker is not running, or does not answer, so ReCasaOS cannot see your containers/)
+		expect(rows[1]).toMatch(/^Some of the system folders are not links to \/usr \(\/bin, \/lib\), as they are in the merged \/usr layout\. ZrinkOS refuses to upgrade such a system for now/)
+		expect(rows[2]).toMatch(/^Docker is not running, or does not answer, so ZrinkOS cannot see your containers/)
 
 		i18n.global.locale = 'fr_fr'
 		await run(report, { props: { locale: 'fr_fr' } })
 		rows = wrapper.findAll('.os-check-sentence').map(sentence => sentence.text())
 		expect(rows[0]).toMatch(/^Docker est présent sur cette machine, mais il ne vient pas du dépôt de Docker lui-même : /)
-		expect(rows[1]).toMatch(/^Certains dossiers du système ne sont pas des liens vers \/usr \(\/bin, \/lib\), comme ils le sont avec la fusion de \/usr\. Pour l'instant, ReCasaOS refuse/)
-		expect(rows[2]).toMatch(/^Docker ne tourne pas, ou ne répond pas : ReCasaOS ne peut donc pas voir vos conteneurs/)
+		expect(rows[1]).toMatch(/^Certains dossiers du système ne sont pas des liens vers \/usr \(\/bin, \/lib\), comme ils le sont avec la fusion de \/usr\. Pour l'instant, ZrinkOS refuse/)
+		expect(rows[2]).toMatch(/^Docker ne tourne pas, ou ne répond pas : ZrinkOS ne peut donc pas voir vos conteneurs/)
 	})
 
 	// [c14]: the values of the core's own words are never a raw token under a sentence that says them
@@ -550,7 +551,7 @@ describe('what the window does not know', () => {
 
 describe('when the call fails', () => {
 	it.each([
-		['a core that has no such route', { response: { status: 404 } }, 'This version of ReCasaOS cannot run this check yet. Update ReCasaOS, then try again.'],
+		['a core that has no such route', { response: { status: 404 } }, 'This version of ZrinkOS cannot run this check yet. Update ZrinkOS, then try again.'],
 		['a call that took too long', { code: 'ECONNABORTED' }, 'The check took too long. Try again.'],
 		['a connection that timed out', { code: 'ETIMEDOUT' }, 'The check took too long. Try again.'],
 		['a server error', { response: { status: 500 } }, 'The check could not be completed. Try again.'],
@@ -776,7 +777,7 @@ describe('in French', () => {
 		expect(wrapper.find('.os-readiness-hop').text()).toBe('Vérifié pour la mise à niveau de Debian GNU/Linux 11 (bullseye) vers Debian 12 (bookworm).')
 		const row = wrapper.find('.os-check')
 		expect(row.find('.os-check-title').text()).toBe('Paquets retenus')
-		expect(row.find('.os-check-sentence').text()).toBe('Des paquets sont retenus (hold) : libc6, libssl3. Une retenue est un choix délibéré : ReCasaOS ne la lève jamais à votre place, et la mise à niveau peut échouer en cours de route si elle ne peut pas les mettre à jour.')
+		expect(row.find('.os-check-sentence').text()).toBe('Des paquets sont retenus (hold) : libc6, libssl3. Une retenue est un choix délibéré : ZrinkOS ne la lève jamais à votre place, et la mise à niveau peut échouer en cours de route si elle ne peut pas les mettre à jour.')
 		expect(row.find('.os-check-action').text()).toBe('Levez les retenues dont vous n\'avez plus besoin (sudo apt-mark unhold, suivi du nom du paquet), puis relancez la vérification.')
 		expect(wrapper.find('.os-readiness-group.is-warnings h5').text()).toBe('Points à examiner')
 		expect(wrapper.find('details summary').text()).toBe('Autres contrôles (réussis : 2, remarques : 1)')
@@ -798,7 +799,7 @@ describe('in French', () => {
 		await wrapper.find('.os-readiness-check').trigger('click')
 		await flushPromises()
 
-		expect(wrapper.find('.os-readiness-error').text()).toBe('Cette version de ReCasaOS ne sait pas encore faire cette vérification. Mettez ReCasaOS à jour, puis réessayez.')
+		expect(wrapper.find('.os-readiness-error').text()).toBe('Cette version de ZrinkOS ne sait pas encore faire cette vérification. Mettez ZrinkOS à jour, puis réessayez.')
 	})
 })
 
@@ -830,7 +831,7 @@ describe('the language files', () => {
 		'Copy the report',
 		'Your browser did not allow copying. The text is selected: copy it with Ctrl+C.',
 		'The report, as text',
-		'This version of ReCasaOS cannot run this check yet. Update ReCasaOS, then try again.',
+		'This version of ZrinkOS cannot run this check yet. Update ZrinkOS, then try again.',
 		'The check took too long. Try again.',
 		'The check could not be completed. Try again.',
 		'Copied to clipboard',

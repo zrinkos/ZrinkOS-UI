@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 /**
  * What the dashboard makes of GET /v1/sys/os/readiness: the report that says whether this
  * machine could be upgraded to the next release, and why not.
@@ -164,20 +165,20 @@ export const READINESS_CHECKS = {
 	// identity and host
 	unsupported_os: {
 		label: 'Operating system version',
-		text: 'This system is not a Debian or Ubuntu release that ReCasaOS can upgrade: only Debian and the long-term Ubuntu releases are covered. Use the maker\'s own upgrade tool, or reinstall.',
+		text: 'This system is not a Debian or Ubuntu release that ZrinkOS can upgrade: only Debian and the long-term Ubuntu releases are covered. Use the maker\'s own upgrade tool, or reinstall.',
 	},
 	vendor_os: {
 		label: 'Distribution variant',
 		text: [
-			'This system is {variant}, a variant of Debian or Ubuntu whose maker has its own way to upgrade, or advises a fresh install. ReCasaOS will not upgrade it: follow the maker\'s instructions.',
-			'This system is a variant of Debian or Ubuntu (such as Raspberry Pi OS, Armbian, DietPi, Proxmox, OpenMediaVault or TrueNAS) whose maker has its own way to upgrade, or advises a fresh install. ReCasaOS will not upgrade it: follow the maker\'s instructions.',
+			'This system is {variant}, a variant of Debian or Ubuntu whose maker has its own way to upgrade, or advises a fresh install. ZrinkOS will not upgrade it: follow the maker\'s instructions.',
+			'This system is a variant of Debian or Ubuntu (such as Raspberry Pi OS, Armbian, DietPi, Proxmox, OpenMediaVault or TrueNAS) whose maker has its own way to upgrade, or advises a fresh install. ZrinkOS will not upgrade it: follow the maker\'s instructions.',
 		],
 	},
 	unproven_arch: {
 		label: 'Processor type',
 		text: [
-			'This machine\'s processor type is {arch}, but the upgrade has only been proven on 64-bit Intel and AMD machines (amd64). ReCasaOS will not upgrade it.',
-			'The upgrade has only been proven on 64-bit Intel and AMD machines (amd64), and this machine is different. ReCasaOS will not upgrade it.',
+			'This machine\'s processor type is {arch}, but the upgrade has only been proven on 64-bit Intel and AMD machines (amd64). ZrinkOS will not upgrade it.',
+			'The upgrade has only been proven on 64-bit Intel and AMD machines (amd64), and this machine is different. ZrinkOS will not upgrade it.',
 		],
 	},
 	container: {
@@ -186,15 +187,15 @@ export const READINESS_CHECKS = {
 	},
 	virt_xen: {
 		label: 'Xen virtual machine',
-		text: 'This is a Xen virtual machine. After the upgrade, Xen gives the network interfaces new names, which can leave the machine without a network, so ReCasaOS will not upgrade it.',
+		text: 'This is a Xen virtual machine. After the upgrade, Xen gives the network interfaces new names, which can leave the machine without a network, so ZrinkOS will not upgrade it.',
 	},
 	no_systemd: {
 		label: 'Service manager',
-		text: 'The upgrade needs systemd to be the first program the system starts, and it is not here. ReCasaOS will not upgrade this machine.',
+		text: 'The upgrade needs systemd to be the first program the system starts, and it is not here. ZrinkOS will not upgrade this machine.',
 	},
 	not_root: {
 		label: 'Administrator rights',
-		text: 'ReCasaOS is not running with administrator rights (root), so it cannot see everything an upgrade depends on. Run it as the installer sets it up, as root.',
+		text: 'ZrinkOS is not running with administrator rights (root), so it cannot see everything an upgrade depends on. Run it as the installer sets it up, as root.',
 	},
 
 	// process and state
@@ -211,7 +212,7 @@ export const READINESS_CHECKS = {
 		label: 'Apps in progress',
 		text: [
 			'These apps have an operation in progress: {names}. An upgrade must not start meanwhile.',
-			'An app operation is in progress, or ReCasaOS could not find out whether one is. An upgrade must not start meanwhile.',
+			'An app operation is in progress, or ZrinkOS could not find out whether one is. An upgrade must not start meanwhile.',
 		],
 	},
 	reboot_first: {
@@ -236,8 +237,8 @@ export const READINESS_CHECKS = {
 	held: {
 		label: 'Held packages',
 		text: [
-			'Some packages are on hold ({names}). A hold is a deliberate choice, so ReCasaOS never lifts it for you, and the upgrade can fail halfway when it cannot update them.',
-			'Some packages are on hold. A hold is a deliberate choice, so ReCasaOS never lifts it for you, and the upgrade can fail halfway when it cannot update them.',
+			'Some packages are on hold ({names}). A hold is a deliberate choice, so ZrinkOS never lifts it for you, and the upgrade can fail halfway when it cannot update them.',
+			'Some packages are on hold. A hold is a deliberate choice, so ZrinkOS never lifts it for you, and the upgrade can fail halfway when it cannot update them.',
 		],
 	},
 	held_docker: {
@@ -271,8 +272,8 @@ export const READINESS_CHECKS = {
 	sources_format: {
 		label: 'Package source files',
 		text: [
-			'A package source file is written in a form ReCasaOS cannot read ({names}): only the usual .list and .sources files are understood, so it cannot be rewritten for the next release.',
-			'A package source file is written in a form ReCasaOS cannot read: only the usual .list and .sources files are understood, so it cannot be rewritten for the next release.',
+			'A package source file is written in a form ZrinkOS cannot read ({names}): only the usual .list and .sources files are understood, so it cannot be rewritten for the next release.',
+			'A package source file is written in a form ZrinkOS cannot read: only the usual .list and .sources files are understood, so it cannot be rewritten for the next release.',
 		],
 	},
 	sources_third_party: {
@@ -343,20 +344,20 @@ export const READINESS_CHECKS = {
 	host_services: {
 		label: 'Server software on this machine',
 		text: [
-			'This machine runs server software that migrates its own data at each release, and ReCasaOS does not handle that: {names}. Upgrade by hand, following that software\'s own instructions.',
-			'This machine runs server software (a database, mail, directory, virtualisation, VPN or backup server) that migrates its own data at each release, and ReCasaOS does not handle that. Upgrade by hand, following that software\'s own instructions.',
+			'This machine runs server software that migrates its own data at each release, and ZrinkOS does not handle that: {names}. Upgrade by hand, following that software\'s own instructions.',
+			'This machine runs server software (a database, mail, directory, virtualisation, VPN or backup server) that migrates its own data at each release, and ZrinkOS does not handle that. Upgrade by hand, following that software\'s own instructions.',
 		],
 	},
 	// with every module in order the core says which ones the upgrade pauses (info); it refuses a module that says nothing of an upgrade
 	modules: {
-		label: 'ReCasaOS modules',
+		label: 'ZrinkOS modules',
 		refuse: [
-			'These ReCasaOS modules are not ready for an operating system upgrade: {names}. Update them to their latest version, then check again. If a module is still listed, remove it, or upgrade by hand.',
-			'A ReCasaOS module is not ready for an operating system upgrade. Update the modules to their latest version, then check again. If the module is still refused, remove it, or upgrade by hand.',
+			'These ZrinkOS modules are not ready for an operating system upgrade: {names}. Update them to their latest version, then check again. If a module is still listed, remove it, or upgrade by hand.',
+			'A ZrinkOS module is not ready for an operating system upgrade. Update the modules to their latest version, then check again. If the module is still refused, remove it, or upgrade by hand.',
 		],
 		text: [
-			'These ReCasaOS modules are paused during the upgrade and started again after it: {names}. Virtual machines are shut down first, and the ones that were running are started again.',
-			'The ReCasaOS modules are paused during the upgrade and started again after it. Virtual machines are shut down first, and the ones that were running are started again.',
+			'These ZrinkOS modules are paused during the upgrade and started again after it: {names}. Virtual machines are shut down first, and the ones that were running are started again.',
+			'The ZrinkOS modules are paused during the upgrade and started again after it. Virtual machines are shut down first, and the ones that were running are started again.',
 		],
 	},
 	dkms: {
@@ -373,8 +374,8 @@ export const READINESS_CHECKS = {
 		label: 'Merged /usr layout',
 		text: [
 			// it runs on Ubuntu as well, and on one folder as well as on three
-			'Some of the system folders are not links to /usr ({names}), as they are in the merged /usr layout. ReCasaOS refuses to upgrade such a system for now, because it has not proven here that the upgrade converts it: convert it first (the usrmerge package does it), then check again.',
-			'Some of the system folders (/bin, /sbin or /lib) are not links to /usr, as they are in the merged /usr layout. ReCasaOS refuses to upgrade such a system for now, because it has not proven here that the upgrade converts it: convert it first (the usrmerge package does it), then check again.',
+			'Some of the system folders are not links to /usr ({names}), as they are in the merged /usr layout. ZrinkOS refuses to upgrade such a system for now, because it has not proven here that the upgrade converts it: convert it first (the usrmerge package does it), then check again.',
+			'Some of the system folders (/bin, /sbin or /lib) are not links to /usr, as they are in the merged /usr layout. ZrinkOS refuses to upgrade such a system for now, because it has not proven here that the upgrade converts it: convert it first (the usrmerge package does it), then check again.',
 		],
 	},
 	cgroup1: {
@@ -387,8 +388,8 @@ export const READINESS_CHECKS = {
 		// the core sends no action for it: each sentence says what to do
 		by: 'kind',
 		variants: {
-			not_grub: 'The boot loader is not GRUB. The upgrade is proven with GRUB only, and with another boot loader (rEFInd, extlinux, a board\'s own) ReCasaOS cannot know that the new kernel would be started. It will not upgrade this machine.',
-			systemd_boot: 'This machine starts with systemd-boot, not GRUB. The upgrade is proven with GRUB only, and it does not look after systemd-boot\'s files, so ReCasaOS cannot know that the new kernel would be started. It will not upgrade this machine.',
+			not_grub: 'The boot loader is not GRUB. The upgrade is proven with GRUB only, and with another boot loader (rEFInd, extlinux, a board\'s own) ZrinkOS cannot know that the new kernel would be started. It will not upgrade this machine.',
+			systemd_boot: 'This machine starts with systemd-boot, not GRUB. The upgrade is proven with GRUB only, and it does not look after systemd-boot\'s files, so ZrinkOS cannot know that the new kernel would be started. It will not upgrade this machine.',
 			esp_not_mounted: 'This machine starts with UEFI, and GRUB is updated on the EFI system partition, which is not mounted on /boot/efi: the new boot loader would be written in the wrong place, or not at all. Mount it, then check again.',
 			esp_full: [
 				'The EFI system partition (/boot/efi) has only {free} free, and GRUB needs at least {needed} to be written on it again. Free some room on it, then check again.',
@@ -401,11 +402,11 @@ export const READINESS_CHECKS = {
 	},
 	root_zfs: {
 		label: 'System disk on ZFS',
-		text: 'The system disk uses ZFS, and upgrading it can leave the machine unable to start. ReCasaOS will not upgrade it.',
+		text: 'The system disk uses ZFS, and upgrading it can leave the machine unable to start. ZrinkOS will not upgrade it.',
 	},
 	root_luks: {
 		label: 'Encrypted system disk',
-		text: 'The system disk is encrypted (LUKS). The upgrade changes how it is unlocked at start, and a machine without a screen cannot be unlocked remotely if that goes wrong. ReCasaOS will not upgrade it.',
+		text: 'The system disk is encrypted (LUKS). The upgrade changes how it is unlocked at start, and a machine without a screen cannot be unlocked remotely if that goes wrong. ZrinkOS will not upgrade it.',
 	},
 	md_degraded: {
 		label: 'RAID health',
@@ -454,7 +455,7 @@ export const READINESS_CHECKS = {
 	},
 	log_on_tmpfs: {
 		label: 'Where the logs are kept',
-		text: 'ReCasaOS\'s logs (/var/log/casaos) are kept in memory, which is emptied at every restart, so the record of the upgrade would be lost. Move them to a disk.',
+		text: 'ZrinkOS\'s logs (/var/log/casaos) are kept in memory, which is emptied at every restart, so the record of the upgrade would be lost. Move them to a disk.',
 	},
 	cryptsetup_missing: {
 		label: 'Encrypted volumes',
@@ -529,7 +530,7 @@ export const READINESS_CHECKS = {
 	},
 	network_names: {
 		label: 'Network interface names',
-		text: 'The upgrade can rename the network interfaces. ReCasaOS checks this just before the restart, in a later step, not here.',
+		text: 'The upgrade can rename the network interfaces. ZrinkOS checks this just before the restart, in a later step, not here.',
 	},
 
 	// Docker and apps
@@ -542,18 +543,18 @@ export const READINESS_CHECKS = {
 	},
 	docker_origin: {
 		label: 'Where Docker comes from',
-		text: 'Docker comes from the system\'s docker.io package, from snap, or from an unknown source. ReCasaOS only upgrades a machine whose Docker was installed from Docker\'s own repository (docker-ce).',
+		text: 'Docker comes from the system\'s docker.io package, from snap, or from an unknown source. ZrinkOS only upgrades a machine whose Docker was installed from Docker\'s own repository (docker-ce).',
 		// the core names where it comes from (docker-repository is the one that passes, and says nothing here)
 		by: 'origin',
 		variants: {
-			distribution: 'Docker comes from the system\'s own docker.io package. ReCasaOS only upgrades a machine whose Docker was installed from Docker\'s own repository (docker-ce).',
-			snap: 'Docker comes from snap. ReCasaOS only upgrades a machine whose Docker was installed from Docker\'s own repository (docker-ce).',
-			unknown: 'Docker is on this machine, but it does not come from Docker\'s own repository: it was put there by hand, or installed from a source ReCasaOS does not know (a mirror of Docker\'s repository, a package file, a snap whose service is stopped). ReCasaOS only upgrades a machine whose Docker was installed from Docker\'s own repository (docker-ce).',
+			distribution: 'Docker comes from the system\'s own docker.io package. ZrinkOS only upgrades a machine whose Docker was installed from Docker\'s own repository (docker-ce).',
+			snap: 'Docker comes from snap. ZrinkOS only upgrades a machine whose Docker was installed from Docker\'s own repository (docker-ce).',
+			unknown: 'Docker is on this machine, but it does not come from Docker\'s own repository: it was put there by hand, or installed from a source ZrinkOS does not know (a mirror of Docker\'s repository, a package file, a snap whose service is stopped). ZrinkOS only upgrades a machine whose Docker was installed from Docker\'s own repository (docker-ce).',
 		},
 	},
 	docker_down: {
 		label: 'Docker state',
-		text: 'Docker is not running, or does not answer, so ReCasaOS cannot see your containers or tell which ones would not come back after the upgrade. Start Docker, or find out why it does not answer, then check again.',
+		text: 'Docker is not running, or does not answer, so ZrinkOS cannot see your containers or tell which ones would not come back after the upgrade. Start Docker, or find out why it does not answer, then check again.',
 	},
 	docker_update_pending: {
 		label: 'Docker update waiting',
@@ -593,13 +594,13 @@ export const READINESS_CHECKS = {
 	},
 	snapshot_reminder: {
 		label: 'Snapshot and console access',
-		text: 'ReCasaOS cannot see whether you could go back. Before upgrading, take a snapshot of the machine (or of the virtual machine) and make sure you have console access: there is no automatic way back.',
+		text: 'ZrinkOS cannot see whether you could go back. Before upgrading, take a snapshot of the machine (or of the virtual machine) and make sure you have console access: there is no automatic way back.',
 	},
 
 	// neutral states of the hop
 	latest: {
 		label: 'Release',
-		text: 'This is the latest release ReCasaOS knows of: there is nothing newer to upgrade to.',
+		text: 'This is the latest release ZrinkOS knows of: there is nothing newer to upgrade to.',
 	},
 	not_offered: {
 		label: 'Upgrade offered by Ubuntu',
@@ -608,8 +609,8 @@ export const READINESS_CHECKS = {
 	hold_until: {
 		label: 'Waiting period',
 		text: [
-			'ReCasaOS does not offer the upgrade to this release before {date}: it waits a few weeks after a new release\'s first update, to let early problems come to light.',
-			'ReCasaOS does not offer this upgrade yet: it waits a few weeks after a new release\'s first update, to let early problems come to light.',
+			'ZrinkOS does not offer the upgrade to this release before {date}: it waits a few weeks after a new release\'s first update, to let early problems come to light.',
+			'ZrinkOS does not offer this upgrade yet: it waits a few weeks after a new release\'s first update, to let early problems come to light.',
 		],
 	},
 }
@@ -693,7 +694,7 @@ export function detailLabel(name) {
 export const DETAIL_FORMAT = '{name}: {value}'
 
 const UNKNOWN_CHECK = 'A check this window does not know'
-const DID_NOT_ANSWER = 'ReCasaOS could not finish this check, so it counts it as a blocker until it can. Check again in a moment.'
+const DID_NOT_ANSWER = 'ZrinkOS could not finish this check, so it counts it as a blocker until it can. Check again in a moment.'
 
 // Why a check did not answer: the core's `data.reason`, a closed set of codes (reasonText of pkg/osreadiness/engine.go), each said here in the
 // window's own language, under the one sentence of a check that did not finish. The core's English words are shown only for a code that is
@@ -716,8 +717,8 @@ export const READINESS_REASONS = {
 // ReCasaOS: `clock`, the date of the machine is before the day its table of releases was written, and `stale`, the table is more than
 // eighteen months old, so that it cannot say what upgrade a release has.
 export const READINESS_OWN_SENTENCES = {
-	clock: 'The date of this machine is wrong: it is before the day this version of ReCasaOS was written, so the report cannot tell what upgrade this machine has. Set the date (and the time synchronisation of the machine), then check again.',
-	stale: 'This ReCasaOS is too old to know the releases: the table of releases it carries was written more than eighteen months ago, so it cannot tell what upgrade this machine has. Update ReCasaOS (or set the date of the machine, if it is wrong), then check again.',
+	clock: 'The date of this machine is wrong: it is before the day this version of ZrinkOS was written, so the report cannot tell what upgrade this machine has. Set the date (and the time synchronisation of the machine), then check again.',
+	stale: 'This ZrinkOS is too old to know the releases: the table of releases it carries was written more than eighteen months ago, so it cannot tell what upgrade this machine has. Update ZrinkOS (or set the date of the machine, if it is wrong), then check again.',
 }
 
 // The sentence for the state of the report. A blocked report is counted: see the view.

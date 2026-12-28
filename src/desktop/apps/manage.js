@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 // Managing an app from the desktop, for an account that may (an owner): start, stop, restart,
 // its settings, its logs, an update, uninstalling it. Each goes through the same calls and the
 // same windows as the Classic dashboard's app card (components/Apps/AppCard.vue, AppSection.vue),
@@ -334,7 +335,7 @@ export function uninstallApp(vm, app, changed) {
 export function deleteGitApp(vm, app, changed) {
 	vm.$buefy.dialog.confirm({
 		title: vm.$t('Attention'),
-		message: escape(vm.$t('Delete {name}? What CasaOS cloned, built or started for it goes with it; the repository itself is not touched.', { name: app.title })),
+		message: escape(vm.$t('Delete {name}? What ZrinkOS cloned, built or started for it goes with it; the repository itself is not touched.', { name: app.title })),
 		type: 'is-dark',
 		confirmText: vm.$t('Delete'),
 		cancelText: vm.$t('Cancel'),
