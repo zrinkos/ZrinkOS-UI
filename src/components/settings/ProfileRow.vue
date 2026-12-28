@@ -19,6 +19,7 @@
 </template>
 
 <script>
+import escape from 'lodash/escape'
 import { saveAccountProfile } from '@/profile'
 
 const CHOICES = [
@@ -50,7 +51,7 @@ export default {
 				await saveAccountProfile(this.$api, this.$store, value)
 			} catch (err) {
 				this.$buefy.toast.open({
-					message: err?.response?.data?.message || this.$t('Could not save your profile. Try again.'),
+					message: escape(err?.response?.data?.message || this.$t('Could not save your profile. Try again.')),
 					type: 'is-danger',
 					position: 'is-top',
 					duration: 5000,

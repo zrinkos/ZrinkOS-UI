@@ -411,7 +411,9 @@ export default {
 			// one box for password, passkey and 2FA: they all end here
 			startSession(data.token, data.user, remember)
 			// the chooser keeps this account, with its own picture, after sign-out
-			rememberAccount(data.user)
+			// (only when the session is kept on this device: not ticked stays in the tab)
+			if (remember)
+				rememberAccount(data.user)
 
 			this.$store.commit('SET_USER', data.user)
 			this.$store.commit('SET_ACCESS_TOKEN', data.token.access_token)
