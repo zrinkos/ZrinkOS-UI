@@ -3,8 +3,8 @@ import { readNetInterface } from '@/components/dashboard/netInterface'
 import { getDefaultWallpaperPath } from '@/components/wallpaper/wallpaperUtils'
 import { desktopSceneKey } from '@/desktop/forget'
 import { readAppLaunchPreference } from '@/mixins/app/appLaunchPreference'
-import { getUser } from '@/service/session'
 import { cachedProfile } from '@/profile'
+import { getUser } from '@/service/session'
 import { cachedLoginStyle } from '@/views/loginStyle'
 
 const appLaunch = readAppLaunchPreference()
