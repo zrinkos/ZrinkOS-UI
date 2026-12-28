@@ -118,7 +118,7 @@ describe('changing an existing share', () => {
 
 // A CasaOS without members reads username alone: without it a protected share
 // would be created, or edited back, as a guest share open to anybody.
-describe('a box whose CasaOS knows no members', () => {
+describe('a box whose ZrinkOS knows no members', () => {
 	it('gets the account that can write as username, else the first', async () => {
 		const { vm, update, save } = modal({ id: 4, path: '/DATA/flare', members: [{ username: 'anna', read_only: true }] })
 

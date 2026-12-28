@@ -80,18 +80,18 @@
 			</b-message>
 
 			<b-message v-if="vanished" class="os-plan-vanished mt-3" size="is-small" type="is-warning">
-				{{ $t('The plan is no longer on the machine: ReCasaOS may have restarted while it was being made. Make it again.') }}
+				{{ $t('The plan is no longer on the machine: ZrinkOS may have restarted while it was being made. Make it again.') }}
 			</b-message>
 			<!-- the plan that was on the screen, and that the core no longer has: not a plan that expired (it says so itself when it does) -->
 			<b-message v-else-if="withdrawn" class="os-plan-withdrawn mt-3" size="is-small" type="is-warning">
-				{{ $t('The plan is no longer on the machine: ReCasaOS may have restarted since it was made. Make a new one.') }}
+				{{ $t('The plan is no longer on the machine: ZrinkOS may have restarted since it was made. Make a new one.') }}
 			</b-message>
 			<b-message v-else-if="expired" class="os-plan-expired mt-3" size="is-small" type="is-warning">
 				{{ $t('The last plan has expired. Make a new one.') }}
 			</b-message>
 			<!-- a job that is over could not remove the folder it worked in: said as it is, whatever else the job ended in -->
 			<b-message v-if="leftBehind" class="os-plan-left-behind mt-3" size="is-small" type="is-warning">
-				{{ $t('A temporary folder that the plan made could not be removed: {folder}. It holds only the package lists and settings that the plan made, and can take up some 200 MiB. ReCasaOS removes it when it next starts, if it is more than ten minutes old. You can also delete it yourself.', { folder: leftBehind }) }}
+				{{ $t('A temporary folder that the plan made could not be removed: {folder}. It holds only the package lists and settings that the plan made, and can take up some 200 MiB. ZrinkOS removes it when it next starts, if it is more than ten minutes old. You can also delete it yourself.', { folder: leftBehind }) }}
 			</b-message>
 		</div>
 
@@ -322,7 +322,7 @@
 					{{ $t('Runbook to do it by hand') }}
 				</summary>
 				<p class="os-plan-runbook-honest mt-2">
-					{{ $t('This text is for you to run on the machine, in a console, after taking a snapshot of the machine. ReCasaOS does not run it for you. It was written for exactly this machine and this plan: if the machine changes, make a new plan.') }}
+					{{ $t('This text is for you to run on the machine, in a console, after taking a snapshot of the machine. ZrinkOS does not run it for you. It was written for exactly this machine and this plan: if the machine changes, make a new plan.') }}
 				</p>
 				<p class="os-plan-runbook-secret is-size-7 _has-text-gray mt-1">
 					{{ $t('It holds the lines of your package sources as the files have them, a password in an address included: keep it to yourself.') }}

@@ -93,7 +93,7 @@ export const TEXT = {
 // What the person does next, by where the journey stands.
 export const NEXT = {
 	reading: 'Reading the state of the machine.',
-	unknown: 'This page does not know the state of the operation. Look at the machine, or update ReCasaOS.',
+	unknown: 'This page does not know the state of the operation. Look at the machine, or update ZrinkOS.',
 	unavailable: 'The upgrade guide is not available for this machine.',
 	stale: 'The state shown is the last one that was read. This page keeps asking.',
 	stopped: 'The operation stopped at this step. Read why below and use the buttons of the operation.',

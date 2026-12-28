@@ -170,7 +170,7 @@ describe('the domains settings', () => {
 
 	it('says a core without domains is too old', async () => {
 		const wrapper = await open({ list: refuse('Not Found', 404) })
-		expect(wrapper.find('[data-domains-error]').text()).toBe('This box is too old for domains: update ReCasaOS.')
+		expect(wrapper.find('[data-domains-error]').text()).toBe('This box is too old for domains: update ZrinkOS.')
 		expect(wrapper.find('[data-domain-form]').exists()).toBe(false)
 	})
 

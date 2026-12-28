@@ -151,12 +151,12 @@ describe('the held packages of Docker, in French', () => {
 
 describe('the problems of a plan', () => {
 	it.each([
-		['removal_protected', { name: 'sudo', pattern: 'sudo' }, 'The upgrade would remove sudo, which ReCasaOS protects (it matches sudo). This blocks the upgrade.'],
-		['removal_protected', { name: 'sudo' }, 'The upgrade would remove sudo, which ReCasaOS protects. This blocks the upgrade.'],
-		['removal_protected', {}, 'The upgrade would remove a package that ReCasaOS protects. This blocks the upgrade.'],
+		['removal_protected', { name: 'sudo', pattern: 'sudo' }, 'The upgrade would remove sudo, which ZrinkOS protects (it matches sudo). This blocks the upgrade.'],
+		['removal_protected', { name: 'sudo' }, 'The upgrade would remove sudo, which ZrinkOS protects. This blocks the upgrade.'],
+		['removal_protected', {}, 'The upgrade would remove a package that ZrinkOS protects. This blocks the upgrade.'],
 		['removal_essential', { name: 'dash' }, 'The upgrade would remove dash, a package the system cannot work without. This blocks the upgrade.'],
-		['removal_manual', { name: 'fuse', version: '2.9.9-5' }, 'The upgrade would remove fuse (2.9.9-5), a package installed by hand, as far as ReCasaOS can tell. You would have to accept this.'],
-		['removal_manual', { name: 'fuse', version: '' }, 'The upgrade would remove fuse, a package installed by hand, as far as ReCasaOS can tell. You would have to accept this.'],
+		['removal_manual', { name: 'fuse', version: '2.9.9-5' }, 'The upgrade would remove fuse (2.9.9-5), a package installed by hand, as far as ZrinkOS can tell. You would have to accept this.'],
+		['removal_manual', { name: 'fuse', version: '' }, 'The upgrade would remove fuse, a package installed by hand, as far as ZrinkOS can tell. You would have to accept this.'],
 		// a package that apt does not keep back by its own count (a package on hold, a silent leftover) would still stay as it is: the
 		// sentence says what is true of every kind, and in one clause that apt does not always count them
 		['dist_kept_back', { names: ['libc6', 'tzdata'] }, 'After the full upgrade, these packages would still stay at the version they have now: libc6, tzdata. apt does not always count such packages as kept back. The upgrade would not be complete with them, so it is blocked.'],
@@ -289,7 +289,7 @@ describe('the plan of the measured box', () => {
 
 	it('says the one thing to accept, with its data', () => {
 		expect(view.problems).toHaveLength(1)
-		expect(sayEnglish(view.problems[0].sentence)).toBe('The upgrade would remove fuse (2.9.9-5), a package installed by hand, as far as ReCasaOS can tell. You would have to accept this.')
+		expect(sayEnglish(view.problems[0].sentence)).toBe('The upgrade would remove fuse (2.9.9-5), a package installed by hand, as far as ZrinkOS can tell. You would have to accept this.')
 	})
 
 	it('says each file of the sources, line by line, and Docker\'s file as put aside', () => {
@@ -446,7 +446,7 @@ describe('what the core says of a downgrade, of packages it does not name, and o
 
 		expect(sentence({ state: 'blocked', unknown: true })).toBe(asked)
 		for (const data of [{ state: 'latest', checks: ['latest'] }, { unknown: false }, {}])
-			expect(sentence(data)).toBe('This machine is not one that a plan can be made for: it is not a release that ReCasaOS knows how to upgrade, or it has no later one.')
+			expect(sentence(data)).toBe('This machine is not one that a plan can be made for: it is not a release that ZrinkOS knows how to upgrade, or it has no later one.')
 	})
 })
 
@@ -585,7 +585,7 @@ describe('the plans of the core, one for each thing it can find', () => {
 	it('names the package that the plan protects and the one that is essential, and blocks on each, as the core does', () => {
 		const protectedView = planView(core.protected)
 		expect(protectedView.verdict).toBe('blocked')
-		expect(sentencesOf(protectedView)).toEqual(['The upgrade would remove docker-ce, which ReCasaOS protects (it matches docker-ce). This blocks the upgrade.'])
+		expect(sentencesOf(protectedView)).toEqual(['The upgrade would remove docker-ce, which ZrinkOS protects (it matches docker-ce). This blocks the upgrade.'])
 		expect(protectedView.removals.map(item => [item.name, item.protected, item.essential, item.manual])).toEqual([['docker-ce', true, false, false], ['libsemanage1', false, false, false]])
 
 		const essentialView = planView(core.essential)
@@ -801,9 +801,9 @@ describe('the answers of GET plan, in each state and for each way a job ends', (
 
 describe('the 409 that refuses a request before a job starts', () => {
 	it.each([
-		['refusal_not_root', 'not_root', 'ReCasaOS does not run as root on this machine, so it cannot plan the upgrade.'],
-		['refusal_hop_not_planned', 'hop_not_planned', 'ReCasaOS cannot plan the upgrade from this release yet.'],
-		['refusal_identity_unsupported', 'identity_unsupported', 'This machine is not one that a plan can be made for: it is not a release that ReCasaOS knows how to upgrade, or it has no later one.'],
+		['refusal_not_root', 'not_root', 'ZrinkOS does not run as root on this machine, so it cannot plan the upgrade.'],
+		['refusal_hop_not_planned', 'hop_not_planned', 'ZrinkOS cannot plan the upgrade from this release yet.'],
+		['refusal_identity_unsupported', 'identity_unsupported', 'This machine is not one that a plan can be made for: it is not a release that ZrinkOS knows how to upgrade, or it has no later one.'],
 		['refusal_busy', 'busy', 'Another package manager is at work on this machine. Wait for it to end, then try again.'],
 		['refusal_busy_unknown', 'busy', 'Whether another package manager is at work on this machine could not be seen, so no plan was made. Try again in a moment.'],
 		['refusal_no_room', 'no_room', 'There is not enough room in /var/tmp for the plan\'s temporary folder: 640 MiB needed, 639 MiB free. Free some space, then try again.'],
@@ -1028,9 +1028,9 @@ describe('why a plan could not be made', () => {
 	const said = (code, data = {}, extra = {}) => sayEnglish(errorView({ code, data, ...extra }).sentence)
 
 	it.each([
-		['not_root', {}, 'ReCasaOS does not run as root on this machine, so it cannot plan the upgrade.'],
-		['hop_not_planned', { hop: 'debian-12-13' }, 'ReCasaOS cannot plan the upgrade from this release yet.'],
-		['identity_unsupported', { state: 'latest', checks: ['latest'] }, 'This machine is not one that a plan can be made for: it is not a release that ReCasaOS knows how to upgrade, or it has no later one.'],
+		['not_root', {}, 'ZrinkOS does not run as root on this machine, so it cannot plan the upgrade.'],
+		['hop_not_planned', { hop: 'debian-12-13' }, 'ZrinkOS cannot plan the upgrade from this release yet.'],
+		['identity_unsupported', { state: 'latest', checks: ['latest'] }, 'This machine is not one that a plan can be made for: it is not a release that ZrinkOS knows how to upgrade, or it has no later one.'],
 		['busy', {}, 'Another package manager is at work on this machine. Wait for it to end, then try again.'],
 		['busy', { unknown: true }, 'Whether another package manager is at work on this machine could not be seen, so no plan was made. Try again in a moment.'],
 		['no_room', { path: '/var/tmp', need: 671088640, free: 104857600 }, 'There is not enough room in /var/tmp for the plan\'s temporary folder: 640 MiB needed, 100 MiB free. Free some space, then try again.'],
@@ -1047,12 +1047,12 @@ describe('why a plan could not be made', () => {
 		['not_offered', { target: 'resolute', reason: 'unsupported' }, 'Canonical\'s list of upgrades says this upgrade is not supported, so no plan was made.'],
 		['not_offered', { target: 'resolute', unknown: true }, 'Canonical\'s list of the upgrades it offers could not be read, so no plan was made. Check the network of the machine, then try again.'],
 		['sandbox_solver_failed', { exit: 100 }, 'apt could not work out the upgrade.'],
-		['plan_unparsed', { reason: 'removal_unknown', name: 'x' }, 'ReCasaOS could not understand what apt said, so it makes no partial plan.'],
-		['plan_unparsed', {}, 'ReCasaOS could not understand what apt said, so it makes no partial plan.'],
+		['plan_unparsed', { reason: 'removal_unknown', name: 'x' }, 'ZrinkOS could not understand what apt said, so it makes no partial plan.'],
+		['plan_unparsed', {}, 'ZrinkOS could not understand what apt said, so it makes no partial plan.'],
 		// dpkg left a package half done: apt says it after its summary, and the real upgrade refuses it too (the core says which word)
 		['plan_unparsed', { reason: 'not_fully_installed', line: '1 not fully installed or removed.' }, 'A package on this machine is half installed or half configured, so there is no plan until it is mended. Run dpkg --configure -a in a console, then make the plan again.'],
 		['timeout', {}, 'The plan took too long and was stopped. Nothing was changed on the machine. Try again.'],
-		['canceled', {}, 'The plan was stopped because ReCasaOS was stopping. Try again.'],
+		['canceled', {}, 'The plan was stopped because ZrinkOS was stopping. Try again.'],
 		['internal', {}, 'The plan failed unexpectedly. Nothing was changed on the machine. Try again.'],
 	])('says %s from its data', (code, data, sentence) => {
 		expect(said(code, data)).toBe(sentence)
@@ -1413,7 +1413,7 @@ describe('the plan as text', () => {
 	const text = planText(real)
 
 	it('says the plan in English, in sections, from the data', () => {
-		expect(text).toContain('ReCasaOS upgrade plan\nplan: p1-5787acb2f81006785a3076312615ae6c\nhop: debian-11-12\nmade: 2026-10-12T09:30:00Z   expires: 2026-10-13T09:30:00Z\nverdict: needs_acceptance')
+		expect(text).toContain('ZrinkOS upgrade plan\nplan: p1-5787acb2f81006785a3076312615ae6c\nhop: debian-11-12\nmade: 2026-10-12T09:30:00Z   expires: 2026-10-13T09:30:00Z\nverdict: needs_acceptance')
 		expect(text).toContain('Findings (1)\n- [needs_acceptance] removal_manual: The upgrade would remove fuse (2.9.9-5)')
 		expect(text).toContain('- sources.list (rewritten)\n    line 1: deb http://deb.debian.org/debian bullseye main -> deb http://deb.debian.org/debian bookworm main (release name)')
 		expect(text).toContain('line 3: deb http://archive.debian.org/debian-security bullseye-security main -> deb http://deb.debian.org/debian-security bookworm-security main (release name, address)')

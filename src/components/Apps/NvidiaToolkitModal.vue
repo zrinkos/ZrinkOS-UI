@@ -70,7 +70,7 @@ const REFUSALS = {
 	running: 'An installation is already running.',
 	maintenance: 'Another update is running on this box. Try again when it is over.',
 	// the Docker update window's own sentence: with no names AppManagement did not answer
-	apps: 'Some apps are busy right now, or ReCasaOS could not check. Try again in a few minutes.',
+	apps: 'Some apps are busy right now, or ZrinkOS could not check. Try again in a few minutes.',
 	nothing: 'The toolkit is already installed.',
 	unsupported: 'The toolkit cannot be installed from here on this system.',
 }

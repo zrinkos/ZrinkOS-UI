@@ -70,7 +70,7 @@ describe('a card of a module', () => {
 		expect(wrapper.emitted('loaded')[0][0]).toEqual({ name: 'wake-on-lan', icon: 'network-outline' })
 	})
 
-	it('shows the owner of a module that is not ReCasaOS\'s', async () => {
+	it('shows the owner of a module that is not ZrinkOS\'s', async () => {
 		const wrapper = mountCard({ module: { ...entry, foreign: true, owner: 'inkly' } })
 		await flushPromises()
 		expect(wrapper.find('.module-card-owner').text()).toBe('by inkly')

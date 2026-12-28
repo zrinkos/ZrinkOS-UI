@@ -35,7 +35,7 @@
 				<!-- Why this stack is not an app here. The loader names the file and the field,
 					which is what the owner needs to fix it. -->
 				<b-message v-if="composeLoadError" class="mb-3" size="is-small" type="is-warning">
-					<p class="mb-1">{{ $t('CasaOS cannot load the compose file of this project, so it does not manage it.') }}</p>
+					<p class="mb-1">{{ $t('ZrinkOS cannot load the compose file of this project, so it does not manage it.') }}</p>
 					<p class="_mono _wrap">{{ composeLoadError }}</p>
 				</b-message>
 

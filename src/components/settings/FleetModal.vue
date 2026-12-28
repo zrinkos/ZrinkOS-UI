@@ -45,7 +45,7 @@
 					</template>
 					<template v-else>
 						<template v-if="relayCapable">
-							<b-field :label="$t('Relay server')" :message="$t('The official ReCasaOS relay unless you run your own')">
+							<b-field :label="$t('Relay server')" :message="$t('The official ZrinkOS relay unless you run your own')">
 								<b-input v-model="relay" name="relay" placeholder="https://" type="url" />
 							</b-field>
 							<b-button v-if="notOfficial" class="mb-2 px-0" size="is-small" type="is-text" @click="relay = officialRelay">{{ $t('Use the official relay') }}</b-button>

@@ -323,7 +323,7 @@ export default {
 				if (isBrowserError(err)) {
 					// a refusal is most often the box's own self-signed certificate; never the browser's raw words
 					this.message = this.$t(err.refused
-						? 'Your browser refused passkeys on this page. If the address shows a certificate warning, open ReCasaOS at an address with a trusted certificate.'
+						? 'Your browser refused passkeys on this page. If the address shows a certificate warning, open ZrinkOS at an address with a trusted certificate.'
 						: 'Your browser could not use a passkey. Try again, or sign in with your password.')
 				} else if (body?.success === 10019) {
 					this.message = this.$t('This passkey is not known here.')

@@ -66,7 +66,7 @@ describe('the protection section', () => {
 	it('only says to update when the Gateway cannot protect', async () => {
 		shareGuard.view = view({ supported: false, reason: 'gateway_unsupported' })
 		await show()
-		expect(wrapper.text()).toContain('Update ReCasaOS to protect shared apps')
+		expect(wrapper.text()).toContain('Update ZrinkOS to protect shared apps')
 		expect(wrapper.find('.switch').exists()).toBe(false)
 		expect(wrapper.find('.share-people').exists()).toBe(false)
 	})

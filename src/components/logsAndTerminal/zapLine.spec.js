@@ -12,7 +12,7 @@ describe('parseZapLine', () => {
 	})
 
 	it('reads a line without fields', () => {
-		expect(parseZapLine(`${T}\tinfo\tCasaOS main service is listening...`)).toMatchObject({ level: 'info', message: 'CasaOS main service is listening...', fields: [] })
+		expect(parseZapLine(`${T}\tinfo\tZrinkOS main service is listening...`)).toMatchObject({ level: 'info', message: 'ZrinkOS main service is listening...', fields: [] })
 	})
 
 	it('cuts a long array to its first items and says how many more', () => {

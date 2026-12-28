@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import FeedTicker, { RELOAD_MS, RETRY_MS, ROTATE_MS } from './FeedTicker.vue'
 
 const items = [
-	{ title: 'v0.5.180 is out', link: 'https://example.org/a', source: 'ReCasaOS' },
+	{ title: 'v0.5.180 is out', link: 'https://example.org/a', source: 'ZrinkOS' },
 	{ title: 'Second', link: 'https://example.org/b', source: 'Blog' },
 ]
 const answer = data => vi.fn(() => Promise.resolve({ data: { success: 200, data } }))

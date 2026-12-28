@@ -203,7 +203,7 @@ describe('the update choices of an app', () => {
 		}
 	})
 
-	it('keeps them from an app git deploys and one ReCasaOS does not run', () => {
+	it('keeps them from an app git deploys and one ZrinkOS does not run', () => {
 		expect(rows({ ...v2, before_update: true, git: {} })).toEqual([])
 		expect(rows({ app_type: 'v1app', before_update: true })).toEqual([])
 	})

@@ -43,7 +43,7 @@
 					small window shows them without scrolling past the lists. The notice is the box's description. -->
 				<template v-if="dockerPlanHeld">
 					<b-message class="docker-held-notice mt-3" size="is-small" type="is-warning">
-						<span id="docker-held-notice-text">{{ $t('Docker\'s packages are on hold ({names}). This update goes ahead anyway, as the terminal command with --allow-change-held-packages would. That command drops the hold on the packages it updates: ReCasaOS puts it back when the update has ended, and tells you whether it did.', { names: dockerPlanHeldNames.join(', ') }) }}</span>
+						<span id="docker-held-notice-text">{{ $t('Docker\'s packages are on hold ({names}). This update goes ahead anyway, as the terminal command with --allow-change-held-packages would. That command drops the hold on the packages it updates: ZrinkOS puts it back when the update has ended, and tells you whether it did.', { names: dockerPlanHeldNames.join(', ') }) }}</span>
 					</b-message>
 					<label class="docker-held-confirm checkbox is-flex is-align-items-flex-start mt-2 is-size-7">
 						<input v-model="dockerHeldConfirmed" aria-describedby="docker-held-notice-text" aria-required="true" class="mr-2 mt-1" type="checkbox">
@@ -296,7 +296,7 @@
 							<p class="mt-2 is-size-7">{{ $t('In a terminal on this machine:') }}</p>
 							<pre class="docker-command" tabindex="0" :aria-label="$t('Command to update Docker')">{{ info.docker.manual_command }}</pre>
 						</template>
-						<p v-else-if="dockerHasUpdates && !dockerRunning" class="mt-2 is-size-7">{{ $t('ReCasaOS does not know how Docker was installed here, so it shows no command.') }}</p>
+						<p v-else-if="dockerHasUpdates && !dockerRunning" class="mt-2 is-size-7">{{ $t('ZrinkOS does not know how Docker was installed here, so it shows no command.') }}</p>
 					</div>
 
 					<div v-if="isRunning" class="mt-4">
@@ -361,21 +361,21 @@ const DOCKER_REPAIR_COMMAND = 'sudo dpkg --configure -a && sudo apt-get -f insta
 // follow the static codes of `docker.update.refusal` come back from the start as well, as a 409.
 const DOCKER_REFUSALS = {
 	unsupported: 'This machine cannot update Docker from here.',
-	origin: 'ReCasaOS only updates a Docker installed from Docker\'s own repository, and this one was not.',
+	origin: 'ZrinkOS only updates a Docker installed from Docker\'s own repository, and this one was not.',
 	// only for a core that cannot confirm a hold: one that can offers the update on it (see startDockerUpdate)
-	held: 'The Docker packages are on hold, and a hold is deliberate: ReCasaOS does not override it. To update anyway, use the command below.',
+	held: 'The Docker packages are on hold, and a hold is deliberate: ZrinkOS does not override it. To update anyway, use the command below.',
 	// the code of a `held` that a core which knows holds answers for a plan confirmed without them (see startDockerUpdate)
 	held_now: 'The Docker packages were put on hold since this window last checked, so the update did not start. It can still go ahead if you confirm it: press Update Docker again.',
 	// the code of a `held` that nothing else answers for: the new check offers no update on a hold and refuses nothing (see startDockerUpdate)
 	held_not_started: 'The update did not start: Docker\'s packages are on hold.',
 	dpkg: 'A previous package operation was left unfinished on this machine. Finish it first, then check again.',
-	daemon: 'ReCasaOS cannot reach Docker right now, so it will not update it. Check that Docker is running.',
-	swarm: 'This machine is part of a Docker swarm, which ReCasaOS does not update.',
-	plan: 'The update would go beyond Docker\'s own packages and the few new ones they need, or could not be planned, so ReCasaOS will not run it.',
-	disk: 'There is less than 1 GiB of free disk space where the update needs it, so ReCasaOS will not start it. Free some space and check again.',
+	daemon: 'ZrinkOS cannot reach Docker right now, so it will not update it. Check that Docker is running.',
+	swarm: 'This machine is part of a Docker swarm, which ZrinkOS does not update.',
+	plan: 'The update would go beyond Docker\'s own packages and the few new ones they need, or could not be planned, so ZrinkOS will not run it.',
+	disk: 'There is less than 1 GiB of free disk space where the update needs it, so ZrinkOS will not start it. Free some space and check again.',
 	running: 'An update is already running on this machine.',
 	maintenance: 'Another update or package operation is running on this machine. Try again when it is done.',
-	apps: 'Some apps are busy right now, or ReCasaOS could not check. Try again in a few minutes.',
+	apps: 'Some apps are busy right now, or ZrinkOS could not check. Try again in a few minutes.',
 	// the plan's id covers the hold: a hold set or lifted since the window looked changes the offer as much as a newer Docker does
 	changed: 'The Docker update on offer has changed since this window was opened (a newer Docker, or a hold set or lifted). Look at it again and confirm again.',
 	nothing: 'Docker has nothing to update.',
@@ -590,7 +590,7 @@ export default {
 				'distribution': 'Installed from your distribution\'s docker.io package.',
 				'snap': 'Installed as a snap.',
 			}
-			return this.$t(words[docker.origin] || 'Installed from a source ReCasaOS does not recognise.')
+			return this.$t(words[docker.origin] || 'Installed from a source ZrinkOS does not recognise.')
 		},
 		// a newer engine exists in the package sources and the update does not offer it
 		dockerBehind() {
@@ -605,8 +605,8 @@ export default {
 		},
 		dockerUnseen() {
 			return this.$t(this.info.docker?.origin === 'snap'
-				? 'ReCasaOS cannot see updates of a snap. Update it with the command below.'
-				: 'This machine\'s package sources offer no update for it, and ReCasaOS cannot tell more.')
+				? 'ZrinkOS cannot see updates of a snap. Update it with the command below.'
+				: 'This machine\'s package sources offer no update for it, and ZrinkOS cannot tell more.')
 		},
 		// what the packages check says of updating Docker from here; absent on a core without the button
 		dockerUpdate() {
@@ -1225,7 +1225,7 @@ export default {
 			}
 		},
 		dockerRefusalText(code, names) {
-			const sentence = this.$t(pick(DOCKER_REFUSALS, code) || 'ReCasaOS did not update Docker.')
+			const sentence = this.$t(pick(DOCKER_REFUSALS, code) || 'ZrinkOS did not update Docker.')
 			const list = cleanNames(names)
 			const extra = list.length && pick(DOCKER_REFUSAL_NAMES, code)
 			return extra ? `${sentence} ${this.$t(extra, { names: list.join(', ') })}` : sentence

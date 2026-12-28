@@ -62,7 +62,7 @@ describe('shouldOpenInNewWindow', () => {
 })
 
 describe('builtinOpensInNewTab', () => {
-	it('keeps Files in the dialog while apps open inside CasaOS', () => {
+	it('keeps Files in the dialog while apps open inside ZrinkOS', () => {
 		expect(builtinOpensInNewTab(FILES_LAUNCH_ID, { appLaunchInIframe: true, appLaunchExceptions: DEFAULT_APP_LAUNCH_EXCEPTIONS })).toBe(false)
 	})
 

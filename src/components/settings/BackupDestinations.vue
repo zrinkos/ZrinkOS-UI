@@ -325,7 +325,7 @@ export default {
 			// shortcut: copied by hand from systemPaths in AppManagement's service/backup_system.go;
 			// serve it from there if the list starts to change.
 			systemParts: [
-				{ path: '/etc/casaos', what: 'the settings of the ReCasaOS services' },
+				{ path: '/etc/casaos', what: 'the settings of the ZrinkOS services' },
 				{ path: '/etc/samba/smb.casa.conf', what: 'the shared folders' },
 				{ path: '/var/lib/casaos/db', what: 'users and their passwords, shares, disks and merged storage' },
 				{ path: '/var/lib/casaos/conf', what: 'each user\'s dashboard settings' },

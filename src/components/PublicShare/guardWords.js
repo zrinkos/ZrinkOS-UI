@@ -78,9 +78,9 @@ export function guardErrorText(e, t) {
 	switch (code) {
 		case 'bad_policy': {
 			const m = arg.match(FIELD)
-			return m ? t('Invalid value in {field}: {path}', { field: fieldText(m[1], t), path: arg }) : t('The settings were refused. Try again, or update ReCasaOS.')
+			return m ? t('Invalid value in {field}: {path}', { field: fieldText(m[1], t), path: arg }) : t('The settings were refused. Try again, or update ZrinkOS.')
 		}
-		case 'bad_request': return t('The settings were refused. Try again, or update ReCasaOS.')
+		case 'bad_request': return t('The settings were refused. Try again, or update ZrinkOS.')
 		case 'bad_name': return t('A name is 1 to 40 characters, with no control character')
 		case 'unknown_app': return arg ? t('{app} is not shared', { app: arg }) : t('This app is not shared')
 		case 'not_shared': return t('This app is not shared')

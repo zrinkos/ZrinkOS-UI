@@ -161,7 +161,7 @@ describe('gitAppModal repository step', () => {
 
 		expect(gitApps.remove).toHaveBeenCalledWith('jarvis')
 		expect(gitApps.check).not.toHaveBeenCalled()
-		expect(wrapper.text()).toContain('This CasaOS cannot follow tags yet: update it, or follow a branch.')
+		expect(wrapper.text()).toContain('This ZrinkOS cannot follow tags yet: update it, or follow a branch.')
 		// nothing is registered: the form can be changed and sent again
 		expect(inputs()[0].attributes('disabled')).toBeUndefined()
 		wrapper.unmount()
@@ -177,7 +177,7 @@ describe('gitAppModal repository step', () => {
 		await click('Next')
 
 		expect(remove).toHaveBeenCalledWith('jarvis')
-		expect(wrapper.text()).toContain('This CasaOS cannot follow tags yet: update it, or follow a branch.')
+		expect(wrapper.text()).toContain('This ZrinkOS cannot follow tags yet: update it, or follow a branch.')
 		expect(button('Continue')).toBeUndefined()
 		expect(button('Retry')).toBeUndefined()
 		expect(button('Next')).toBeUndefined()

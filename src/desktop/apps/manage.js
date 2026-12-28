@@ -317,7 +317,7 @@ export function uninstallApp(vm, app, changed) {
 export function deleteGitApp(vm, app, changed) {
 	vm.$buefy.dialog.confirm({
 		title: vm.$t('Attention'),
-		message: escape(vm.$t('Delete {name}? What CasaOS cloned, built or started for it goes with it; the repository itself is not touched.', { name: app.title })),
+		message: escape(vm.$t('Delete {name}? What ZrinkOS cloned, built or started for it goes with it; the repository itself is not touched.', { name: app.title })),
 		type: 'is-dark',
 		confirmText: vm.$t('Delete'),
 		cancelText: vm.$t('Cancel'),

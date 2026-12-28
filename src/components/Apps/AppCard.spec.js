@@ -338,7 +338,7 @@ describe('imported container', () => {
 		return { wrapper, recreateContainerByID }
 	}
 
-	it('offers to pull and recreate a container CasaOS did not install', async () => {
+	it('offers to pull and recreate a container ZrinkOS did not install', async () => {
 		const wrapper = await card(imported)
 		expect(offersRecreate()).toBe(true)
 		wrapper.unmount()
@@ -912,20 +912,20 @@ describe('what a finished recreate may claim', () => {
 	})
 })
 
-describe('a stack CasaOS cannot load', () => {
+describe('a stack ZrinkOS cannot load', () => {
 	const reason = 'validating /opt/jarvis/docker-compose.yml: services.jarvis Additional property gpus is not allowed'
 	const container = { name: 'ab12cd34ef56', app_type: 'container', title: { en_us: 'jarvis-jarvis-1' }, compose_project: 'jarvis' }
 
 	it('says so on the card, with the reason on hover', async () => {
 		const wrapper = await card({ ...container, compose_load_error: reason })
-		const line = wrapper.findAll('p').find(p => p.text() === 'CasaOS cannot read its compose file.')
+		const line = wrapper.findAll('p').find(p => p.text() === 'ZrinkOS cannot read its compose file.')
 		expect(line).toBeTruthy()
 		expect(line.attributes('title')).toBe(reason)
 	})
 
 	it('says nothing for a stack that loaded', async () => {
 		const wrapper = await card(container)
-		expect(wrapper.text()).not.toContain('CasaOS cannot read its compose file.')
+		expect(wrapper.text()).not.toContain('ZrinkOS cannot read its compose file.')
 	})
 })
 
@@ -1595,7 +1595,7 @@ describe('app card update checks', () => {
 		wrapper.unmount()
 	})
 
-	it('is for the owner alone, and only for an app ReCasaOS runs', async () => {
+	it('is for the owner alone, and only for an app ZrinkOS runs', async () => {
 		let wrapper = await card({})
 		expect(document.querySelector('[data-update-checks]')).toBeNull()
 		wrapper.unmount()

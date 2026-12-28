@@ -8,7 +8,7 @@
 		<template v-else>
 			<div class="fleet-toolbar">
 				<span class="fleet-toolbar-gap"></span>
-				<b-button :disabled="!releases.length" rounded size="is-small" type="is-primary" @click="confirmRelease">{{ $t('Update ReCasaOS') }} ({{ releases.length }})</b-button>
+				<b-button :disabled="!releases.length" rounded size="is-small" type="is-primary" @click="confirmRelease">{{ $t('Update ZrinkOS') }} ({{ releases.length }})</b-button>
 				<b-button :disabled="!selected.length" rounded size="is-small" @click="confirmPackages">{{ $t('Update packages') }} ({{ selected.length }})</b-button>
 				<b-button :disabled="!withApps.length" rounded size="is-small" @click="confirmApps">{{ $t('Update apps') }} ({{ withApps.length }})</b-button>
 			</div>
@@ -32,7 +32,7 @@
 					<div v-if="!row.online" class="has-text-full-03">{{ $t('Offline') }}</div>
 				</b-table-column>
 
-				<b-table-column v-slot="{ row }" :label="$t('ReCasaOS')" field="current">
+				<b-table-column v-slot="{ row }" :label="$t('ZrinkOS')" field="current">
 					<span v-if="isUpdating(row)">{{ $t('Updating…') }}</span>
 					<template v-else-if="row.current">
 						<span>{{ row.current }}</span>
@@ -247,7 +247,7 @@ export default {
 		},
 		confirmRelease() {
 			this.confirm(
-				this.$t('Update ReCasaOS on {count} boxes?', { count: this.releases.length }),
+				this.$t('Update ZrinkOS on {count} boxes?', { count: this.releases.length }),
 				this.$t('Each box goes offline for a few minutes and comes back with its new version.'),
 				this.$t('Update'),
 				async () => {

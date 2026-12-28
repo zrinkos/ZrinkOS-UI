@@ -155,7 +155,7 @@ describe('the entries of the app menu, by kind of app and role', () => {
 		wrapper.unmount()
 	})
 
-	it('gives a container CasaOS did not install its details, and the recreate when no project owns it', async () => {
+	it('gives a container ZrinkOS did not install its details, and the recreate when no project owns it', async () => {
 		let wrapper = await card({ app_type: 'container' }, WRITER, { compact: true })
 		expect(entries()).toEqual(['Details', 'Pull image and recreate'])
 		expect(hasPower()).toBe(false)

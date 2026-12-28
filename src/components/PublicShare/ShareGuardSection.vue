@@ -7,7 +7,7 @@
 					<span class="_tile" aria-hidden="true"><b-icon icon="shield-check-outline" /></span>
 					<div class="_text">
 						<p class="_name">{{ $t('Protection of shared apps') }}</p>
-						<p class="is-size-7 _has-text-gray">{{ view.supported ? $t('Firewall, address lists, countries, request limit and bans, for every shared app.') : $t('Update ReCasaOS to protect shared apps') }}</p>
+						<p class="is-size-7 _has-text-gray">{{ view.supported ? $t('Firewall, address lists, countries, request limit and bans, for every shared app.') : $t('Update ZrinkOS to protect shared apps') }}</p>
 					</div>
 					<b-switch v-if="view.supported" ref="protect" :key="switchKey" :model-value="view.protection" :disabled="busy" @update:model-value="toggle">{{ $t('Protect shared apps') }}</b-switch>
 				</div>

@@ -53,7 +53,7 @@ describe('the words of the protection', () => {
 		})
 
 		it('keeps the generic sentence for the Gateway\'s long path and a bad request', () => {
-			const generic = 'The settings were refused. Try again, or update ReCasaOS.'
+			const generic = 'The settings were refused. Try again, or update ZrinkOS.'
 			expect(guardErrorText(err('bad_policy:apps["host"].policy.waf'), t)).toBe(generic)
 			expect(guardErrorText(err('bad_request'), t)).toBe(generic)
 		})
@@ -66,7 +66,7 @@ describe('the words of the protection', () => {
 		})
 
 		it('says the same for an old gateway when sharing an app', () => {
-			const sentence = 'This box\'s gateway is too old to protect shared apps: update ReCasaOS.'
+			const sentence = 'This box\'s gateway is too old to protect shared apps: update ZrinkOS.'
 			expect(guardErrorText(err('gateway_unsupported'), t)).toBe(sentence)
 			expect(shareErrorText(err('gateway_unsupported'), t)).toBe(sentence)
 		})

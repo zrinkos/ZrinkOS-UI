@@ -95,7 +95,7 @@ const ICONS = {
 
 // Why the answer did not come, by what the call said (never by the core's English words).
 const ERRORS = {
-	unavailable: 'This version of ReCasaOS cannot run this check yet. Update ReCasaOS, then try again.',
+	unavailable: 'This version of ZrinkOS cannot run this check yet. Update ZrinkOS, then try again.',
 	timeout: 'The check took too long. Try again.',
 	failed: 'The check could not be completed. Try again.',
 }

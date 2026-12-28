@@ -144,7 +144,7 @@ _____             _____ _____
 |     |___ ___ ___|     |   __|
 |   --| .'|_ -| .'|  |  |__   |
 |_____|__,|___|__,|_____|_____|
--- ReCasaOS, built on CasaOS by IceWhale --
+-- ZrinkOS --
 `, `font-family: monospace`)
 
 		this.$buefy.config.setOptions(customIconConfig)

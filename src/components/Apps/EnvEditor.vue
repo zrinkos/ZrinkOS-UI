@@ -149,7 +149,7 @@ export default {
 				this.$t('Quote values as in a Docker Compose .env file.'),
 				// eslint-disable-next-line no-template-curly-in-string -- the literal text the hint shows
 				this.$t('Reference a key from the Compose file as {ref}.', { ref: '${KEY}' }),
-				this.$t('Keys set by CasaOS (TZ, PUID, PGID) cannot be overridden here.'),
+				this.$t('Keys set by ZrinkOS (TZ, PUID, PGID) cannot be overridden here.'),
 			]
 		},
 

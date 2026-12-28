@@ -267,7 +267,7 @@ describe('the Fleet settings', () => {
 		await open()
 		await pick('master')
 		expect(field('relay').element.value).toBe('https://relay.official.test')
-		expect(wrapper.text()).toContain('The official ReCasaOS relay unless you run your own')
+		expect(wrapper.text()).toContain('The official ZrinkOS relay unless you run your own')
 		fleetApi.setMaster.mockReturnValue(answer({}))
 		await button('Enable').trigger('click')
 		await flushPromises()

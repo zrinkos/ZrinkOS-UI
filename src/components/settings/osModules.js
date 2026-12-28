@@ -125,11 +125,11 @@ export const TEXT = {
 	heading: 'Modules',
 	// where a module comes from, and what the person agrees to for one that ReCasaOS did not write
 	origin: {
-		by: 'Written by {owner}, not by ReCasaOS.',
-		outside: 'Written outside ReCasaOS.',
+		by: 'Written by {owner}, not by ZrinkOS.',
+		outside: 'Written outside ZrinkOS.',
 		repository: 'See its repository',
 		rights: 'It runs with every right on this machine.',
-		confirm: 'I understand that ReCasaOS did not write this module',
+		confirm: 'I understand that ZrinkOS did not write this module',
 	},
 	withdrawn: {
 		title: 'Version {tag} was withdrawn from the catalogue.',
@@ -146,46 +146,46 @@ export const TEXT = {
 	lookAgain: 'Look for newer versions',
 	// where the versions come from (the catalogue the box fetched by itself, when its core says so)
 	online: {
-		read: 'Versions from the ReCasaOS catalogue of {date}.',
-		none: 'This box has not reached the catalogue of the modules yet. It offers the versions that came with ReCasaOS.',
-		unreadable: 'The catalogue of the modules kept on this box cannot be read. It offers the versions that came with ReCasaOS.',
-		off: 'The catalogue of the modules is turned off on this box. It offers the versions that came with ReCasaOS.',
+		read: 'Versions from the ZrinkOS catalogue of {date}.',
+		none: 'This box has not reached the catalogue of the modules yet. It offers the versions that came with ZrinkOS.',
+		unreadable: 'The catalogue of the modules kept on this box cannot be read. It offers the versions that came with ZrinkOS.',
+		off: 'The catalogue of the modules is turned off on this box. It offers the versions that came with ZrinkOS.',
 	},
 	installed: 'Installed version',
 	installedUnknown: 'Installed, version not known',
 	offered: 'Version offered',
 	unsupported: 'This machine cannot have this module.',
 	broken: 'The record of this module cannot be read. Remove the module, then install it again.',
-	gone: 'ReCasaOS no longer offers this module.',
+	gone: 'ZrinkOS no longer offers this module.',
 	jobRunning: 'A job is running. The buttons come back when it ends. Closing this window does not stop it: open the window again to see how it goes.',
 	checking: 'Looking for a job that is already running…',
-	reported: 'Reported by ReCasaOS',
+	reported: 'Reported by ZrinkOS',
 	checkAgain: 'Check again',
 	busyHeading: 'The machine is busy',
-	unavailable: 'This version of ReCasaOS cannot install modules yet. Update ReCasaOS, then try again.',
+	unavailable: 'This version of ZrinkOS cannot install modules yet. Update ZrinkOS, then try again.',
 	// what the plan says of the thing that keeps the machine busy (the details of the check, pkg/osmodule/plan.go busyCheck)
 	busy: {
 		package_manager: 'A package manager (apt or dpkg) is at work.',
 		os_upgrade: 'An upgrade of the operating system is open.',
-		unreadable: 'ReCasaOS could not tell whether something else is at work.',
+		unreadable: 'ZrinkOS could not tell whether something else is at work.',
 	},
 	// what a call says when it got no answer: a read changed nothing, a call that changes the machine may have been carried out
 	call: {
-		maybe: 'ReCasaOS did not answer in time, so the request may have gone through. Look at the list for a job before you try again.',
-		readFailed: 'ReCasaOS did not answer, or its answer could not be read. Nothing was changed. Try again.',
+		maybe: 'ZrinkOS did not answer in time, so the request may have gone through. Look at the list for a job before you try again.',
+		readFailed: 'ZrinkOS did not answer, or its answer could not be read. Nothing was changed. Try again.',
 	},
 	checks: {
-		recasaosUnknown: 'ReCasaOS cannot tell its own version, so it cannot tell whether the module fits it.',
+		recasaosUnknown: 'ZrinkOS cannot tell its own version, so it cannot tell whether the module fits it.',
 		disk: 'Room needed on {path}: {needed}. Room free: {free}.',
 	},
 	plan: {
 		title: 'Install {module}',
-		planning: 'ReCasaOS is working out what the install would do. This can take up to a minute, and nothing is changed.',
+		planning: 'ZrinkOS is working out what the install would do. This can take up to a minute, and nothing is changed.',
 		planningLabel: 'Making the plan',
 		ready: 'The plan for {module} is ready. Read it, then confirm.',
-		starting: 'ReCasaOS is making the plan again and starting the install. This can take up to two minutes. Do not switch the machine off.',
+		starting: 'ZrinkOS is making the plan again and starting the install. This can take up to two minutes. Do not switch the machine off.',
 		startingLabel: 'Starting the install',
-		cancelled: 'The plan was cancelled here, but ReCasaOS may still be working on it for up to a minute. Wait before you ask for another plan.',
+		cancelled: 'The plan was cancelled here, but ZrinkOS may still be working on it for up to a minute. Wait before you ask for another plan.',
 		version: 'Version {tag}',
 		does: 'What the install does',
 		doesText: 'A program and its service, which starts with the machine.',
@@ -199,9 +199,9 @@ export const TEXT = {
 		download: 'Download of the packages',
 		archive: 'Download of the module',
 		extra: 'Room used on the disk by the packages',
-		unknownSize: 'ReCasaOS could not tell how much apt downloads.',
+		unknownSize: 'ZrinkOS could not tell how much apt downloads.',
 		from: 'The module comes from',
-		checks: 'What ReCasaOS checked',
+		checks: 'What ZrinkOS checked',
 		incomplete: 'The plan could not check everything, so it cannot be confirmed.',
 		noList: 'The plan does not say which packages apt installs, so it cannot be confirmed. Try again.',
 		noId: 'The plan has no valid identifier, so the module cannot be installed from it. Try again.',
@@ -211,7 +211,7 @@ export const TEXT = {
 		// the same, for a module that needs no package: apt is not run
 		consequencesNoPackages: 'It puts a program in /usr/bin and the service of the module in /usr/lib/systemd/system, and it enables and starts that service, which then also starts when the machine boots. Do not switch the machine off while it runs.',
 		stay: 'The packages stay on the machine if you remove the module later.',
-		unhold: 'To take the hold off, run this command as root at a console of the machine, then try again. ReCasaOS never runs it.',
+		unhold: 'To take the hold off, run this command as root at a console of the machine, then try again. ZrinkOS never runs it.',
 		ok: 'Install the module',
 	},
 	remove: {
@@ -219,24 +219,24 @@ export const TEXT = {
 		stops: 'The module stops, and the files it put on the machine are deleted.',
 		stays: 'The packages it installed and the data of the module are not removed.',
 		about: 'What the module says about itself',
-		starting: 'ReCasaOS is starting the removal. This can take a minute.',
+		starting: 'ZrinkOS is starting the removal. This can take a minute.',
 		startingLabel: 'Starting the removal',
 		ok: 'Remove the module',
 	},
 	update: {
 		title: 'Update {module}',
 		badge: 'Version {latest} available',
-		planning: 'ReCasaOS is working out what the update would do. This can take up to a minute, and nothing is changed.',
+		planning: 'ZrinkOS is working out what the update would do. This can take up to a minute, and nothing is changed.',
 		planningLabel: 'Making the plan',
 		ready: 'The plan for the update of {module} is ready. Read it, then confirm.',
 		version: 'Version {installed} → {latest}',
 		does: 'What the update does',
-		starting: 'ReCasaOS is making the plan again and starting the update. This can take up to two minutes. Do not switch the machine off.',
+		starting: 'ZrinkOS is making the plan again and starting the update. This can take up to two minutes. Do not switch the machine off.',
 		startingLabel: 'Starting the update',
 		added: 'These packages will be installed',
 		addedNone: 'No package to install',
 		dropped: 'Packages that the new version no longer names',
-		droppedNote: 'They stay on the machine: ReCasaOS never removes a package.',
+		droppedNote: 'They stay on the machine: ZrinkOS never removes a package.',
 		consequences: 'What the update does to the machine',
 		stops: 'The service of the module stops for a moment, then starts again.',
 		machines: 'This page does not touch the machines that the module runs, but the service that manages them is stopped for a moment: check that this is a good time.',
@@ -249,9 +249,9 @@ export const TEXT = {
 	outage: {
 		unreadable: 'The state of the job could not be read just now. This page tries again by itself.',
 		signin: 'Your session has ended. Sign in again to see the job.',
-		down: 'ReCasaOS does not answer. It may be restarting. This page tries again by itself.',
-		error: 'ReCasaOS answered with an error. This page tries again by itself.',
-		look: 'ReCasaOS has not answered for {time}. Look at the machine: it may be off, or still restarting. This page keeps trying.',
+		down: 'ZrinkOS does not answer. It may be restarting. This page tries again by itself.',
+		error: 'ZrinkOS answered with an error. This page tries again by itself.',
+		look: 'ZrinkOS has not answered for {time}. Look at the machine: it may be off, or still restarting. This page keeps trying.',
 		elapsed: 'No answer for {time}.',
 	},
 	job: {
@@ -275,16 +275,16 @@ export const TEXT = {
 		keptNone: 'The install left no package on the machine.',
 		keptUnknown: 'Which packages the install left on the machine could not be told. The log below may say.',
 		keptUnsafe: 'Some of their names are not valid package names, so no command is given. Look at the log below.',
-		purge: 'To purge them, run this command as root at a console of the machine. ReCasaOS never runs it. Purging also deletes their configuration files, and other software may use these packages: read what apt says before you agree.',
-		purgeOne: 'To purge it, run this command as root at a console of the machine. ReCasaOS never runs it. Purging also deletes its configuration files, and other software may use this package: read what apt says before you agree.',
+		purge: 'To purge them, run this command as root at a console of the machine. ZrinkOS never runs it. Purging also deletes their configuration files, and other software may use these packages: read what apt says before you agree.',
+		purgeOne: 'To purge it, run this command as root at a console of the machine. ZrinkOS never runs it. Purging also deletes its configuration files, and other software may use this package: read what apt says before you agree.',
 	},
 }
 
 export const TIERS = {
-	core: { label: 'Maintained by ReCasaOS', sentence: 'Proved on a real machine by ReCasaOS.' },
-	community: { label: 'Community', sentence: 'Written outside ReCasaOS, reviewed when it entered the catalogue, not tested by ReCasaOS.' },
+	core: { label: 'Maintained by ZrinkOS', sentence: 'Proved on a real machine by ZrinkOS.' },
+	community: { label: 'Community', sentence: 'Written outside ZrinkOS, reviewed when it entered the catalogue, not tested by ZrinkOS.' },
 }
-export const TIER_UNKNOWN = { label: 'Unknown kind', sentence: 'This page does not know this kind of module. ReCasaOS has not proved it.' }
+export const TIER_UNKNOWN = { label: 'Unknown kind', sentence: 'This page does not know this kind of module. ZrinkOS has not proved it.' }
 
 function tierOf(raw) {
 	if (typeof raw !== 'string' || !raw)
@@ -301,53 +301,53 @@ function tierOf(raw) {
 // job that wrote nothing and with one that wrote a part.
 export const REASONS = {
 	// the requests (service/system_module.go, route/v1/system_module.go)
-	bad_request: ['ReCasaOS did not accept a field of the request ({field}).', 'ReCasaOS did not accept the request.'],
-	not_root: 'ReCasaOS does not run as root on this machine, so it cannot install or remove a module.',
+	bad_request: ['ZrinkOS did not accept a field of the request ({field}).', 'ZrinkOS did not accept the request.'],
+	not_root: 'ZrinkOS does not run as root on this machine, so it cannot install or remove a module.',
 	unsupported: 'This machine cannot install modules: it needs Debian or Ubuntu with apt-get and systemd.',
 	busy: 'Something else is at work on this machine, such as an upgrade of the operating system, a package update or another module job. Wait for it to end, then try again.',
 	plan_changed: 'The plan changed after you read it. Read the new plan, then confirm again.',
 	plan_timeout: 'The plan took too long to make. Try again in a moment.',
 	not_installed: 'Nothing of this module is installed, so there is nothing to remove or to update.',
 	// the switch of the night (PUT .../auto-update)
-	not_foreign: 'This module is ReCasaOS\'s own: its updates follow the general setting.',
-	start_failed: { text: 'ReCasaOS could not start the job. Nothing was changed.', steps: { start: 'The service of the module would not start.' } },
+	not_foreign: 'This module is ZrinkOS\'s own: its updates follow the general setting.',
+	start_failed: { text: 'ZrinkOS could not start the job. Nothing was changed.', steps: { start: 'The service of the module would not start.' } },
 	internal: 'The request could not be carried out.',
 	// the checks of the plan, and the refusals of its disk and apt checks (pkg/osmodule/plan.go)
-	catalogue: 'ReCasaOS no longer offers this module.',
-	withdrawn: 'ReCasaOS withdrew this version from the catalogue: {reason}',
+	catalogue: 'ZrinkOS no longer offers this module.',
+	withdrawn: 'ZrinkOS withdrew this version from the catalogue: {reason}',
 	os: 'This operating system is not one that the module supports.',
 	arch: 'The module has no version for this kind of processor.',
-	recasaos: 'This release of ReCasaOS is too old for the module. Update ReCasaOS first.',
+	recasaos: 'This release of ZrinkOS is too old for the module. Update ZrinkOS first.',
 	already_installed: 'The module is already installed.',
 	foreign_unit: 'A service file with the name of the module is already on this machine and is not the module\'s. Move it away first.',
 	dpkg_state: 'The package manager could not be asked whether an install was left half done. Try again.',
-	dpkg_broken: 'The package manager was left half done by an earlier install, and ReCasaOS could not finish it. Run dpkg --configure -a at a console, then try again.',
+	dpkg_broken: 'The package manager was left half done by an earlier install, and ZrinkOS could not finish it. Run dpkg --configure -a at a console, then try again.',
 	disk_short: 'There is not enough room on the disk for the module.',
 	disk_unknown: 'The room left on the disk could not be read.',
 	apt_missing: 'apt-get is not on this machine, so the packages cannot be installed.',
 	apt_failed: 'apt could not plan the install: read what it says below. If it names unmet dependencies, apt-get update will not help.',
-	apt_removes: 'Installing the packages would remove other packages, so ReCasaOS does not do it.',
-	apt_downgrades: 'Installing the packages would replace some with older versions, so ReCasaOS does not do it.',
+	apt_removes: 'Installing the packages would remove other packages, so ZrinkOS does not do it.',
+	apt_downgrades: 'Installing the packages would replace some with older versions, so ZrinkOS does not do it.',
 	held_package: 'A package that the module needs is on hold. Take the hold off, then try again.',
-	package_not_exact: 'apt would install other packages than the ones that the module names, so ReCasaOS does not do it.',
+	package_not_exact: 'apt would install other packages than the ones that the module names, so ZrinkOS does not do it.',
 	// the job (pkg/modulecmd/install.go, remove.go)
 	confirmation_needed: 'The job needed a confirmation that nobody gave.',
 	declined: 'The job was declined.',
 	log_unwritable: 'The log of the job could not be written. Nothing was changed.',
-	lock_failed: 'ReCasaOS could not take the lock that keeps two jobs from running at once.',
+	lock_failed: 'ZrinkOS could not take the lock that keeps two jobs from running at once.',
 	files_unreadable: {
 		text: 'A file that records an earlier install cannot be read. Look at it at a console, delete it by hand, then try again.',
 		kinds: { update: 'The record of the installed module cannot be read, or a file that it lists is missing or cannot be read. Nothing was changed. Look at it at a console, delete it by hand, remove the module, then install it again.' },
 	},
-	files_unverified: 'The record of this module is of an older kind, so ReCasaOS cannot check its files. Remove the module, then install it again.',
+	files_unverified: 'The record of this module is of an older kind, so ZrinkOS cannot check its files. Remove the module, then install it again.',
 	up_to_date: 'The module is already at the version that this release offers.',
-	downgrade: 'The installed version is later than the one this release offers, and ReCasaOS never takes a module back to an earlier version.',
-	version_unknown: 'ReCasaOS cannot read the installed version of this module. Remove the module, then install it again.',
-	unit_changed: 'The new version names another service than the one that is installed, so ReCasaOS does not update it in place.',
-	backup_failed: 'ReCasaOS could not make a copy of the files that the update replaces.',
+	downgrade: 'The installed version is later than the one this release offers, and ZrinkOS never takes a module back to an earlier version.',
+	version_unknown: 'ZrinkOS cannot read the installed version of this module. Remove the module, then install it again.',
+	unit_changed: 'The new version names another service than the one that is installed, so ZrinkOS does not update it in place.',
+	backup_failed: 'ZrinkOS could not make a copy of the files that the update replaces.',
 	swap_failed: 'The files of the new version could not be put in place.',
-	recovery_incomplete: 'ReCasaOS could not finish putting back the version that an earlier update replaced, or the copy of that version cannot be read.',
-	state_unsafe: 'The folder where ReCasaOS keeps the state of the modules is not safe to use. Look at it at a console.',
+	recovery_incomplete: 'ZrinkOS could not finish putting back the version that an earlier update replaced, or the copy of that version cannot be read.',
+	state_unsafe: 'The folder where ZrinkOS keeps the state of the modules is not safe to use. Look at it at a console.',
 	tmp_unusable: 'The folder where the module is downloaded cannot be used.',
 	packages_failed: 'apt could not install the packages. The log below says why.',
 	download_failed: 'The module could not be downloaded.',
@@ -360,20 +360,20 @@ export const REASONS = {
 	unpack_corrupt: 'The archive of the module is damaged.',
 	units_failed: 'systemd could not reload its list of services.',
 	manifest_invalid: 'The description of the module, in its archive or on this machine, is not valid.',
-	manifest_mismatch: 'The description of the module in its archive is not the one that this release of ReCasaOS expects.',
+	manifest_mismatch: 'The description of the module in its archive is not the one that this release of ZrinkOS expects.',
 	manifest_write_failed: 'The record of the module could not be written.',
 	route_timeout: 'The service of the module started, but it did not answer on the gateway of the dashboard in time.',
 	interrupted: 'The job was cut short before it ended.',
 	unit_not_stopped: 'The service of the module would not stop, so nothing was deleted.',
 	remove_incomplete: { text: 'Some files of the module could not be deleted.', steps: { leftovers: 'The module was removed, but some files of an unfinished update were left: they are named in the log below.' } },
 	backup_not_dropped: 'The backup of the old version could not be deleted.',
-	internal_error: 'ReCasaOS hit an internal error. The log below may say more.',
+	internal_error: 'ZrinkOS hit an internal error. The log below may say more.',
 }
 // The refusals of the switch of the night that say another thing than the same code does elsewhere (not_installed talks of removing; the catalogue of the install is not offering the module, here it cannot be read)
 export const AUTO_UPDATE_REASONS = { not_installed: 'This module is no longer installed, so it has nothing to update at night.', catalogue: 'The catalogue cannot be read now: try again later.' }
 // a withdrawn version whose reason nobody gave: no colon, nothing after it
-export const REASON_WITHDRAWN_BARE = 'ReCasaOS withdrew this version from the catalogue.'
-export const REASON_UNKNOWN = 'ReCasaOS gave a reason that this page does not know: {code}.'
+export const REASON_WITHDRAWN_BARE = 'ZrinkOS withdrew this version from the catalogue.'
+export const REASON_UNKNOWN = 'ZrinkOS gave a reason that this page does not know: {code}.'
 
 /** The sentence of a code. `step` is the step of a job (start_failed depends on it), `kind` the kind of the job or of the plan (files_unreadable depends on it), `data` the core's data of a refusal. */
 export function reasonMessage(code, { step = '', data = {}, kind = '' } = {}) {
@@ -398,11 +398,11 @@ export function reasonMessage(code, { step = '', data = {}, kind = '' } = {}) {
 
 // pkg/osmodule/plan.go Check*, in the order the plan lists them: the topic of each, said before the mark that tells whether it passed
 export const CHECKS = {
-	catalogue: 'Offered by ReCasaOS',
+	catalogue: 'Offered by ZrinkOS',
 	withdrawn: 'Not withdrawn from the catalogue',
 	os: 'Operating system',
 	arch: 'Processor',
-	recasaos: 'Release of ReCasaOS',
+	recasaos: 'Release of ZrinkOS',
 	already_installed: 'Not installed yet',
 	installed: 'Installed, and its files can be checked',
 	newer: 'A later version is offered',
@@ -825,7 +825,7 @@ export const JOB_NEXT = {
 	succeededRemove: 'The packages that the module installed and its data are still on the machine.',
 	undone: 'The files and the service of the module were removed; the packages were not.',
 	nothingWritten: 'No file of the module was put on the machine.',
-	undoUnknown: 'ReCasaOS cannot tell whether the install was undone: some files of the module may be on the machine.',
+	undoUnknown: 'ZrinkOS cannot tell whether the install was undone: some files of the module may be on the machine.',
 	notUndone: 'Undoing the install did not finish: some files of the module may still be on the machine.',
 	cutBeforeStart: 'The job was stopped before it began. Nothing was changed.',
 	cutEarly: 'Nothing of the module is on the machine, but its packages may be.',
@@ -837,9 +837,9 @@ export const JOB_NEXT = {
 	updateBack: 'The old version of the module is back: the module is as it was before the update.',
 	updateLeft: 'The update failed and was rolled back, but some files were left as they are, so the old version is not whole. They are named below and in the log. Press Remove, then Install, to get a clean module.',
 	updateNotDropped: 'The update is installed, but its backup folder could not be deleted (its path is below). The next install, update or remove will put the old version back unless the folder is deleted by hand.',
-	updateKept: 'The old version could not be put back whole: a file was changed while the update ran, or the copy of the old version cannot be read. Nothing more was changed, and the folder with the copy is kept (its path is below). If the update is over and the module is as it should be, delete the folder by hand. If it is not, put the files of the old version back by hand from that folder, then delete it. Then press Update or Remove again. ReCasaOS never deletes it by itself.',
-	updateUnknown: 'ReCasaOS cannot tell whether the old version was put back. Press Update or Remove again: ReCasaOS looks at it first.',
-	updateCut: 'The update was cut short, for instance by a restart of the machine. Press Update or Remove again: ReCasaOS puts the old version back before it does anything else.',
+	updateKept: 'The old version could not be put back whole: a file was changed while the update ran, or the copy of the old version cannot be read. Nothing more was changed, and the folder with the copy is kept (its path is below). If the update is over and the module is as it should be, delete the folder by hand. If it is not, put the files of the old version back by hand from that folder, then delete it. Then press Update or Remove again. ZrinkOS never deletes it by itself.',
+	updateUnknown: 'ZrinkOS cannot tell whether the old version was put back. Press Update or Remove again: ZrinkOS looks at it first.',
+	updateCut: 'The update was cut short, for instance by a restart of the machine. Press Update or Remove again: ZrinkOS puts the old version back before it does anything else.',
 }
 
 // What a job that failed or was cut short says of what it had done, and whether the console finishes the work. The console is for what the page

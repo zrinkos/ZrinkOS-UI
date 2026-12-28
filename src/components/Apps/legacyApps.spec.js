@@ -11,7 +11,7 @@ describe('telling them apart', () => {
 		{ name: 'gifted_mendeleev', app_type: 'container', compose_project: '' },
 	]
 
-	it('puts an old CasaOS app in the group the old heading was right about', () => {
+	it('puts an old ZrinkOS app in the group the old heading was right about', () => {
 		expect(groupLegacyApps(items).rebuild.map(i => i.name)).toEqual(['plex'])
 	})
 

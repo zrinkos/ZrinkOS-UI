@@ -35,11 +35,11 @@ export const JOURNAL_WORDS = {
 	backup_resolved: 'A backup problem is resolved',
 	backup_more: '{count} more backup changes',
 	// shortcut: only the ReCasaOS update can wait for a box, so these say it; word them by route when another action can
-	queue_added: 'ReCasaOS update asked, it waits for the box',
-	queue_sent: 'Waiting ReCasaOS update sent',
-	queue_cancelled: 'Waiting ReCasaOS update cancelled',
-	queue_expired: 'Waiting ReCasaOS update dropped, the box stayed away too long',
-	queue_failed: 'Waiting ReCasaOS update given up, the box came back but did not take it',
+	queue_added: 'ZrinkOS update asked, it waits for the box',
+	queue_sent: 'Waiting ZrinkOS update sent',
+	queue_cancelled: 'Waiting ZrinkOS update cancelled',
+	queue_expired: 'Waiting ZrinkOS update dropped, the box stayed away too long',
+	queue_failed: 'Waiting ZrinkOS update given up, the box came back but did not take it',
 	unknown: 'Something happened',
 }
 
@@ -49,7 +49,7 @@ export const JOURNAL_RESULT_WORDS = { offline: 'Box offline', busy: 'Box busy', 
 
 // a relayed action, by the row of the master's relay table it went through; {target} is the row's {id}
 export const ACTION_WORDS = {
-	'POST /v1/sys/update': 'ReCasaOS update started',
+	'POST /v1/sys/update': 'ZrinkOS update started',
 	'POST /v1/sys/packages/update': 'System packages update started',
 	'PUT /v2/app_management/compose/{id}/status': '{target} started or stopped',
 	'PATCH /v2/app_management/compose/{id}': 'Update of {target} started',

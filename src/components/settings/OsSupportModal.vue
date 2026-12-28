@@ -35,7 +35,7 @@
 						</p>
 						<!-- true while nothing below can do it: not said above a section that can -->
 						<p v-if="!runUsable" class="os-cannot">
-							{{ $t('ReCasaOS cannot upgrade the operating system for you yet.') }}
+							{{ $t('ZrinkOS cannot upgrade the operating system for you yet.') }}
 						</p>
 						<p class="os-snapshot _hint">
 							{{ $t('There is no automatic way back from an upgrade: a snapshot of the machine is what lets you go back, and console access is for when the machine does not start. Take a snapshot before any upgrade.') }}

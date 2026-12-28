@@ -276,13 +276,13 @@ describe('the view of the list', () => {
 		})
 
 		it('says the community sentence in plain words: written outside, reviewed, not tested', () => {
-			expect(TIERS.community.sentence).toBe('Written outside ReCasaOS, reviewed when it entered the catalogue, not tested by ReCasaOS.')
+			expect(TIERS.community.sentence).toBe('Written outside ZrinkOS, reviewed when it entered the catalogue, not tested by ZrinkOS.')
 			expect(TIERS.community.sentence).not.toMatch(/maintained|proved/i)
 		})
 
 		it('says the core sentence, and names the tier by who maintains it', () => {
-			expect(TIERS.core.sentence).toBe('Proved on a real machine by ReCasaOS.')
-			expect(TIERS.core.label).toBe('Maintained by ReCasaOS')
+			expect(TIERS.core.sentence).toBe('Proved on a real machine by ZrinkOS.')
+			expect(TIERS.core.label).toBe('Maintained by ZrinkOS')
 		})
 
 		it.each(['beta', '<b>core</b>', 'Core', '__proto__', 'constructor', 'x'.repeat(1000)])('says %j as a kind that it does not know, and never as proved', (tier) => {
@@ -581,14 +581,14 @@ describe('the view of the plan', () => {
 		})
 	})
 
-	describe('a release that ReCasaOS cannot tell', () => {
+	describe('a release that ZrinkOS cannot tell', () => {
 		const unknown = (extra = {}) => plan({ refused: 'recasaos', plan_id: '', checks: okChecks().map(check => check.code === 'recasaos' ? { ...check, ok: false, detail: 'unknown' } : check), ...extra })
 
 		it('is not a release that is too old: the check and the refusal say it in their own words', () => {
 			const view = unknown()
 			expect(view.checks[0].message).toEqual({ key: TEXT.checks.recasaosUnknown, params: {} })
 			expect(view.refusedMessage).toEqual({ key: TEXT.checks.recasaosUnknown, params: {} })
-			expect(TEXT.checks.recasaosUnknown).toBe('ReCasaOS cannot tell its own version, so it cannot tell whether the module fits it.')
+			expect(TEXT.checks.recasaosUnknown).toBe('ZrinkOS cannot tell its own version, so it cannot tell whether the module fits it.')
 		})
 
 		it('says too old for a release that is old', () => {
@@ -1413,7 +1413,7 @@ describe('what is said while the job cannot be read', () => {
 		expect(moduleOutage({ kind: 'down', elapsedMs: 0 })).toMatchObject({ level: 'down', elapsed: null })
 		const later = moduleOutage({ kind: 'down', elapsedMs: 65000 })
 		expect(later.level).toBe('down')
-		expect(later.message.key).toBe('ReCasaOS does not answer. It may be restarting. This page tries again by itself.')
+		expect(later.message.key).toBe('ZrinkOS does not answer. It may be restarting. This page tries again by itself.')
 		expect(later.elapsed.params.time).toBe('1 min 05 s')
 		expect(later.message.key).not.toMatch(/The machine is restarting/)
 	})
@@ -1421,7 +1421,7 @@ describe('what is said while the job cannot be read', () => {
 	it('says a core that answers with an error as that, with its code, and not as a machine that restarts', () => {
 		const view = moduleOutage({ kind: 'error', code: 'internal', elapsedMs: 5000 })
 		expect(view.level).toBe('error')
-		expect(view.message.key).toBe('ReCasaOS answered with an error. This page tries again by itself.')
+		expect(view.message.key).toBe('ZrinkOS answered with an error. This page tries again by itself.')
 		expect(view.code).toBe('internal')
 		expect(view.elapsed.params.time).toBe('5 s')
 	})
@@ -1431,7 +1431,7 @@ describe('what is said while the job cannot be read', () => {
 			const view = moduleOutage({ kind, elapsedMs: RESTART_LOOK_AFTER_MS })
 			expect(view.level).toBe('look')
 			expect(view.message.params.time).toBe('15 min 00 s')
-			expect(view.message.key).toBe('ReCasaOS has not answered for {time}. Look at the machine: it may be off, or still restarting. This page keeps trying.')
+			expect(view.message.key).toBe('ZrinkOS has not answered for {time}. Look at the machine: it may be off, or still restarting. This page keeps trying.')
 			expect(view.message.key).not.toMatch(/waiting for you/)
 		}
 		expect(moduleOutage({ kind: 'down', elapsedMs: RESTART_LOOK_AFTER_MS - 1 }).level).toBe('down')
@@ -1892,7 +1892,7 @@ describe('the view of the job of an update', () => {
 			expect(view.advice).toBeNull()
 		})
 
-		it('says an update that was cut short, and to press Update or Remove again, because ReCasaOS puts the old version back first', () => {
+		it('says an update that was cut short, and to press Update or Remove again, because ZrinkOS puts the old version back first', () => {
 			for (const step of ['packages', 'backup', 'swap', 'route', 'rollback_restore', 'recover_start']) {
 				const view = ujob({ state: 'interrupted', step })
 				expect(view.undoText, step).toEqual({ key: JOB_NEXT.updateCut, params: {} })
@@ -2168,14 +2168,14 @@ describe('the language files', () => {
 	})
 
 	// one name for what answers: ReCasaOS, as the sentences of the OS page say it ("ReCasaOS a refusé"), and not the core, and never a heart: "Cœur" is also the cores of a processor
-	it('says ReCasaOS, and not the core, in English and in French', () => {
+	it('says ZrinkOS, and not the core, in English and in French', () => {
 		for (const key of MODULE_KEYS) {
 			expect(key, key).not.toMatch(/\bthe core\b/i)
 			expect(fr[key], key).not.toMatch(/\bc(?:œ|oe)urs?\b/i)
 			expect(fr[key], key).not.toMatch(/\ble core\b/i)
 		}
-		expect(fr[TEXT.reported]).toBe('Signalé par ReCasaOS')
-		expect(fr[TIERS.core.label]).toBe('Maintenu par ReCasaOS')
+		expect(fr[TEXT.reported]).toBe('Signalé par ZrinkOS')
+		expect(fr[TIERS.core.label]).toBe('Maintenu par ZrinkOS')
 	})
 
 	it('writes the French of the page as French is written', () => {
@@ -2296,11 +2296,11 @@ describe('the sentence that says where the versions come from', () => {
 			expect(MODULE_KEYS).toContain(key)
 	})
 
-	it('says that ReCasaOS offers a module, not this release, now that the catalogue comes from the network', () => {
+	it('says that ZrinkOS offers a module, not this release, now that the catalogue comes from the network', () => {
 		expect(TEXT.gone).toBe(REASONS.catalogue)
-		expect(CHECKS.catalogue).toBe('Offered by ReCasaOS')
-		expect(fr[CHECKS.catalogue]).toBe('Proposé par ReCasaOS')
-		for (const old of ['This release of ReCasaOS no longer offers this module.', 'Offered by this release'])
+		expect(CHECKS.catalogue).toBe('Offered by ZrinkOS')
+		expect(fr[CHECKS.catalogue]).toBe('Proposé par ZrinkOS')
+		for (const old of ['This release of ZrinkOS no longer offers this module.', 'Offered by this release'])
 			expect([en, fr, pt].map(table => Object.hasOwn(table, old)), old).toEqual([false, false, false])
 	})
 
@@ -2318,11 +2318,11 @@ describe('the sentence that says where the versions come from', () => {
 describe('where a module comes from', () => {
 	const first = changes => listView(listRaw([moduleRaw(changes)])).modules[0]
 
-	it('reads a module written outside ReCasaOS, with its exact address', () => {
+	it('reads a module written outside ZrinkOS, with its exact address', () => {
 		expect(first({ repository: 'someone/CasaOS-Virt', foreign: true }).origin).toEqual({ foreign: true, owner: 'someone', repository: 'someone/CasaOS-Virt', url: 'https://github.com/someone/CasaOS-Virt' })
 	})
 
-	it.each(['../x', 'javascript:alert(1)', 'a/b/c', 'some one/repo', 'someone/re po', 'someone/', '/repo', 'someone', '-a/repo', 'a-/repo', 'someone/-repo', 'someone/.hidden', 'someone/..', `someone/${'r'.repeat(65)}`, `${'o'.repeat(40)}/repo`, `someone/${'r'.repeat(300)}`, 'someone/repo\n', 'someone/repo?x=1', 'someone/repo#x', 'ſomeone/repo', 7, {}, ['a/b']])('keeps no name and no link for %j, and still says it is written outside ReCasaOS', (repository) => {
+	it.each(['../x', 'javascript:alert(1)', 'a/b/c', 'some one/repo', 'someone/re po', 'someone/', '/repo', 'someone', '-a/repo', 'a-/repo', 'someone/-repo', 'someone/.hidden', 'someone/..', `someone/${'r'.repeat(65)}`, `${'o'.repeat(40)}/repo`, `someone/${'r'.repeat(300)}`, 'someone/repo\n', 'someone/repo?x=1', 'someone/repo#x', 'ſomeone/repo', 7, {}, ['a/b']])('keeps no name and no link for %j, and still says it is written outside ZrinkOS', (repository) => {
 		expect(first({ repository, foreign: true }).origin).toEqual({ foreign: true, owner: '', repository: '', url: '' })
 	})
 
@@ -2333,7 +2333,7 @@ describe('where a module comes from', () => {
 
 	it('does not call a module of the organisation foreign, whatever its tier', () => {
 		const origin = first({ tier: 'community', repository: 'ReCasaOS/CasaOS-Virt' }).origin
-		expect(origin).toEqual({ foreign: false, owner: 'ReCasaOS', repository: 'ReCasaOS/CasaOS-Virt', url: 'https://github.com/ReCasaOS/CasaOS-Virt' })
+		expect(origin).toEqual({ foreign: false, owner: 'ZrinkOS', repository: 'ReCasaOS/CasaOS-Virt', url: 'https://github.com/ReCasaOS/CasaOS-Virt' })
 		expect(first({ tier: 'community', repository: 'ReCasaOS/CasaOS-Virt', foreign: 'true' }).origin.foreign).toBe(false)
 	})
 
@@ -2410,22 +2410,22 @@ describe('the plan of a version that was withdrawn', () => {
 
 describe('the sentences for the switch of the night and the tier community', () => {
 	it('says the community sentence of the constraints', () => {
-		expect(TIERS.community.sentence).toBe('Written outside ReCasaOS, reviewed when it entered the catalogue, not tested by ReCasaOS.')
-		expect(fr[TIERS.community.sentence]).toBe('Écrit hors de ReCasaOS, relu à son entrée au catalogue, non testé par ReCasaOS.')
+		expect(TIERS.community.sentence).toBe('Written outside ZrinkOS, reviewed when it entered the catalogue, not tested by ZrinkOS.')
+		expect(fr[TIERS.community.sentence]).toBe('Écrit hors de ZrinkOS, relu à son entrée au catalogue, non testé par ZrinkOS.')
 	})
 
 	it('refuses the switch in sentences of its own', () => {
-		expect(reasonMessage('not_foreign').key).toBe('This module is ReCasaOS\'s own: its updates follow the general setting.')
+		expect(reasonMessage('not_foreign').key).toBe('This module is ZrinkOS\'s own: its updates follow the general setting.')
 		expect(reasonMessage('catalogue', { kind: 'autoUpdate' }).key).toBe(AUTO_UPDATE_REASONS.catalogue)
-		expect(reasonMessage('catalogue').key).toBe('ReCasaOS no longer offers this module.')
+		expect(reasonMessage('catalogue').key).toBe('ZrinkOS no longer offers this module.')
 		expect(reasonMessage('not_installed').key).toBe(REASONS.not_installed)
 		expect(reasonMessage('bad_request').key).toBe(REASONS.bad_request[1])
 	})
 
 	it('has the new texts in every language file', () => {
 		const wanted = [
-			'Written by {owner}, not by ReCasaOS.',
-			'Written outside ReCasaOS.',
+			'Written by {owner}, not by ZrinkOS.',
+			'Written outside ZrinkOS.',
 			'See its repository',
 			'Version {tag} was withdrawn from the catalogue.',
 			'Reason given: {reason}',
@@ -2433,10 +2433,10 @@ describe('the sentences for the switch of the night and the tier community', () 
 			'Update it at night',
 			'Only when automatic updates are on, and 24 hours after a new version appears.',
 			'It runs with every right on this machine.',
-			'I understand that ReCasaOS did not write this module',
+			'I understand that ZrinkOS did not write this module',
 			'Not withdrawn from the catalogue',
-			'ReCasaOS withdrew this version from the catalogue: {reason}',
-			'This module is ReCasaOS\'s own: its updates follow the general setting.',
+			'ZrinkOS withdrew this version from the catalogue: {reason}',
+			'This module is ZrinkOS\'s own: its updates follow the general setting.',
 			'The catalogue cannot be read now: try again later.',
 			TIERS.community.sentence,
 		]

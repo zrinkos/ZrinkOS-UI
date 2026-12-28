@@ -118,10 +118,10 @@ describe('a Btrfs mirror', () => {
 		expect(raidStopCheck).toHaveBeenCalledWith('btrfs-f7820445')
 	})
 
-	it('only checks a Btrfs made outside ReCasaOS', () => {
+	it('only checks a Btrfs made outside ZrinkOS', () => {
 		const wrapper = show(mirror({ managed: false, scrub_hour: undefined, last_scrub: undefined, state: 'degraded', missing: 1 }))
 		expect(buttons(wrapper)).toEqual(['Check now'])
-		expect(wrapper.text()).toContain('Made outside ReCasaOS: manage it by hand.')
+		expect(wrapper.text()).toContain('Made outside ZrinkOS: manage it by hand.')
 	})
 
 	it('never offers a RAID 5 or the room of a reshape', () => {

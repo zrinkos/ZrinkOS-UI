@@ -1204,7 +1204,7 @@ describe('what the Classic dashboard shows, in Desktop mode', () => {
 		localStorage.clear()
 	})
 
-	it('rings for a new ReCasaOS and a failed backup, and each notice asks the top bar for its window', async () => {
+	it('rings for a new ZrinkOS and a failed backup, and each notice asks the top bar for its window', async () => {
 		const { backupStatus } = await import('@/service/backupStatus')
 		const { wrapper, bus } = mountDesktop({ saved: { ...emptyLayout(), seeded: true } })
 		await settle()

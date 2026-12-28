@@ -302,7 +302,7 @@ export default {
 				// An AppManagement older than tags ignores them and registers a branch
 				// app, which would deploy every push: take it back.
 				if (this.tagsRefused) {
-					this.error = this.$t('This CasaOS cannot follow tags yet: update it, or follow a branch.')
+					this.error = this.$t('This ZrinkOS cannot follow tags yet: update it, or follow a branch.')
 					try {
 						await this.$api.gitApps.remove(this.app.app)
 						this.app = null
@@ -338,7 +338,7 @@ export default {
 					return
 				this.app = app
 				if (!app.cloned || !app.compose) {
-					this.error = (app.check && app.check.error) || this.$t('CasaOS could not clone the repository.')
+					this.error = (app.check && app.check.error) || this.$t('ZrinkOS could not clone the repository.')
 					this.example = app.compose_example || ''
 					return
 				}

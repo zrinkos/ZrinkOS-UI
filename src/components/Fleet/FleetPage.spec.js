@@ -334,14 +334,14 @@ describe('the Fleet page', () => {
 		expect(netText()).toBe('Network↓ 1 MB/s · ↑ 512 KB/s')
 	})
 
-	it('updates ReCasaOS on a box from its tag, after asking', async () => {
+	it('updates ZrinkOS on a box from its tag, after asking', async () => {
 		await mountPage()
 		const tag = () => cardOf('Home').find('button.fleet-update')
 		expect(tag().text()).toBe('Update available: 0.4.81')
 		await tag().trigger('click')
 		await flushPromises()
 		expect(relayCalls('a', 'post')).toHaveLength(0)
-		expect(document.body.textContent).toContain('Update ReCasaOS on Home?')
+		expect(document.body.textContent).toContain('Update ZrinkOS on Home?')
 		dialogButton('Update').click()
 		await flushPromises()
 		expect(relayCalls('a', 'post')).toEqual([['a', 'post', '/v1/sys/update']])
@@ -467,7 +467,7 @@ describe('the Fleet page', () => {
 			const [shop, barn, attic] = ['Shop', 'Barn', 'Attic'].map(n => offers[others.indexOf(n)])
 			expect(shop.classList.contains('is-disabled')).toBe(false)
 			expect(barn.classList.contains('is-disabled')).toBe(true)
-			expect(barn.textContent).toContain('Update ReCasaOS on it first')
+			expect(barn.textContent).toContain('Update ZrinkOS on it first')
 			expect(attic.textContent).toContain('The box is offline')
 		})
 

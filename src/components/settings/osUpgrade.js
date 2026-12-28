@@ -212,7 +212,7 @@ export const TEXT = {
 	},
 	hints: {
 		commands: 'Commands to run at a console',
-		note: 'ReCasaOS never runs these for you.',
+		note: 'ZrinkOS never runs these for you.',
 	},
 	word: {
 		label: 'The word that closes this run',
@@ -263,7 +263,7 @@ export const TEXT = {
 		rehearsalIntro: 'A rehearsal runs the half of the upgrade that can be undone: the checks, the notes of the machine, the sources of the next release and the download of the packages. It stops with the sources of the next release in place for at most 30 minutes, then puts everything back. It needs no safety net.',
 		hopIntro: 'The upgrade changes the packages of the machine and ends with a restart. From its point of no return there is no way back except your snapshot (or a console to repair the machine from). A rehearsal first is recommended.',
 		console: 'Be at the console of the machine when it restarts: a machine that does not come back cannot show this page.',
-		waits: 'When the work is done, the machine waits for you to restart it: ReCasaOS never does it by itself. Backups and automatic updates stay held until you do, and that can last days if you leave it waiting.',
+		waits: 'When the work is done, the machine waits for you to restart it: ZrinkOS never does it by itself. Backups and automatic updates stay held until you do, and that can last days if you leave it waiting.',
 		network: 'Write down the names of the network cards before you start (the command ip -br link): nothing checks them before the restart, and a card that the new kernel names otherwise leaves the machine without a network.',
 		safetyNet: 'What you have in case the machine does not come back',
 		hostname: 'Type the name of this machine',
@@ -347,14 +347,14 @@ export const STATE_TABLE = {
 		tone: 'is-warning',
 		title: 'Rehearsal ready',
 		what: 'The package sources of the next release are in place for at most 30 minutes. No package was installed.',
-		next: 'Put the machine back. ReCasaOS also does it by itself when the time is over or the machine restarts.',
+		next: 'Put the machine back. ZrinkOS also does it by itself when the time is over or the machine restarts.',
 	},
 	rehearsal_done: {
 		group: 'done',
 		tone: 'is-success',
 		title: 'Rehearsal done',
 		what: 'The rehearsal ended and the machine is as it was. The packages it downloaded stay in the cache of apt.',
-		next: 'Close this run, then start the upgrade with the same plan. Make a new plan if ReCasaOS restarted meanwhile.',
+		next: 'Close this run, then start the upgrade with the same plan. Make a new plan if ZrinkOS restarted meanwhile.',
 	},
 	running: {
 		group: 'working',
@@ -384,7 +384,7 @@ export const STATE_TABLE = {
 		group: 'waiting',
 		tone: 'is-warning',
 		title: 'Waiting for the restart',
-		what: 'Every step is done and the machine waits for its restart. ReCasaOS never restarts it by itself.',
+		what: 'Every step is done and the machine waits for its restart. ZrinkOS never restarts it by itself.',
 		next: [
 			{ needs: ['reboot'], key: 'Restart the machine when you are ready, or take the run over to finish by hand. The checks before the restart do not look at the names of the network cards: write them down first (ip -br link).' },
 			{ needs: ['takeover'], key: 'The restart is not offered yet. Wait, or take the run over to finish by hand.' },
@@ -454,7 +454,7 @@ export const STATE_TABLE = {
 		tone: 'is-danger',
 		title: 'The upgrade was interrupted',
 		what: 'The upgrade stopped running without saying why, before the point of no return.',
-		next: 'Wait: ReCasaOS puts the machine back by itself.',
+		next: 'Wait: ZrinkOS puts the machine back by itself.',
 	},
 	stopped_at_waypoint: {
 		group: 'stopped',
@@ -481,7 +481,7 @@ export const STATE_TABLE = {
 		group: 'manual',
 		tone: 'is-warning',
 		title: 'You took the run over',
-		what: 'ReCasaOS no longer acts on this run. Its text is yours to run, one block at a time, in a console.',
+		what: 'ZrinkOS no longer acts on this run. Its text is yours to run, one block at a time, in a console.',
 		next: 'Finish by hand from the text of the run, then close it with the word.',
 	},
 	manual_done: {
@@ -546,7 +546,7 @@ export const STATE_VARIANTS = {
 		group: 'stopped',
 		tone: 'is-danger',
 		title: 'The upgrade could not be finished by itself',
-		what: 'ReCasaOS tried to repair the upgrade by itself and could not. The machine is half upgraded.',
+		what: 'ZrinkOS tried to repair the upgrade by itself and could not. The machine is half upgraded.',
 		next: [
 			{ needs: ['resume', 'takeover'], key: 'Go on, or take the run over.' },
 			{ needs: ['takeover'], key: 'Take the run over.' },
@@ -586,7 +586,7 @@ export const STATE_VARIANTS = {
 		group: 'attention',
 		tone: 'is-danger',
 		title: 'The run cannot be read',
-		what: 'The log and the files of the run are not what ReCasaOS wrote, or the run cannot be placed. The sources of the next release may still be in place, with the timers stopped.',
+		what: 'The log and the files of the run are not what ZrinkOS wrote, or the run cannot be placed. The sources of the next release may still be in place, with the timers stopped.',
 		next: [
 			{ needs: ['takeover'], key: 'Look at the machine first. Then take the run over, or close this run with the word.' },
 			{ key: 'Look at the machine first. Then close this run with the word.' },
@@ -599,8 +599,8 @@ export const STATE_UNKNOWN = {
 	group: 'unknown',
 	tone: 'is-warning',
 	title: 'This page does not know this state',
-	what: 'ReCasaOS reports the state below, which this version of the page cannot explain or act on.',
-	next: 'Look at the machine, or update ReCasaOS.',
+	what: 'ZrinkOS reports the state below, which this version of the page cannot explain or act on.',
+	next: 'Look at the machine, or update ZrinkOS.',
 }
 
 const ATTENTION_VARIANTS = {
@@ -717,7 +717,7 @@ export const CLASS_TABLE = {
 		fix: null,
 	},
 	integrity: {
-		what: 'The files of the run are not what ReCasaOS wrote.',
+		what: 'The files of the run are not what ZrinkOS wrote.',
 		fix: null,
 	},
 	abort: {
@@ -736,7 +736,7 @@ export const CLASS_TABLE = {
 		route: false,
 	},
 	half: {
-		what: 'The repairs that ReCasaOS tries by itself did not succeed.',
+		what: 'The repairs that ZrinkOS tries by itself did not succeed.',
 		fix: null,
 		route: false,
 	},
@@ -766,8 +766,8 @@ export const CLASS_UNKNOWN = 'The step stopped for a reason this page does not k
 // What a hint of the status says (HINT: the unit that runs and is quiet, a putting back that was partial), and what a failure's hint says.
 export const HINTS = {
 	unit_quiet: [
-		'The upgrade has printed nothing for {minutes} minutes. Look at the end of its log and at the processes before you decide anything. Stopping it is your own act at a console, and never while apt or dpkg is writing: ReCasaOS never stops it for you.',
-		'The upgrade has printed nothing for a long time. Look at the end of its log and at the processes before you decide anything. Stopping it is your own act at a console, and never while apt or dpkg is writing: ReCasaOS never stops it for you.',
+		'The upgrade has printed nothing for {minutes} minutes. Look at the end of its log and at the processes before you decide anything. Stopping it is your own act at a console, and never while apt or dpkg is writing: ZrinkOS never stops it for you.',
+		'The upgrade has printed nothing for a long time. Look at the end of its log and at the processes before you decide anything. Stopping it is your own act at a console, and never while apt or dpkg is writing: ZrinkOS never stops it for you.',
 	],
 	unwind_partial: [
 		'Putting everything back only partly worked. The commands below show the folder of the backup and put back the sources and the timers.',
@@ -813,7 +813,7 @@ const PHASE_BLOCKS = { refresh: 4, rehearse: 5, run: 8, verify: 1 }
 // component shows beside it as text.
 export const FINDINGS = {
 	kernel_unexpected: 'The machine runs another kernel than the one the upgrade installed.',
-	casaos_unit_down: 'A unit of ReCasaOS that ran before the upgrade does not run now.',
+	casaos_unit_down: 'A unit of ZrinkOS that ran before the upgrade does not run now.',
 	docker_down: 'Docker ran before the upgrade and does not run now.',
 	mounts_missing: 'A pool of disks that was mounted before the upgrade is not mounted now.',
 	dpkg_not_quiet: 'dpkg has a package that is not whole.',
@@ -862,7 +862,7 @@ export const NOT_JUDGED = {
 	mounts: 'the mounts',
 	route: 'the default route',
 	dns: 'the name resolver',
-	units: 'the units of ReCasaOS',
+	units: 'the units of ZrinkOS',
 	docker: 'the state of Docker',
 	containers: 'the containers',
 	sources: 'the package sources',
@@ -938,7 +938,7 @@ export const BUTTONS = {
 		confirm: {
 			title: 'Take the run over?',
 			body: [
-				'ReCasaOS stops acting on this run: nothing is launched from now on.',
+				'ZrinkOS stops acting on this run: nothing is launched from now on.',
 				'The text of the run becomes yours: you read it and paste it into a console, one block at a time, and you close the run when you are done.',
 				'This cannot be undone. To close the run afterwards you will have to type a word that this page gives you.',
 			],
@@ -1026,16 +1026,16 @@ export const ACK_TEXTS = {
 // data that tells the sentences apart.
 export const REFUSALS = {
 	bad_request: [
-		'ReCasaOS did not accept a field of the request ({field}).',
-		'ReCasaOS did not accept the request.',
+		'ZrinkOS did not accept a field of the request ({field}).',
+		'ZrinkOS did not accept the request.',
 	],
 	beta_off: ['The upgrade is switched off. Switch it on first.'],
-	not_root: ['ReCasaOS does not run as root on this machine, so it cannot upgrade it.'],
-	hop_not_planned: ['ReCasaOS cannot upgrade from this release yet.'],
+	not_root: ['ZrinkOS does not run as root on this machine, so it cannot upgrade it.'],
+	hop_not_planned: ['ZrinkOS cannot upgrade from this release yet.'],
 	identity_unsupported: {
 		by: 'unknown',
 		variants: { true: ['The machine could not be asked just now whether it can be upgraded. Try again in a moment.'] },
-		text: ['This machine is not one that ReCasaOS knows how to upgrade, or it has no later release.'],
+		text: ['This machine is not one that ZrinkOS knows how to upgrade, or it has no later release.'],
 	},
 	run_open: ['An upgrade is open. Finish it or close it first.'],
 	manual_run_found: {
@@ -1068,8 +1068,8 @@ export const REFUSALS = {
 	readiness_refuses: {
 		by: 'state',
 		variants: {
-			unsupported: ['This system is not one that ReCasaOS can upgrade.'],
-			latest: ['This system already runs the latest release that ReCasaOS knows.'],
+			unsupported: ['This system is not one that ZrinkOS can upgrade.'],
+			latest: ['This system already runs the latest release that ZrinkOS knows.'],
 		},
 		text: ['The machine is not ready for the upgrade. Read the readiness report, mend what it says, then try again.'],
 	},
@@ -1092,10 +1092,10 @@ export const REFUSALS = {
 	modules_not_ready: {
 		by: 'reason',
 		variants: {
-			not_running: ['The module {names} is not running, so it could not be asked to get ready. Start it, or remove it, then try again.', 'A ReCasaOS module is not running, so it could not be asked to get ready. Start it, or remove it, then try again.'],
-			timeout: ['The module {names} was not ready in time: a virtual machine may not have shut down. Nothing was started, and what was shut down is started again. Shut the virtual machines down yourself, then try again.', 'A ReCasaOS module was not ready in time: a virtual machine may not have shut down. Nothing was started, and what was shut down is started again. Shut the virtual machines down yourself, then try again.'],
+			not_running: ['The module {names} is not running, so it could not be asked to get ready. Start it, or remove it, then try again.', 'A ZrinkOS module is not running, so it could not be asked to get ready. Start it, or remove it, then try again.'],
+			timeout: ['The module {names} was not ready in time: a virtual machine may not have shut down. Nothing was started, and what was shut down is started again. Shut the virtual machines down yourself, then try again.', 'A ZrinkOS module was not ready in time: a virtual machine may not have shut down. Nothing was started, and what was shut down is started again. Shut the virtual machines down yourself, then try again.'],
 		},
-		text: ['The module {names} could not get ready for the upgrade, so nothing was started. Check that it works, then try again.', 'A ReCasaOS module could not get ready for the upgrade, so nothing was started. Check that the modules work, then try again.'],
+		text: ['The module {names} could not get ready for the upgrade, so nothing was started. Check that it works, then try again.', 'A ZrinkOS module could not get ready for the upgrade, so nothing was started. Check that the modules work, then try again.'],
 	},
 	no_room: [
 		'There is not enough room in {path} for the upgrade: {needed} needed, {free} free. Make room, then try again.',
@@ -1109,7 +1109,7 @@ export const REFUSALS = {
 	],
 	runbook_unsafe: ['The text of the upgrade could not be written safely: a line of your package sources holds what ends a block of it. Nothing was started.'],
 	runbook_too_large: ['The text of the upgrade would be too large: shorten the comments in your package sources and the number of third-party source files. Nothing was started.'],
-	start_failed: ['ReCasaOS could not carry this out. No package was touched.'],
+	start_failed: ['ZrinkOS could not carry this out. No package was touched.'],
 	no_run: ['There is no upgrade to act on.'],
 	run_unreadable: ['The upgrade that is open cannot be read. The only thing to do with it is to close it with the word.'],
 	not_abortable: {
@@ -1140,7 +1140,7 @@ export const REFUSAL_UNKNOWN = 'The core refused: {code}'
 // The sentences of a call that did not get a refusal: no answer, an answer of a core that does not have the feature, a session that ended.
 export const CALL_ERRORS = {
 	signin: 'Your session has ended. Sign in again, then try again.',
-	unavailable: 'This version of ReCasaOS cannot upgrade the operating system yet. Update ReCasaOS, then try again.',
+	unavailable: 'This version of ZrinkOS cannot upgrade the operating system yet. Update ZrinkOS, then try again.',
 	timeout: 'The request took too long. It may have gone through: the state above is what the machine says now.',
 	failed: 'The request could not be completed. Try again.',
 }

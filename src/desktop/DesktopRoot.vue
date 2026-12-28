@@ -762,7 +762,7 @@ export default {
 				if (this.$.isUnmounted || !signedInAs(this.noticesOf))
 					return
 				if (data?.need_update && version)
-					this.notices?.add({ kind: 'os-update', subject: String(version), words: 'ReCasaOS {version} is available', params: { version }, level: 'ok' }, { quietFor: DAY_MS })
+					this.notices?.add({ kind: 'os-update', subject: String(version), words: 'ZrinkOS {version} is available', params: { version }, level: 'ok' }, { quietFor: DAY_MS })
 			} catch {
 				// no answer: said at the next sign-in
 			}

@@ -47,7 +47,7 @@
 							</b-checkbox>
 						</b-field>
 						<p class="is-size-7 _has-text-gray">
-							{{ $t('Also follows containers started outside ReCasaOS; their logs are kept on /DATA and readable by the fleet\'s master') }}
+							{{ $t('Also follows containers started outside ZrinkOS; their logs are kept on /DATA and readable by the fleet\'s master') }}
 						</p>
 					</div>
 					<div class="_foot">

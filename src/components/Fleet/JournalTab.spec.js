@@ -41,7 +41,7 @@ describe('the Journal tab', () => {
 		])
 		await mountTab()
 		expect(fleetApi.journal).toHaveBeenCalledWith({ limit: 50 })
-		expect(lines().map(l => l.find('.fleet-journal-text').text().replace(/\s+/g, ' '))).toEqual(['ReCasaOS update started Succeeded', 'Back online after 1 h 40 min', 'Added to the fleet'])
+		expect(lines().map(l => l.find('.fleet-journal-text').text().replace(/\s+/g, ' '))).toEqual(['ZrinkOS update started Succeeded', 'Back online after 1 h 40 min', 'Added to the fleet'])
 		expect(lines().map(l => l.find('.fleet-journal-box').text())).toEqual(['Home', 'Shop', 'Cabin'])
 		const heads = wrapper.findAll('.fleet-group-head h4').map(h => h.text())
 		expect(heads[0]).toBe('Today')

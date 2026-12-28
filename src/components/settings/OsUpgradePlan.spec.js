@@ -169,9 +169,9 @@ describe('the plan section, when it is shown', () => {
 
 	// the guide sends the reader to this section when no plan can be made: it says the core's reason, with no button that starts one
 	it.each([
-		['a machine that cannot be planned', 'identity_unsupported', 'This machine is not one that a plan can be made for: it is not a release that ReCasaOS knows how to upgrade, or it has no later one.'],
-		['a core that is not root', 'not_root', 'ReCasaOS does not run as root on this machine, so it cannot plan the upgrade.'],
-		['a hop that is not planned', 'hop_not_planned', 'ReCasaOS cannot plan the upgrade from this release yet.'],
+		['a machine that cannot be planned', 'identity_unsupported', 'This machine is not one that a plan can be made for: it is not a release that ZrinkOS knows how to upgrade, or it has no later one.'],
+		['a core that is not root', 'not_root', 'ZrinkOS does not run as root on this machine, so it cannot plan the upgrade.'],
+		['a hop that is not planned', 'hop_not_planned', 'ZrinkOS cannot plan the upgrade from this release yet.'],
 	])('says why for %s, and offers no plan', async (_, reason, sentence) => {
 		await open({ plannable: false, reason, state: 'idle' })
 
@@ -355,9 +355,9 @@ describe('making the plan', () => {
 		getOsPlan.mockReturnValueOnce(answer(IDLE))
 		await tick(1000)
 
-		expect(text('.os-plan-vanished')).toBe('The plan is no longer on the machine: ReCasaOS may have restarted while it was being made. Make it again.')
+		expect(text('.os-plan-vanished')).toBe('The plan is no longer on the machine: ZrinkOS may have restarted while it was being made. Make it again.')
 		// in the announcing place, where a screen reader says it
-		expect(text('[role="status"] .os-plan-vanished')).toBe('The plan is no longer on the machine: ReCasaOS may have restarted while it was being made. Make it again.')
+		expect(text('[role="status"] .os-plan-vanished')).toBe('The plan is no longer on the machine: ZrinkOS may have restarted while it was being made. Make it again.')
 		// it is said once, and as what happened: there was no plan on the screen to be gone
 		expect(wrapper.find('.os-plan-withdrawn').exists()).toBe(false)
 		expect(wrapper.find('.os-plan-step').exists()).toBe(false)
@@ -583,7 +583,7 @@ describe('when the job fails', () => {
 		expect(text('.os-plan-failure-title')).toBe('The plan could not be made (from_the_future).')
 		expect(wrapper.find('.os-plan-failed-step').exists()).toBe(false)
 		// they are the core's words, not apt's
-		expect(text('.os-plan-said summary')).toBe('What ReCasaOS said, as the machine reported it')
+		expect(text('.os-plan-said summary')).toBe('What ZrinkOS said, as the machine reported it')
 		expect(texts('.os-plan-said-lines li')).toEqual(['the core\'s <b>words</b>'])
 		expect(wrapper.find('.os-plan-failure b').exists()).toBe(false)
 	})
@@ -651,9 +651,9 @@ describe('when the job fails', () => {
 
 describe('when the request is refused or fails', () => {
 	it.each([
-		['not_root', {}, 'ReCasaOS does not run as root on this machine, so it cannot plan the upgrade.'],
-		['hop_not_planned', { hop: 'debian-12-13' }, 'ReCasaOS cannot plan the upgrade from this release yet.'],
-		['identity_unsupported', { state: 'latest' }, 'This machine is not one that a plan can be made for: it is not a release that ReCasaOS knows how to upgrade, or it has no later one.'],
+		['not_root', {}, 'ZrinkOS does not run as root on this machine, so it cannot plan the upgrade.'],
+		['hop_not_planned', { hop: 'debian-12-13' }, 'ZrinkOS cannot plan the upgrade from this release yet.'],
+		['identity_unsupported', { state: 'latest' }, 'This machine is not one that a plan can be made for: it is not a release that ZrinkOS knows how to upgrade, or it has no later one.'],
 		['busy', {}, 'Another package manager is at work on this machine. Wait for it to end, then try again.'],
 		['no_room', { path: '/var/tmp', need: 671088640, free: 104857600 }, 'There is not enough room in /var/tmp for the plan\'s temporary folder: 640 MiB needed, 100 MiB free. Free some space, then try again.'],
 	])('says a 409 %s by its code, starts no job, and lets the owner ask again', async (code, data, sentence) => {
@@ -676,7 +676,7 @@ describe('when the request is refused or fails', () => {
 	})
 
 	it.each([
-		['a core that has no such route', { response: { status: 404 } }, 'This version of ReCasaOS cannot make this plan yet. Update ReCasaOS, then try again.'],
+		['a core that has no such route', { response: { status: 404 } }, 'This version of ZrinkOS cannot make this plan yet. Update ZrinkOS, then try again.'],
 		['a call that took too long', { code: 'ECONNABORTED' }, 'The request took too long. Try again.'],
 		['a server error', { response: { status: 500 } }, 'The request could not be completed. Try again.'],
 		['no network', {}, 'The request could not be completed. Try again.'],
@@ -851,7 +851,7 @@ describe('the plan that is shown', () => {
 		expect(items.map(item => item.find('.os-plan-item-badge').text())).toEqual(['Blocks the upgrade', 'Blocks the upgrade', 'Needs your acceptance', 'For information'])
 		expect(items.map(item => item.classes().find(name => name.startsWith('is-')))).toEqual(['is-blocked', 'is-blocked', 'is-needs_acceptance', 'is-info'])
 		expect(items.map(item => item.find('i.mdi').classes().filter(name => name !== 'mdi' && !name.startsWith('mdi-2')))).toEqual([['mdi-alert-circle-outline'], ['mdi-alert-circle-outline'], ['mdi-alert-outline'], ['mdi-information-outline']])
-		expect(items[0].find('.os-plan-item-sentence').text()).toBe('The upgrade would remove sudo, which ReCasaOS protects (it matches sudo). This blocks the upgrade.')
+		expect(items[0].find('.os-plan-item-sentence').text()).toBe('The upgrade would remove sudo, which ZrinkOS protects (it matches sudo). This blocks the upgrade.')
 		expect(items[1].find('.os-plan-item-sentence').text()).toBe('Something this window does not know about the plan: from_the_future.')
 		expect(items[1].find('.os-plan-item-details').text()).toBe('Names: x · Reason: because')
 		expect(items[2].find('.os-plan-item-sentence').text()).toContain('fuse (2.9.9-5)')
@@ -1070,7 +1070,7 @@ describe('the plan that is shown', () => {
 describe('a machine that could not be asked, a plan that is blocked, and a folder that could not be removed', () => {
 	const unknownSentence = 'The machine could not be asked whether the upgrade can be planned. That does not mean it cannot: try again in a moment.'
 	const folder = '/var/tmp/casaos-os-plan.Qm4x7K'
-	const leftSentence = `A temporary folder that the plan made could not be removed: ${folder}. It holds only the package lists and settings that the plan made, and can take up some 200 MiB. ReCasaOS removes it when it next starts, if it is more than ten minutes old. You can also delete it yourself.`
+	const leftSentence = `A temporary folder that the plan made could not be removed: ${folder}. It holds only the package lists and settings that the plan made, and can take up some 200 MiB. ZrinkOS removes it when it next starts, if it is more than ten minutes old. You can also delete it yourself.`
 
 	it('says that the machine could not be asked, offers no plan to make, and asks again when told to', async () => {
 		await open(core.status_unknown)
@@ -1118,7 +1118,7 @@ describe('a machine that could not be asked, a plan that is blocked, and a folde
 		await tick()
 
 		expect(wrapper.find('.os-plan-unknown').exists()).toBe(false)
-		expect(text('.os-plan-cannot p')).toBe('ReCasaOS does not run as root on this machine, so it cannot plan the upgrade.')
+		expect(text('.os-plan-cannot p')).toBe('ZrinkOS does not run as root on this machine, so it cannot plan the upgrade.')
 	})
 
 	it('is not shown for a system that is the latest, even when the machine could not be asked', async () => {
@@ -1225,7 +1225,7 @@ describe('the same, in French', () => {
 	it('says the folder that could not be removed', async () => {
 		await open(core.status_failed_left_behind, { props: { locale: 'fr_fr' } })
 
-		expect(text('.os-plan-left-behind')).toBe('Un dossier temporaire créé par le plan n\'a pas pu être supprimé : /var/tmp/casaos-os-plan.Qm4x7K. Il ne contient que les listes de paquets et les réglages que le plan a produits, et peut occuper quelque 200 Mio. ReCasaOS le supprime à son prochain démarrage, s\'il a plus de dix minutes. Vous pouvez aussi le supprimer vous-même.')
+		expect(text('.os-plan-left-behind')).toBe('Un dossier temporaire créé par le plan n\'a pas pu être supprimé : /var/tmp/casaos-os-plan.Qm4x7K. Il ne contient que les listes de paquets et les réglages que le plan a produits, et peut occuper quelque 200 Mio. ZrinkOS le supprime à son prochain démarrage, s\'il a plus de dix minutes. Vous pouvez aussi le supprimer vous-même.')
 	})
 
 	it('says the way back from a source that is at the next release, with the path of the script left as it is', async () => {
@@ -1377,10 +1377,10 @@ describe('each answer that the core gives to GET plan, in the window', () => {
 		['status_failed_update_no_pubkey', 'apt could not check the signature of a package source: its key is missing from this machine.', 2, null, null, ['Err:1 http://deb.debian.org bookworm InRelease', 'W: GPG error: http://deb.debian.org bookworm InRelease: The following signatures couldn\'t be verified because the public key is not available: NO_PUBKEY 0E98404D386FA1D9', 'E: The repository \'http://deb.debian.org bookworm InRelease\' is not signed.']],
 		['status_failed_update_not_found', 'A package source, or a file of it, was not found: a mirror may not have the next release, or its address is wrong.', 2, null, null, ['Err:2 http://deb.debian.org bullseye-backports InRelease', 'E: The repository \'http://deb.debian.org bullseye-backports Release\' does not have a Release file.']],
 		['status_failed_solver_dist', 'apt could not work out the upgrade.', 4, null, null, ['E: Unable to correct problems, you have held broken packages.']],
-		['status_failed_unparsed', 'ReCasaOS could not understand what apt said, so it makes no partial plan.', 6, null, null, []],
+		['status_failed_unparsed', 'ZrinkOS could not understand what apt said, so it makes no partial plan.', 6, null, null, []],
 		['status_failed_timeout_solver', 'The plan took too long and was stopped. Nothing was changed on the machine. Try again.', 4, null, null, []],
 		['status_failed_internal', 'The plan failed unexpectedly. Nothing was changed on the machine. Try again.', 4, null, null, []],
-		['status_failed_canceled', 'The plan was stopped because ReCasaOS was stopping. Try again.', 2, null, null, []],
+		['status_failed_canceled', 'The plan was stopped because ZrinkOS was stopping. Try again.', 2, null, null, []],
 	])('says %s', async (name, title, step, place, reason, lines) => {
 		await open(core[name])
 
@@ -1405,9 +1405,9 @@ describe('each answer that the core gives to GET plan, in the window', () => {
 	})
 
 	it.each([
-		['refusal_not_root', 'ReCasaOS does not run as root on this machine, so it cannot plan the upgrade.'],
-		['refusal_hop_not_planned', 'ReCasaOS cannot plan the upgrade from this release yet.'],
-		['refusal_identity_unsupported', 'This machine is not one that a plan can be made for: it is not a release that ReCasaOS knows how to upgrade, or it has no later one.'],
+		['refusal_not_root', 'ZrinkOS does not run as root on this machine, so it cannot plan the upgrade.'],
+		['refusal_hop_not_planned', 'ZrinkOS cannot plan the upgrade from this release yet.'],
+		['refusal_identity_unsupported', 'This machine is not one that a plan can be made for: it is not a release that ZrinkOS knows how to upgrade, or it has no later one.'],
 		['refusal_busy', 'Another package manager is at work on this machine. Wait for it to end, then try again.'],
 		['refusal_busy_unknown', 'Whether another package manager is at work on this machine could not be seen, so no plan was made. Try again in a moment.'],
 		['refusal_no_room', 'There is not enough room in /var/tmp for the plan\'s temporary folder: 640 MiB needed, 639 MiB free. Free some space, then try again.'],
@@ -1531,7 +1531,7 @@ describe('the runbook', () => {
 		expect(details.element.open).toBe(false)
 		expect(details.find('summary').text()).toBe('Runbook to do it by hand')
 		expect(getOsRunbook).not.toHaveBeenCalled()
-		expect(text('.os-plan-runbook-honest')).toBe('This text is for you to run on the machine, in a console, after taking a snapshot of the machine. ReCasaOS does not run it for you. It was written for exactly this machine and this plan: if the machine changes, make a new plan.')
+		expect(text('.os-plan-runbook-honest')).toBe('This text is for you to run on the machine, in a console, after taking a snapshot of the machine. ZrinkOS does not run it for you. It was written for exactly this machine and this plan: if the machine changes, make a new plan.')
 		expect(text('.os-plan-runbook-secret')).toBe('It holds the lines of your package sources as the files have them, a password in an address included: keep it to yourself.')
 	})
 
@@ -1779,7 +1779,7 @@ describe('the runbook', () => {
 	it.each([
 		['the text could not be written safely', refused('no_runbook', { reason: 'runbook_unsafe' }), 'The text could not be written safely: a line of your package sources holds what ends a block of it. Nothing was written.'],
 		['the text is too large', refused('no_runbook', { reason: 'runbook_too_large' }), 'The text would be too large to hand out: shorten the comments in your package sources and the number of third-party source files, then make the plan again. Nothing was written.'],
-		['a core that has no such route', { response: { status: 404 } }, 'This version of ReCasaOS cannot make this plan yet. Update ReCasaOS, then try again.'],
+		['a core that has no such route', { response: { status: 404 } }, 'This version of ZrinkOS cannot make this plan yet. Update ZrinkOS, then try again.'],
 		['a call that took too long', { code: 'ECONNABORTED' }, 'The request took too long. Try again.'],
 		['no network', {}, 'The request could not be completed. Try again.'],
 	])('says %s', async (_, error, sentence) => {
@@ -2285,7 +2285,7 @@ describe('a plan that runs out while the window is open', () => {
 
 		expect(getOsPlan).toHaveBeenCalledTimes(2)
 		expect(wrapper.find('.os-plan-report').exists()).toBe(false)
-		const sentence = 'The plan is no longer on the machine: ReCasaOS may have restarted since it was made. Make a new one.'
+		const sentence = 'The plan is no longer on the machine: ZrinkOS may have restarted since it was made. Make a new one.'
 		expect(text('.os-plan-withdrawn')).toBe(sentence)
 		expect(text('[role="status"] .os-plan-withdrawn')).toBe(sentence)
 		expect(wrapper.find('.os-plan-expired').exists()).toBe(false)
@@ -2493,7 +2493,7 @@ describe('in French', () => {
 		expect(text('.os-plan-result')).toBe('Le plan a trouvé des points que vous devriez d\'abord accepter.')
 		expect(text('.os-plan-meta')).toMatch(/^Plan p1-5787acb2, établi le .*oct.*2026.*, valable jusqu'au .*oct.*2026.*\.$/)
 		expect(text('.os-plan-item-badge')).toBe('Demande votre accord')
-		expect(text('.os-plan-item-sentence')).toBe('La mise à niveau supprimerait fuse (2.9.9-5), un paquet installé à la main, pour autant que ReCasaOS puisse le dire. Vous devriez l\'accepter.')
+		expect(text('.os-plan-item-sentence')).toBe('La mise à niveau supprimerait fuse (2.9.9-5), un paquet installé à la main, pour autant que ZrinkOS puisse le dire. Vous devriez l\'accepter.')
 		expect(texts('.os-plan-file > summary')[0]).toBe('sources.list : Réécrit pour la version suivante')
 		expect(text('.os-plan-docker')).toBe('La source de paquets de Docker (docker.list) est mise de côté pendant la mise à niveau. Elle est remise en place ensuite si Docker a publié la nouvelle version ; sinon elle reste de côté jusqu\'à ce que vous la remettiez.')
 		expect(wrapper.findAll('.os-plan-counts .os-plan-count').map(counts)[0]).toEqual(['Mis à niveau', '384', '274'])

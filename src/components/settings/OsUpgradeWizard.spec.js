@@ -38,7 +38,7 @@ const REPORT = {
 	},
 	counts: { refuse: 0, warn: 0, ok: 1, info: 0 },
 	checks: [{ code: 'ram', severity: 'ok', title: 't', detail: 'd', data: { unknown: false }, action: 'none' }],
-	text: 'ReCasaOS readiness report\nstate: ready\n',
+	text: 'ZrinkOS readiness report\nstate: ready\n',
 }
 
 const core = {}
