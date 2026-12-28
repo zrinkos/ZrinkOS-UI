@@ -120,8 +120,8 @@ import { Field as VeeField, Form as VeeForm } from 'vee-validate'
 import { markRaw } from 'vue'
 import doneAnimation from '@/assets/ani/done.json'
 import smoothReflow from '@/mixins/smoothReflow'
-import { startSession } from '@/service/session'
 import { saveAccountProfile } from '@/profile'
+import { startSession } from '@/service/session'
 import { rememberAccount } from '@/views/loginAccounts'
 
 export default {

@@ -148,7 +148,7 @@ import RecoveryCodesList from '@/components/account/RecoveryCodesList.vue'
 import { learnGround } from '@/desktop/ground'
 import { afterLogin } from '@/router/afterLogin'
 import { getPasskey, isBrowserError, isCancel, passkeyUnavailable } from '@/service/passkey'
-import { getUser, startSession } from '@/service/session'
+import { startSession } from '@/service/session'
 import { avatarUrl, knownAccounts, lastUsedAccount, rememberAccount } from '@/views/loginAccounts'
 
 // what the box says about an address it refuses (10018)

@@ -1582,7 +1582,7 @@ describe('the settings categories', () => {
 		}
 	})
 
-	it('keeps all 46 rows, each in one category') {
+	it('keeps all 46 rows, each in one category', () => {
 		// the dashboard style and profile rows draw their own (DashboardStyleRow.vue, ProfileRow.vue)
 		const rows = panel.match(/class="[^"]*\b_row\b[^"]*"/g)
 		expect(rows).toHaveLength(44)
