@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="modal-card domains-modal touch-targets">
 		<header class="modal-card-head">
@@ -66,7 +67,6 @@
 						</b-field>
 						<p class="is-size-7 mb-2">
 							{{ $t('Make it in Cloudflare, My Profile, API Tokens: Zone Read and DNS Edit, on your zone only.') }}
-							<a :href="docsDNS" rel="noopener" target="_blank">{{ $t('How') }}</a>
 						</p>
 						<div class="buttons mb-0">
 							<b-button :disabled="locked || !token.trim()" :loading="busy" data-cloudflare-save rounded size="is-small" type="is-primary" @click="saveToken">
@@ -324,9 +324,6 @@ export default {
 		},
 		locked() {
 			return this.busy || this.plainHttp
-		},
-		docsDNS() {
-			return 'https://docs.recasaos.org/security/https-and-domains#without-opening-ports-dns-through-cloudflare'
 		},
 		usesDNS() {
 			return !!this.view?.domains.some(d => d.challenge === 'dns') || !!this.view?.wildcards?.length

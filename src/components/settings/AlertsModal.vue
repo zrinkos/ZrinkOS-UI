@@ -1,10 +1,10 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="modal-card alerts-modal touch-targets">
 		<header class="modal-card-head">
 			<h3 class="title is-header mb-0">
 				{{ $t('Alerts') }}
 			</h3>
-			<DocsButton class="ml-auto" page="alerts/alerts" />
 		</header>
 
 		<section class="modal-card-body">
@@ -178,7 +178,6 @@
 
 <script>
 import escape from 'lodash/escape'
-import DocsButton from '@/components/basicComponents/DocsButton.vue'
 import { ALERT_KINDS, blankValues, channelURL } from './alertChannels'
 
 // The core names a channel's service by its URL's scheme: the two the forms build read as the forms name them.
@@ -188,7 +187,6 @@ const blankDraft = kind => ({ name: '', kind, values: blankValues(kind) })
 
 export default {
 	name: 'AlertsModal',
-	components: { DocsButton },
 	emits: ['close'],
 	data() {
 		return {

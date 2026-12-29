@@ -1,8 +1,8 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="modal-card backup-destinations touch-targets">
 		<header class="modal-card-head">
 			<h3 class="title is-header mb-0">{{ $t('Backups') }}</h3>
-			<DocsButton class="ml-auto" page="backups/how-backups-work" />
 		</header>
 		<section class="modal-card-body">
 			<!-- what the last go left undone, above the tabs: the card of the dashboard opens this dialog on any of them -->
@@ -279,7 +279,6 @@
 
 <script>
 import escape from 'lodash/escape'
-import DocsButton from '@/components/basicComponents/DocsButton.vue'
 import FilePanel from '@/components/fileList/FilePanel.vue'
 import { renderSize } from '@/mixins/file_utils'
 import { backupStatus, refresh as refreshBackupStatus } from '@/service/backupStatus'
@@ -299,7 +298,7 @@ const RUNNING_POLL_MS = 3000
 
 export default {
 	name: 'backup-destinations',
-	components: { BackupSchedules, BackupChosenFiles, BackupExclusions, BackupHistory, BackupRunning, DocsButton },
+	components: { BackupSchedules, BackupChosenFiles, BackupExclusions, BackupHistory, BackupRunning },
 	props: {
 		// 'running', 'destinations', 'schedules' or 'history'; the dashboard opens it on what runs
 		initialTab: { type: String, default: 'destinations' },

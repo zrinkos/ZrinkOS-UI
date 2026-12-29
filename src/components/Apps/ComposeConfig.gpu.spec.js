@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -357,7 +358,7 @@ describe('the "Use the GPU" switch of a service', () => {
 			expect(nv().text()).toContain(text)
 			const link = nv().find('a')
 			expect(link.text()).toBe('Help')
-			expect(link.attributes('href')).toBe('https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/gpu.md')
+			expect(link.attributes('href')).toBe('https://github.com/zrinkos/ZrinkOS-Install/blob/main/docs/gpu.md')
 			expect(link.attributes('target')).toBe('_blank')
 			expect(link.attributes('rel')).toBe('noopener noreferrer')
 			expect(toggle().element.closest('label').contains(link.element)).toBe(false)

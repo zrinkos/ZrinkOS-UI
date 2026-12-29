@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -326,7 +327,7 @@ describe('following the NVIDIA toolkit installation', () => {
 			expect(link.exists()).toBe(code === 'configure')
 			if (code === 'configure') {
 				expect(link.text()).toBe(table.Help)
-				expect(link.attributes('href')).toBe('https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/gpu.md')
+				expect(link.attributes('href')).toBe('https://github.com/zrinkos/ZrinkOS-Install/blob/main/docs/gpu.md')
 			}
 			expect(w.text()).not.toMatch(/restart docker/i)
 		}
@@ -461,7 +462,7 @@ describe('following the NVIDIA toolkit installation', () => {
 		await flushPromises()
 		expect(w.find('[data-nvidia-refusal]').text()).toContain('This box lacks a tool the installation needs. Install gnupg and curl from the system\'s packages, then try again.')
 		expect(w.find('[data-nvidia-refusal]').text()).not.toContain(':')
-		expect(w.find('[data-nvidia-refusal] a').attributes('href')).toBe('https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/gpu.md')
+		expect(w.find('[data-nvidia-refusal] a').attributes('href')).toBe('https://github.com/zrinkos/ZrinkOS-Install/blob/main/docs/gpu.md')
 		await wrapper.unmount()
 		w = await open({ startNvidiaToolkit: vi.fn().mockRejectedValue(Object.assign(new Error('409'), { response: { status: 409, data: {} } })) })
 		await install().trigger('click')

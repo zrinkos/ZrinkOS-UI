@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<!-- the public demo (src/demo.js): says nothing here is real, and where to get the real thing -->
 	<div ref="banner" class="demo-banner" data-demo-banner role="note">
@@ -7,7 +8,7 @@
 </template>
 
 <script>
-export const INSTALL_URL = 'https://docs.recasaos.org/get-started/install'
+export const INSTALL_URL = 'https://github.com/zrinkos/ZrinkOS-Install#readme'
 
 export default {
 	name: 'DemoBanner',

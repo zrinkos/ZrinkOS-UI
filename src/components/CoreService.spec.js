@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Modified by ZrinkOS on 2026-12-21: expect the ZrinkOS auto-update wording and release-notes link. See NOTICE.
+// Modified by ZrinkOS on 2026-12-21 and 2026-12-29: expect the ZrinkOS auto-update wording and release-notes link; telemetry mocks removed. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -370,7 +370,7 @@ describe('the automatic update notice', () => {
 	const succeeded = version => ({ version, started_at: '2026-09-24T03:12:00+02:00', result: 'succeeded' })
 
 	it('is asked for when the dashboard opens', () => {
-		const vm = { announceBackupFailures: vi.fn(), announceTelemetry: vi.fn(), announceAutoUpdate: vi.fn() }
+		const vm = { announceBackupFailures: vi.fn(), announceAutoUpdate: vi.fn() }
 
 		CoreService.mounted.call(vm)
 
@@ -517,7 +517,7 @@ describe('the count badge of the Statistics icon', () => {
 	beforeEach(() => vi.clearAllMocks())
 
 	it('is read when the dashboard opens and stopped when it closes', () => {
-		const vm = { announceBackupFailures: vi.fn(), announceTelemetry: vi.fn(), announceAutoUpdate: vi.fn(), destroyUIEventBus: vi.fn() }
+		const vm = { announceBackupFailures: vi.fn(), announceAutoUpdate: vi.fn(), destroyUIEventBus: vi.fn() }
 
 		CoreService.mounted.call(vm)
 		expect(alertBadge.load).toHaveBeenCalledTimes(1)

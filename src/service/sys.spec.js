@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { instance } from './service.js'
 import sys from './sys.js'
@@ -13,23 +14,6 @@ const adapter = vi.fn(config => Promise.resolve({ data: { success: 200, data: {}
 instance.defaults.adapter = adapter
 
 const sent = () => adapter.mock.calls[0][0]
-
-describe('anonymous statistics client', () => {
-	beforeEach(() => adapter.mockClear())
-
-	it('reads the state from the core\'s v1 sys group', async () => {
-		await sys.getTelemetry()
-		expect(sent().method).toBe('get')
-		expect(sent().url).toBe('/v1/sys/telemetry')
-	})
-
-	it('sends only the fields it is given', async () => {
-		await sys.setTelemetry({ notice_seen: true })
-		expect(sent().method).toBe('put')
-		expect(sent().url).toBe('/v1/sys/telemetry')
-		expect(JSON.parse(sent().data)).toEqual({ notice_seen: true })
-	})
-})
 
 describe('automatic update client', () => {
 	beforeEach(() => adapter.mockClear())

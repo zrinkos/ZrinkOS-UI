@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="common-card">
 		<div class="blur-background"></div>
@@ -37,7 +38,7 @@ export default {
 				confirmText: this.$t('Go'),
 				cancelText: this.$t('Cancel'),
 				onConfirm: () => {
-					window.open('https://github.com/ReCasaOS/CasaOS/issues/new', '_blank', 'noopener')
+					window.open('https://github.com/zrinkos/ZrinkOS/issues/new', '_blank', 'noopener')
 				},
 			})
 		},

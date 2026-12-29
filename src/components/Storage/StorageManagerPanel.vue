@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="modal-card">
 
@@ -7,7 +8,6 @@
 				<div class="is-flex-grow-1">
 					<h3 class="title is-header">{{ title }}</h3>
 				</div>
-				<DocsButton class="mr-2" page="storage/storage-manager" />
 				<b-icon class="close-button" icon="close-outline" pack="casa" @click="$emit('close');" />
 			</header>
 
@@ -215,7 +215,6 @@ import LottieAnimation from 'lottie-web-vue'
 import { Field as VeeField, Form as VeeForm } from 'vee-validate'
 import { defineAsyncComponent, markRaw } from 'vue'
 import creatingAnimation from '@/assets/ani/creating.json'
-import DocsButton from '@/components/basicComponents/DocsButton.vue'
 import cToolTip from '@/components/basicComponents/tooltip/tooltip.vue'
 import { driveChoice } from '@/components/dashboard/shownDevices'
 import events from '@/events/events'
@@ -237,7 +236,6 @@ import ZfsPanel from './ZfsPanel.vue'
 export default {
 	name: 'storage-manager-panel',
 	components: {
-		DocsButton,
 		LottieAnimation,
 		VeeField,
 		VeeForm,

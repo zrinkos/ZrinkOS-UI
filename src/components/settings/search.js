@@ -1,4 +1,4 @@
-// Modified by ZrinkOS on 2026-12-21: profile row in the settings search. See NOTICE.
+// Modified by ZrinkOS on 2026-12-21 and 2026-12-29: profile row in the settings search; telemetry row removed and row counts updated. See NOTICE.
 // The rows of the Settings menu, for its search (CasaOS#269). `label` is the row's English key (the text shown
 // is its translation); `keywords` are words a user may type that the label does not hold, kept to words that read
 // the same in most languages (names, acronyms). TopBar.spec checks each id is on one row of its category.
@@ -27,7 +27,6 @@ export const SETTINGS_ROWS = [
 	{ id: 'filesOwner', category: 'system', label: 'Owner of files written by Files', keywords: 'uid gid puid pgid chown root' },
 	{ id: 'power', category: 'system', label: 'Power saving', keywords: 'cpu' },
 	{ id: 'usb', category: 'system', label: 'Automount USB Drive', keywords: 'usb' },
-	{ id: 'telemetry', category: 'system', label: 'Anonymous usage statistics', keywords: 'telemetry posthog' },
 	{ id: 'backupDestinations', category: 'storage', label: 'Backup destinations', keywords: 'backup smb nas s3 webdav google drive dropbox onedrive mega' },
 	{ id: 'folderSync', category: 'storage', label: 'Folder sync', keywords: 'sync cloud' },
 	{ id: 'dockerData', category: 'docker', label: 'Docker data', keywords: 'docker' },

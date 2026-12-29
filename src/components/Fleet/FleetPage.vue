@@ -1,10 +1,10 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="modal-card fleet-page touch-targets">
 		<header class="modal-card-head">
 			<div class="is-flex is-align-items-center is-flex-grow-1">
 				<h3 ref="title" class="title is-header mb-0 mr-2" tabindex="-1">{{ $t('Fleet') }}</h3>
 			</div>
-			<DocsButton class="ml-2" page="fleet/fleet" />
 			<NewTabButton page="fleet" />
 			<button :aria-label="$t('Close')" class="close-button ml-2" type="button" @click="$emit('close')">
 				<b-icon icon="close-outline" pack="casa" />
@@ -38,7 +38,6 @@
 </template>
 
 <script>
-import DocsButton from '@/components/basicComponents/DocsButton.vue'
 import NewTabButton from '@/components/basicComponents/NewTabButton.vue'
 import BackupsTab from './BackupsTab.vue'
 import ContainersTab from './ContainersTab.vue'
@@ -49,7 +48,7 @@ import VmsTab from './VmsTab.vue'
 
 export default {
 	name: 'FleetPage',
-	components: { DocsButton, NewTabButton, OverviewTab, ContainersTab, VmsTab, UpdatesTab, BackupsTab, JournalTab },
+	components: { NewTabButton, OverviewTab, ContainersTab, VmsTab, UpdatesTab, BackupsTab, JournalTab },
 	emits: ['close'],
 	data() {
 		return {

@@ -1,4 +1,4 @@
-<!-- Modified by ZrinkOS on 2026-12-21 and 2026-12-27: profile settings row, ZrinkOS app-launch wording and appearance kept in step across tabs. See NOTICE. -->
+<!-- Modified by ZrinkOS on 2026-12-21, 2026-12-27 and 2026-12-29: profile settings row, ZrinkOS app-launch wording and appearance kept in step across tabs; telemetry card removed. See NOTICE. -->
 <template>
 	<div class="navbar top-bar is-flex is-align-items-center _fixed-height">
 		<div class="navbar-brand ml-4 _fixed-height">
@@ -570,35 +570,6 @@
 												</div>
 											</div>
 											<!-- Automount USB Drive End  -->
-										</div>
-									</div>
-									<div class="_settings-card">
-										<p class="_settings-group">
-											{{ $t("Privacy") }}
-										</p>
-										<div class="_settings-section">
-											<!-- Anonymous statistics Start -->
-											<div v-if="telemetryEnabled !== null" class="_row" :class="{ 'is-out': settingsRowOut('telemetry') }">
-												<div class="is-flex is-align-items-center">
-													<div class="is-flex is-align-items-center is-flex-grow-1 _is-normal">
-														<b-icon class="mr-1 ml-2" custom-size="is-size-5" icon="chart-box-outline" size="is-20" />
-														{{ $t("Anonymous usage statistics") }}
-													</div>
-													<div>
-														<b-field>
-															<b-switch :model-value="telemetryEnabled"
-																:disabled="telemetrySaving"
-																class="is-flex-direction-row-reverse mr-0 _small"
-																type="is-dark"
-																@update:model-value="setTelemetry" />
-														</b-field>
-													</div>
-												</div>
-												<div class="pl-55 ml-1 mt-1 is-size-7">
-													<a href="#" @click.prevent="showTelemetryPreview">{{ $t("See what is sent") }}</a>
-												</div>
-											</div>
-											<!-- Anonymous statistics End -->
 										</div>
 									</div>
 								</div>
@@ -1251,7 +1222,6 @@ import RegistriesModal from './settings/RegistriesModal.vue'
 import { focusSettingsReturn, leaveSettings, openFromSettings } from './settings/reopen'
 import { opensSettingsSearch, settingsRowsMatching } from './settings/search'
 import SystemPackageUpdateModal from './settings/SystemPackageUpdateModal.vue'
-import TelemetryPreviewModal from './settings/TelemetryPreviewModal.vue'
 import UpdateModal from './settings/UpdateModal.vue'
 import WeatherModal from './settings/WeatherModal.vue'
 
@@ -1306,11 +1276,6 @@ export default {
 			// null until the box has answered: an older box answers 404 and the row stays hidden
 			autoHeal: null,
 			autoHealSaving: false,
-			// null until the core answers GET /v1/sys/telemetry: a core without the
-			// route shows no switch that could not work
-			telemetryEnabled: null,
-			// While a PUT is in flight: two answers could come back in the wrong order.
-			telemetrySaving: false,
 			// The view of GET /v1/sys/autoupdate: { enabled, window: { start, end },
 			// state, next, last }. null until the core answers: a core older than the
 			// feature shows no row.
@@ -1523,8 +1488,6 @@ export default {
 		if (this.canWrite) {
 			this.loadBox()
 		}
-		// the notice's Turn off (CoreService) moves the switch too
-		this.$EventBus.$on(events.TELEMETRY_CHANGED, this.onTelemetryChanged)
 		// the tab bar of the beta dashboard on a phone
 		this.$EventBus.$on('casaUI:openSettings', this.toggleSettings)
 		// Desktop mode, which covers this bar: its Backups tool and its notices
@@ -1535,7 +1498,6 @@ export default {
 		if (this.onThemeStorage) {
 			window.removeEventListener('storage', this.onThemeStorage)
 		}
-		this.$EventBus.$off(events.TELEMETRY_CHANGED, this.onTelemetryChanged)
 		this.$EventBus.$off('casaUI:openSettings', this.toggleSettings)
 		this.$EventBus.$off('casaUI:openBackups', this.showBackupDestinations)
 		this.$EventBus.$off('casaUI:openUpdate', this.openUpdate)
@@ -1552,7 +1514,6 @@ export default {
 			this.getPort()
 			this.checkVersion()
 			this.getUsbStatus()
-			this.getTelemetry()
 			this.getFilesOwner()
 			this.getAutoUpdate()
 			this.getAlerts()
@@ -2254,52 +2215,6 @@ export default {
 			}
 		},
 
-		/*************************************************
-		 * PART 1-4b  Dashboard Setting - Anonymous statistics
-		 **************************************************/
-		// Asked once, from mounted(). The row stays hidden until the core answers,
-		// so the switch cannot be flipped while this is in flight.
-		getTelemetry() {
-			this.$api.sys.getTelemetry().then((res) => {
-				this.telemetryEnabled = res.data.data.enabled
-			}).catch(() => {})
-		},
-
-		// The core's `enabled` after the notice's PUT (CoreService).
-		onTelemetryChanged(enabled) {
-			this.telemetryEnabled = enabled
-		},
-
-		// Using the switch shows the owner knows, so it also marks the notice seen:
-		// an owner who opts in here is not told about it at the next login.
-		// The switch ends where the core says it is: a refused PUT puts it back.
-		async setTelemetry(enabled) {
-			this.telemetryEnabled = enabled
-			this.telemetrySaving = true
-			try {
-				const res = await this.$api.sys.setTelemetry({ enabled, notice_seen: true })
-				this.telemetryEnabled = res.data.data.enabled
-			} catch {
-				this.telemetryEnabled = !enabled
-				this.$buefy.toast.open({
-					message: this.$t('The setting could not be saved.'),
-					type: 'is-danger',
-				})
-			} finally {
-				this.telemetrySaving = false
-			}
-		},
-
-		showTelemetryPreview() {
-			openFromSettings(this, {
-				component: TelemetryPreviewModal,
-				hasModalCard: true,
-				trapFocus: true,
-				canCancel: ['escape', 'outside'],
-				scroll: 'keep',
-				animation: 'zoom-in',
-			})
-		},
 		/**
 		 * @description: Get Hardware Info etc. Board Info
 		 * @param {*}

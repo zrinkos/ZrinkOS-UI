@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div :class="{ 'narrow': currentSlide > 0, 'card-width': isFirstInstall, '_stepStoreList': currentSlide === 0, '_full-height': currentSlide == 1 && state == 'update' }"
 		class="modal-card">
@@ -100,7 +101,6 @@
 					</b-tooltip>
 					<div v-if="currentSlide < 2"
 						class="is-flex is-align-items-center modal-close-container modal-close-container-line">
-						<DocsButton v-if="state === 'install' && currentSlide === 0" class="mr-2" page="apps/install-an-app" />
 						<NewTabButton v-if="state === 'install' && currentSlide === 0"
 							:params="{ store: sidebarOpen ? appDetailData.id : '' }" class="mr-2" page="appstore" />
 						<b-icon class="close-button" icon="close-outline" pack="casa" @click="requestClose" />
@@ -732,7 +732,6 @@ import EnvEditor from '@/components/Apps/EnvEditor.vue'
 import GitRepoTab from '@/components/Apps/GitRepoTab.vue'
 import NvidiaToolkitModal from '@/components/Apps/NvidiaToolkitModal.vue'
 import OverrideEditor from '@/components/Apps/OverrideEditor.vue'
-import DocsButton from '@/components/basicComponents/DocsButton.vue'
 import NewTabButton from '@/components/basicComponents/NewTabButton.vue'
 import { sayNotInDemo } from '@/demo.js'
 import { categoryMenu } from '@/mixins/app/appStoreCategories'
@@ -777,7 +776,6 @@ const data = [
 
 export default {
 	components: {
-		DocsButton,
 		NewTabButton,
 		AppStoreSourceManagement,
 		AppVisibility: defineAsyncComponent(() => import('@/components/Apps/AppVisibility.vue')),

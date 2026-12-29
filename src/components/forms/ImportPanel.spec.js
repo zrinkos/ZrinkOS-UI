@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { mount } from '@vue/test-utils'
 import Buefy from 'buefy'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { parse } from 'yaml'
 import en from '@/assets/lang/en_US.json'
 import fr from '@/assets/lang/fr_FR.json'
@@ -24,20 +25,6 @@ services:
   queue:
     <<: *php
 `
-
-// happy-dom loads no image: the tests say whether the guessed icon loads
-const imageLoads = vi.fn()
-vi.stubGlobal('Image', class {
-	get src() {
-		return this.url
-	}
-
-	set src(url) {
-		this.url = url
-		queueMicrotask(() => (imageLoads(url) ? this.onload() : this.onerror()))
-	}
-})
-beforeEach(() => imageLoads.mockReset().mockReturnValue(true))
 
 function panel() {
 	return mount(ImportPanel, { global: { plugins: [Buefy, i18n] } })
@@ -73,7 +60,7 @@ describe('importing a compose with its .env', () => {
 		expect(env).toBe('A=1\n')
 	})
 
-	it('gives the imported app the dashboardicons icon, or the icon.casaos.io one when that does not load', async () => {
+	it('gives the imported app the dashboardicons icon of its service name', async () => {
 		const iconOf = async (service) => {
 			const wrapper = panel()
 			await wrapper.setData({ dockerComposeCommands: `services:\n  ${service}:\n    image: x\n` })
@@ -91,8 +78,6 @@ describe('importing a compose with its .env', () => {
 		expect(env).toBe('A=1\n')
 
 		expect(await iconOf('jellyfin')).toBe('https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/jellyfin.png')
-		imageLoads.mockReturnValue(false)
-		expect(await iconOf('pihole')).toBe('https://icon.casaos.io/main/all/pihole.png')
 	})
 
 	it('says what is wrong with text that is not compose', async () => {

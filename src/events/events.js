@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 /*
  * @Author: Jerryk jerry@icewhale.org
  * @Date: 2022-07-14 11:17:17
@@ -38,7 +39,5 @@ const events = {
 	OPEN_APP_IFRAME: 'openAppIframe',
 	OPEN_APP_LAUNCHER: 'openAppLauncher',
 	CLOSE_APP_IFRAME: 'closeAppIframe',
-	// CoreService -> TopBar: the core's `enabled` after the notice's PUT
-	TELEMETRY_CHANGED: 'telemetryChanged',
 }
 export default events

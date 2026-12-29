@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { api, instance } from './service.js'
 
 const PREFIX = '/sys'
@@ -371,17 +372,6 @@ const sys = {
 	// Check ssh login
 	checkSshLogin(data) {
 		return api.post(`${PREFIX}/ssh-login`, data)
-	},
-
-	// Anonymous statistics: { enabled, notice_seen, preview: { event, properties } },
-	// the preview built by the core's sender at the moment of the call.
-	getTelemetry() {
-		return api.get(`${PREFIX}/telemetry`)
-	},
-
-	// data: { enabled?, notice_seen? }; answers the same object as getTelemetry.
-	setTelemetry(data) {
-		return api.put(`${PREFIX}/telemetry`, data)
 	},
 
 	// Automatic updates: { enabled, window: { start, end }, state, next, last }.

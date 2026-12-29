@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<section class="compose-config">
 		<!-- one service: its tab would only repeat the app's name, so the row is hidden (CasaOS#275) -->
@@ -219,7 +220,7 @@
 									<!-- outside the switch: a click inside its label would toggle it -->
 									<p v-if="nvidiaLack" class="help" data-gpu-nvidia>
 										{{ nvidiaLack }}
-										<a href="https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/gpu.md" target="_blank" rel="noopener noreferrer">{{ $t('Help') }}</a>
+										<a href="https://github.com/zrinkos/ZrinkOS-Install/blob/main/docs/gpu.md" target="_blank" rel="noopener noreferrer">{{ $t('Help') }}</a>
 										<!-- only when the core has the job (nvidiaInstall) and the toolkit is what is missing -->
 										<b-button v-if="nvidiaCanInstall" class="ml-2" data-nvidia-install rounded size="is-small" @click="$emit('install-nvidia-toolkit')">
 											{{ $t('Install') }}
@@ -332,7 +333,7 @@ import CommandsInput from '../forms/CommandsInput.vue'
 import EnvInputGroup from '../forms/EnvInputGroup.vue'
 import InputGroup from '../forms/InputGroup.vue'
 import Ports from '../forms/Ports.vue'
-import { guessedIcon, iconFallback, iconNameFromImage } from './appIcon'
+import { guessedIcon, iconNameFromImage } from './appIcon'
 import { joinLabels, labelProblems, splitLabels } from './composeLabels'
 import { normalizeVolume, resolveAppID } from './composeVolumes'
 import HostDevicePicker from './HostDevicePicker.vue'
@@ -954,13 +955,7 @@ export default {
 		 * @return {*} void
 		 */
 		changeIcon(image) {
-			const icon = guessedIcon(iconNameFromImage(image))
-			this.configData['x-casaos'].icon = icon
-			iconFallback(icon).then((other) => {
-				// only if nothing changed the icon meanwhile (a later keystroke, the person's own URL)
-				if (other && this.configData['x-casaos'].icon === icon)
-					this.configData['x-casaos'].icon = other
-			})
+			this.configData['x-casaos'].icon = guessedIcon(iconNameFromImage(image))
 		},
 
 		/**

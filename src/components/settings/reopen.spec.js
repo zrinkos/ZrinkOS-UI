@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -182,7 +183,6 @@ describe('the windows of the Settings menu', () => {
 		'showModules',
 		'showPortPanel',
 		'showNetworkAddress',
-		'showTelemetryPreview',
 		'showUpdateModal',
 		'showUpgradeLog',
 		'showSystemPackageUpdateModal',

@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="modal-card import-panel">
 		<header class="modal-card-head has-tile">
@@ -97,7 +98,7 @@
 <script>
 import composerize from 'composerize'
 import { parse, stringify } from 'yaml'
-import { guessedIcon, iconFallback } from '@/components/Apps/appIcon'
+import { guessedIcon } from '@/components/Apps/appIcon'
 import { APP_NAME, asWritten, composeInfo, withInstallEnv } from './installEnv'
 
 export default {
@@ -206,7 +207,7 @@ export default {
 			yamlObj['x-casaos'].title = {}
 			yamlObj['x-casaos'].title.en_us = serviceName
 			const icon = guessedIcon(serviceName)
-			yamlObj['x-casaos'].icon = (await iconFallback(icon)) || icon
+			yamlObj['x-casaos'].icon = icon
 			return stringify(yamlObj)
 		},
 

@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Modified by ZrinkOS on 2026-12-21 and 2026-12-27: profile settings row, ZrinkOS wording, settings row count and appearance kept in step across tabs. See NOTICE.
+// Modified by ZrinkOS on 2026-12-21, 2026-12-27 and 2026-12-29: profile settings row, ZrinkOS wording, settings row count and appearance kept in step across tabs; telemetry card removed. See NOTICE.
 import { readFileSync } from 'node:fs'
 import { flushPromises, shallowMount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -9,7 +9,6 @@ import fr from '@/assets/lang/fr_FR.json'
 import pt from '@/assets/lang/pt_BR.json'
 import { hasLogs } from '@/components/Logs/entry'
 import createEventBus from '@/events/eventBus'
-import events from '@/events/events'
 import { fleetApi } from '@/service/fleet'
 import { listMonitors } from '@/service/monitors'
 import { listRegistries } from '@/service/registries'
@@ -27,7 +26,6 @@ import OsSupportModal from './settings/OsSupportModal.vue'
 import RegistriesModal from './settings/RegistriesModal.vue'
 import RemoteAccessModal from './settings/RemoteAccessModal.vue'
 import { SETTINGS_ROWS } from './settings/search'
-import TelemetryPreviewModal from './settings/TelemetryPreviewModal.vue'
 import UpdateModal from './settings/UpdateModal.vue'
 import TopBar from './TopBar.vue'
 
@@ -105,122 +103,6 @@ describe('an image-managed core', () => {
 		await flushPromises()
 		expect(vm.updateInfo.image_managed).toBe(true)
 		expect(vm.$messageBus).not.toHaveBeenCalled()
-	})
-})
-
-// The same reason keeps the methods and hooks off a mounted TopBar: they run
-// against the few fields they touch.
-describe('the anonymous statistics switch', () => {
-	// sys: the slice of $api.sys the test drives; telemetryEnabled: where the
-	// switch starts (null until the core has answered).
-	function bar(sys, telemetryEnabled = true) {
-		const vm = {
-			telemetryEnabled,
-			$t: key => key,
-			$api: { sys },
-			$EventBus: createEventBus(),
-			$buefy: { toast: { open: vi.fn() }, modal: { open: vi.fn() } },
-			$refs: { settingsDrop: { toggle: vi.fn() } },
-			// The rest of mounted(), which these tests do not look at.
-			checkVersion: vi.fn(),
-			getUserInfo: vi.fn(),
-			getUsbStatus: vi.fn(),
-			getFilesOwner: vi.fn(),
-			getHardwareInfo: vi.fn(),
-			getAutoUpdate: vi.fn(),
-			getAlerts: vi.fn(),
-			getFeeds: vi.fn(),
-			getWeather: vi.fn(),
-			getMonitors: vi.fn(),
-			getRegistries: vi.fn(),
-			getModules: vi.fn(),
-			getFleet: vi.fn(),
-			getSync: vi.fn(),
-			getLogs: vi.fn(),
-			getOs: vi.fn(),
-		}
-		for (const name of ['getTelemetry', 'onTelemetryChanged', 'setTelemetry', 'showTelemetryPreview'])
-			vm[name] = TopBar.methods[name].bind(vm)
-
-		return vm
-	}
-
-	it('is wired to setTelemetry', () => {
-		expect(source).toMatch(/:model-value="telemetryEnabled"[^>]*@update:model-value="setTelemetry"/)
-	})
-
-	it('asks the core when the bar mounts, and follows the notice\'s Turn off until it unmounts', async () => {
-		const getTelemetry = vi.fn(() => Promise.resolve({
-			data: { success: 200, data: { enabled: true, notice_seen: false, preview: { event: 'heartbeat', properties: {} } } },
-		}))
-		const vm = bar({ getTelemetry }, null)
-
-		mountBar(vm)
-		await flushPromises()
-
-		expect(getTelemetry).toHaveBeenCalledTimes(1)
-		expect(vm.telemetryEnabled).toBe(true)
-
-		vm.$EventBus.$emit(events.TELEMETRY_CHANGED, false)
-		expect(vm.telemetryEnabled).toBe(false)
-
-		TopBar.beforeUnmount.call(vm)
-		vm.$EventBus.$emit(events.TELEMETRY_CHANGED, true)
-		expect(vm.telemetryEnabled).toBe(false)
-	})
-
-	it('shows no row when the core cannot be asked', async () => {
-		const vm = bar({ getTelemetry: vi.fn(() => Promise.reject(new Error('offline'))) }, null)
-
-		vm.getTelemetry()
-		await flushPromises()
-
-		expect(vm.telemetryEnabled).toBe(null)
-		expect(source).toMatch(/v-if="telemetryEnabled !== null"/)
-	})
-
-	it('sends enabled, marks the notice seen, and shows what the core answered', async () => {
-		const setTelemetry = vi.fn(() => Promise.resolve({
-			data: { success: 200, data: { enabled: false, notice_seen: true, preview: { event: 'heartbeat', properties: {} } } },
-		}))
-		const vm = bar({ setTelemetry })
-
-		await vm.setTelemetry(false)
-
-		expect(setTelemetry).toHaveBeenCalledWith({ enabled: false, notice_seen: true })
-		expect(vm.telemetryEnabled).toBe(false)
-	})
-
-	it('cannot be flipped again while the core is answering', async () => {
-		let answer
-		const vm = bar({ setTelemetry: vi.fn(() => new Promise((resolve) => {
-			answer = resolve
-		})) })
-
-		const saving = vm.setTelemetry(false)
-		expect(vm.telemetrySaving).toBe(true)
-		answer({ data: { success: 200, data: { enabled: false, notice_seen: true } } })
-		await saving
-
-		expect(vm.telemetrySaving).toBe(false)
-		expect(source).toMatch(/<b-switch :model-value="telemetryEnabled"\s+:disabled="telemetrySaving"/)
-	})
-
-	it('goes back where it was when the core refuses', async () => {
-		const vm = bar({ setTelemetry: vi.fn(() => Promise.reject(new Error('offline'))) })
-
-		await vm.setTelemetry(false)
-
-		expect(vm.telemetryEnabled).toBe(true)
-		expect(vm.$buefy.toast.open).toHaveBeenCalledTimes(1)
-	})
-
-	it('opens the preview from See what is sent', () => {
-		const vm = bar({})
-
-		vm.showTelemetryPreview()
-
-		expect(vm.$buefy.modal.open).toHaveBeenCalledWith(expect.objectContaining({ component: TelemetryPreviewModal }))
 	})
 })
 
@@ -331,11 +213,9 @@ describe('the automatic update row', () => {
 			checkVersion: vi.fn(),
 			getUserInfo: vi.fn(),
 			getUsbStatus: vi.fn(),
-			getTelemetry: vi.fn(),
 			getFilesOwner: vi.fn(),
 			getAutoHeal: vi.fn(),
 			getHardwareInfo: vi.fn(),
-			onTelemetryChanged: vi.fn(),
 			getAlerts: vi.fn(),
 			getFeeds: vi.fn(),
 			getWeather: vi.fn(),
@@ -563,11 +443,9 @@ describe('the alerts row', () => {
 			checkVersion: vi.fn(),
 			getUserInfo: vi.fn(),
 			getUsbStatus: vi.fn(),
-			getTelemetry: vi.fn(),
 			getFilesOwner: vi.fn(),
 			getAutoUpdate: vi.fn(),
 			getHardwareInfo: vi.fn(),
-			onTelemetryChanged: vi.fn(),
 		}
 
 		mountBar(vm)
@@ -732,11 +610,9 @@ describe('the modules row', () => {
 			checkVersion: vi.fn(),
 			getUserInfo: vi.fn(),
 			getUsbStatus: vi.fn(),
-			getTelemetry: vi.fn(),
 			getFilesOwner: vi.fn(),
 			getAutoUpdate: vi.fn(),
 			getHardwareInfo: vi.fn(),
-			onTelemetryChanged: vi.fn(),
 		}
 
 		mountBar(vm)
@@ -1078,11 +954,9 @@ describe('the fleet row', () => {
 			checkVersion: vi.fn(),
 			getUserInfo: vi.fn(),
 			getUsbStatus: vi.fn(),
-			getTelemetry: vi.fn(),
 			getFilesOwner: vi.fn(),
 			getAutoUpdate: vi.fn(),
 			getHardwareInfo: vi.fn(),
-			onTelemetryChanged: vi.fn(),
 		}
 		mountBar(vm)
 		expect(vm.getFleet).toHaveBeenCalledTimes(1)
@@ -1153,7 +1027,7 @@ describe('the logs row', () => {
 
 	it('asks when the bar mounts', () => {
 		const vm = { $EventBus: createEventBus() }
-		for (const name of ['getAlerts', 'getFeeds', 'getWeather', 'getMonitors', 'getRegistries', 'getLogs', 'getModules', 'getFleet', 'getSync', 'getOs', 'checkVersion', 'getUserInfo', 'getUsbStatus', 'getTelemetry', 'getFilesOwner', 'getAutoUpdate', 'getHardwareInfo', 'onTelemetryChanged'])
+		for (const name of ['getAlerts', 'getFeeds', 'getWeather', 'getMonitors', 'getRegistries', 'getLogs', 'getModules', 'getFleet', 'getSync', 'getOs', 'checkVersion', 'getUserInfo', 'getUsbStatus', 'getFilesOwner', 'getAutoUpdate', 'getHardwareInfo'])
 			vm[name] = vi.fn()
 
 		mountBar(vm)
@@ -1582,14 +1456,14 @@ describe('the settings categories', () => {
 		}
 	})
 
-	it('keeps all 46 rows, each in one category', () => {
+	it('keeps all 45 rows, each in one category', () => {
 		// the dashboard style and profile rows draw their own (DashboardStyleRow.vue, ProfileRow.vue)
 		const rows = panel.match(/class="[^"]*\b_row\b[^"]*"/g)
-		expect(rows).toHaveLength(44)
+		expect(rows).toHaveLength(43)
 		expect(panel).toContain('<DashboardStyleRow')
 		expect(panel).toContain('<ProfileRow')
 		const perCategory = Object.fromEntries(sections.map(({ id }) => [id, (sectionText(id).match(/class="[^"]*\b_row\b[^"]*"/g) ?? []).length]))
-		expect(perCategory).toEqual({ display: 13, system: 10, storage: 2, docker: 7, accounts: 4, monitoring: 3, updates: 5 })
+		expect(perCategory).toEqual({ display: 13, system: 9, storage: 2, docker: 7, accounts: 4, monitoring: 3, updates: 5 })
 	})
 
 	it('shows an account only its own rows of Display', () => {
@@ -1656,7 +1530,7 @@ describe('the settings categories', () => {
 			expect(sectionText(category), id).toContain(binding)
 		}
 		// and no row of the panel is left out of the search
-		expect(panel.match(/settingsRowOut\('/g)).toHaveLength(46)
+		expect(panel.match(/settingsRowOut\('/g)).toHaveLength(45)
 	})
 
 	it('shows every category while searching, and no tab as the open one', () => {

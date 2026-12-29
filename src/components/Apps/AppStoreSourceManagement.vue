@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div v-on-click-outside="onClickOutsideHandler">
 		<Transition mode="out-in" name="management-change" @after-enter="activeInput">
@@ -37,23 +38,12 @@
 						}}
 						</span>
 					</b-dropdown-item>
-					<b-dropdown-item @click="redirectURL">
-						<span class="one-line"> {{
-							$t("More")
-						}}
-						</span>
-					</b-dropdown-item>
 				</b-dropdown>
 			</div>
 			<div v-else-if="componentState === 'active_input_state'" key="3" class="is-flex is-align-items-center">
 				<b-field class="mb-0">
 					<b-input class="_sources_input" ref="inputSourceURL" v-model="url" :disabled="addLoadingState"
 						@keyup.enter="registerAppStore(url)"></b-input>
-					<b-tooltip label="Get more apps" position="is-bottom" class="add-tooltip" type="is-dark"
-						:class="{ disabled: addLoadingState }">
-						<b-icon class="is-clickable" icon="question-outline" pack="casa" size="is-small"
-							@click="redirectURL" />
-					</b-tooltip>
 					<p class="control">
 						<b-button class="_sources_input" @click="registerAppStore(url)" :loading="addLoadingState">{{
 							$t("Add") }}</b-button>
@@ -149,13 +139,6 @@ function unregisterAppStore(id) {
 		operationSourceName.value = -1
 		removeLoadingState.value = false
 	})
-}
-
-function redirectURL() {
-	if (sourceDorpRef.value) {
-		sourceDorpRef.value.toggle()
-	}
-	window.open('https://awesome.casaos.io/content/3rd-party-app-stores/list.html', '_blank', 'noopener')
 }
 
 function activeInput() {

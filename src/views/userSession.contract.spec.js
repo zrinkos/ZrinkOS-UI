@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { flushPromises, mount } from '@vue/test-utils'
@@ -185,19 +186,6 @@ describe('the dashboard in the session of an account of role user', () => {
 		expect(calls.length).toBeGreaterThan(3)
 		const outside = [...new Set(calls)].filter(call => !table.some(rule => rule.test(call)))
 		expect(outside).toEqual([])
-	}, 60000)
-
-	it('invites to the Discord server until the account closes the card, with a call of the list', async () => {
-		await boot()
-		expect(wrapper.find('.discord-invite').exists()).toBe(true)
-
-		await wrapper.find('.discord-invite-close').trigger('click')
-		await flushPromises()
-
-		expect(wrapper.find('.discord-invite').exists()).toBe(false)
-		expect(calls).toContain('POST /v1/users/current/custom/system')
-		expect(wrapper.vm.barData.discord_invite_closed).toBe(true)
-		expect([...new Set(calls)].filter(call => !allowed().some(rule => rule.test(call)))).toEqual([])
 	}, 60000)
 
 	// each right opens the reads of its module and no other, on the classic dashboard and on the new one, which reads them all

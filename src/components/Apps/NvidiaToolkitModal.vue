@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="modal-card nvidia-toolkit-modal">
 		<header class="modal-card-head has-tile">
@@ -92,7 +93,7 @@ const STEPS = [
 	{ phase: 'installing', label: 'Installing the toolkit' },
 	{ phase: 'configuring', label: 'Waiting for Docker to see the card' },
 ]
-const HELP_URL = 'https://github.com/ReCasaOS/CasaOS-Install/blob/main/docs/gpu.md'
+const HELP_URL = 'https://github.com/zrinkos/ZrinkOS-Install/blob/main/docs/gpu.md'
 const POLL_MS = 2000
 // the status route has not answered for this long: it is called unknown, not "still running"
 const LOST_MS = 10 * 60 * 1000
