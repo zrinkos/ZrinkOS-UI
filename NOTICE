@@ -319,7 +319,8 @@ link and demo install link pointed at ZrinkOS):
 - this NOTICE file (2026-12-29)
 
 Deleted files, removed by ZrinkOS on 2026-12-29 (inherited ReCasaOS help,
-Discord and telemetry components, old logos and CasaConnect image):
+Discord, telemetry and funding links, old logos and CasaConnect image):
+- .github/FUNDING.yml
 - public/img/CasaConnect.svg
 - src/assets/img/logo/casa-dark.svg
 - src/assets/img/logo/casa-light.svg
