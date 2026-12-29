@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="modal-card ai-access-modal touch-targets">
 		<header class="modal-card-head">
@@ -224,7 +225,7 @@ export default {
 		},
 		// no escaping: the token is rcm_ + base64url, and the URL is the box's own answer, matched against a strict allowlist, or the browser's origin
 		command() {
-			return `claude mcp add --transport http recasaos ${this.url} --header "${this.header}"`
+			return `claude mcp add --transport http zrinkos ${this.url} --header "${this.header}"`
 		},
 		plainHttp() {
 			return this.url.toLowerCase().startsWith('http:')

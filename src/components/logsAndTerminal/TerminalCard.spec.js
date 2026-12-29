@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import copy from 'clipboard-copy'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { isReactive, reactive } from 'vue'
@@ -67,7 +68,7 @@ describe('the Terminal\'s console login', () => {
 		localStorage.setItem(LOGIN_USER_KEY, 'vince')
 		const vm = card()
 		vm.promptLogin()
-		expect(vm.term.written).toBe('\r\nrecasaos login (vince): ')
+		expect(vm.term.written).toBe('\r\nzrinkos login (vince): ')
 	})
 
 	it('never writes the password to the terminal, and sends it once', async () => {
@@ -122,7 +123,7 @@ describe('the Terminal\'s console login', () => {
 		const vm = card()
 		vm.promptLogin()
 		vm.term.type('roo\u0003')
-		expect(vm.term.written).toMatch(/\^C\r\nrecasaos login: $/)
+		expect(vm.term.written).toMatch(/\^C\r\nzrinkos login: $/)
 		expect(vm.step).toBe('user')
 		expect(vm.line).toBe('')
 		expect(vm.term.listening()).toBe(1)
@@ -134,7 +135,7 @@ describe('the Terminal\'s console login', () => {
 		vm.term.type('root\rwrong\r')
 		await flush()
 		expect(vm.term.written).toContain('Login incorrect (auth failed)')
-		expect(vm.term.written.endsWith('recasaos login: ')).toBe(true)
+		expect(vm.term.written.endsWith('zrinkos login: ')).toBe(true)
 		expect(vm.sshPassword).toBe('')
 		expect(vm.initSocket).not.toHaveBeenCalled()
 		expect(localStorage.getItem(LOGIN_USER_KEY)).toBeNull()
@@ -150,7 +151,7 @@ describe('the Terminal\'s console login', () => {
 		expect(vm.isVaild).toBe(false)
 		expect(vm.term.reset).toHaveBeenCalled()
 		expect(vm.term.reset.mock.invocationCallOrder[0]).toBeLessThan(vm.term.write.mock.invocationCallOrder.at(-1))
-		expect(vm.term.written.endsWith('recasaos login: ')).toBe(true)
+		expect(vm.term.written.endsWith('zrinkos login: ')).toBe(true)
 	})
 
 	// an app's terminal (initWsUrl) is a session of its own: no login prompt, ever
@@ -362,7 +363,7 @@ describe('the Terminal\'s login with a private key', () => {
 		vm.term.type(KEY)
 		await flush()
 		expect(vm.term.written).toContain('Login incorrect (The box refused this user with this key.)')
-		expect(vm.term.written.endsWith('recasaos login: ')).toBe(true)
+		expect(vm.term.written.endsWith('zrinkos login: ')).toBe(true)
 		expect(vm.sshKey).toBe('')
 		expect(vm.pendingLogin).toBeNull()
 	})
@@ -545,7 +546,7 @@ describe('the Terminal\'s key file, and the key kept for the tab', () => {
 		await flush()
 		expect(vm.term.written).toContain('Login incorrect (This is not a private key in OpenSSH, PEM or PuTTY (.ppk) format')
 		expect(keptKey()).toBeNull()
-		expect(vm.term.written.endsWith('recasaos login (ubuntu): ')).toBe(true)
+		expect(vm.term.written.endsWith('zrinkos login (ubuntu): ')).toBe(true)
 	})
 
 	it('sends an empty key file as a key, never as a password', async () => {

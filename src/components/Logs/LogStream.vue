@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div :class="{ 'is-embedded': embedded }" class="log-stream">
 		<p v-if="state === 'outdated'" class="log-note" role="status">{{ $t('Update this box to read its logs') }}</p>
@@ -579,7 +580,7 @@ export default {
 					// unbounded: a long export streams for longer than the instance's 60 s timeout
 					const res = await instance.request({ method: 'get', url: logsApi.exportUrl(p), responseType: 'blob', timeout: 0 })
 					const name = /filename="?([^";]+)"?/.exec(res.headers?.['content-disposition'] || '')?.[1]
-					FileSaver.saveAs(res.data, name || 'recasaos-logs.log')
+					FileSaver.saveAs(res.data, name || 'zrinkos-logs.log')
 					return
 				}
 				const out = []
@@ -600,7 +601,7 @@ export default {
 					more = !!(lines.length && next && next !== cursor)
 					cursor = next
 				}
-				const name = `recasaos-logs-${this.apps?.length === 1 ? this.apps[0] : 'all'}-${this.range?.since ? stamp(this.range.since) : 'start'}-${p.until ? stamp(p.until) : 'now'}.log`
+				const name = `zrinkos-logs-${this.apps?.length === 1 ? this.apps[0] : 'all'}-${this.range?.since ? stamp(this.range.since) : 'start'}-${p.until ? stamp(p.until) : 'now'}.log`
 				FileSaver.saveAs(new Blob(out, { type: 'text/plain' }), name)
 				if (more) {
 					this.$buefy?.toast.open({ message: escape(this.$t('Download stopped at {n} lines', { n: out.length })), type: 'is-warning' })

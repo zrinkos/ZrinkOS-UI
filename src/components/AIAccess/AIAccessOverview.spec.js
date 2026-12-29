@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -127,7 +128,7 @@ describe('the AI access window of the box', () => {
 		expect(wrapper.text()).toContain('Copy it now: it will not be shown again.')
 		expect(wrapper.find('[data-token]').element.value).toBe(SECRET)
 		expect(wrapper.find('[data-token]').attributes('readonly')).toBeDefined()
-		expect(wrapper.find('[data-command]').element.value).toBe(`claude mcp add --transport http recasaos https://box.example/v2/mcp/server --header "Authorization: Bearer ${SECRET}"`)
+		expect(wrapper.find('[data-command]').element.value).toBe(`claude mcp add --transport http zrinkos https://box.example/v2/mcp/server --header "Authorization: Bearer ${SECRET}"`)
 		expect(wrapper.find('[data-url]').element.value).toBe('https://box.example/v2/mcp/server')
 		expect(wrapper.find('[data-header]').element.value).toBe(`Authorization: Bearer ${SECRET}`)
 		expect(wrapper.find('[data-http]').exists()).toBe(false)
@@ -191,7 +192,7 @@ describe('the AI access window of the box', () => {
 		it('uses it for the URL and the command, whatever address the page is open at', async () => {
 			const wrapper = await created(LAN)
 			expect(wrapper.find('[data-url]').element.value).toBe(LAN)
-			expect(wrapper.find('[data-command]').element.value).toBe(`claude mcp add --transport http recasaos ${LAN} --header "Authorization: Bearer ${SECRET}"`)
+			expect(wrapper.find('[data-command]').element.value).toBe(`claude mcp add --transport http zrinkos ${LAN} --header "Authorization: Bearer ${SECRET}"`)
 			expect(wrapper.find('[data-address-note]').exists()).toBe(false)
 		})
 

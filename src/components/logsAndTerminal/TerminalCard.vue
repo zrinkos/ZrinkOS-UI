@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<fullscreen v-model:fullscreen="fullscreen" :class="{ 'mt-4': !fullscreen }" :page-only="true" :teleport="true"
 		class="fullScreen fdark-bg pl-2 pt-2 pb-2" @change="onWindowResize">
@@ -88,7 +89,7 @@ import '@xterm/xterm/css/xterm.css'
 
 const fitAddon = new FitAddon()
 // the name the login prompt gives the machine, as a console's
-const CONSOLE_NAME = 'recasaos'
+const CONSOLE_NAME = 'zrinkos'
 export default {
 	name: 'terminal-card',
 	props: {
