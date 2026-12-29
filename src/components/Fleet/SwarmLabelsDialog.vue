@@ -1,5 +1,6 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
-	<!-- the free labels of a node (what a service later places by); the labels ReCasaOS sets are shown, not editable -->
+	<!-- the free labels of a node (what a service later places by); the labels ZrinkOS sets are shown, not editable -->
 	<div class="modal-card swarm-labels-dialog">
 		<header class="modal-card-head">
 			<h3 class="title is-header mb-0">{{ $t('Labels of {name}', { name }) }}</h3>
@@ -23,7 +24,7 @@
 			<b-button class="mb-3" rounded size="is-small" @click="add">{{ $t('Add a label') }}</b-button>
 
 			<template v-if="systemRows.length">
-				<p class="has-text-full-03 is-size-7 mb-1">{{ $t('Set by ReCasaOS') }}</p>
+				<p class="has-text-full-03 is-size-7 mb-1">{{ $t('Set by ZrinkOS') }}</p>
 				<dl class="swarm-system">
 					<template v-for="[key, value] in systemRows" :key="key">
 						<dt>{{ key }}</dt>

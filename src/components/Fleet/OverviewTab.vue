@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="fleet-overview">
 		<div v-if="error" class="fleet-error" role="status">
@@ -99,7 +100,7 @@
 								<span v-else-if="row.pending" class="has-text-full-03">{{ $t('Loading…') }}</span>
 								<template v-else>
 									<span>{{ $t('Online') }}</span>
-									<span class="has-text-full-03" data-version>· {{ row.version ? `ReCasaOS ${row.version.current}` : `${$t('Version')} ${blank(row, 'version')}` }}</span>
+									<span class="has-text-full-03" data-version>· {{ row.version ? `ZrinkOS ${row.version.current}` : `${$t('Version')} ${blank(row, 'version')}` }}</span>
 								</template>
 							</div>
 						</div>

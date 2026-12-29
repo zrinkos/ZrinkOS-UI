@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<section class="backup-chosen-files settings-card has-anatomy">
 		<div class="_head">
@@ -18,7 +19,7 @@
 				failed to load would empty it -->
 			<b-input v-model="text" :aria-label="$t('Files and folders to back up, one per line')" :disabled="!loaded || busy" placeholder="/etc/fstab" size="is-small" type="textarea"></b-input>
 			<p class="_has-text-gray is-size-7">
-				{{ $t('The full path on this box. A symbolic link is refused, and so are the folders of the system and of CasaOS: /proc, /sys, /dev, /run, /tmp, /DATA, /var/lib/casaos, the Docker folder, /etc/shadow. All together they may hold 1 GiB at most.') }}
+				{{ $t('The full path on this box. A symbolic link is refused, and so are the folders of the system and of ZrinkOS: /proc, /sys, /dev, /run, /tmp, /DATA, /var/lib/casaos, the Docker folder, /etc/shadow. All together they may hold 1 GiB at most.') }}
 			</p>
 			<p class="_has-text-gray is-size-7">
 				{{ $t('Owners and permissions are kept only with a Restic destination. These files may hold passwords and keys: back them up to a destination you trust, encrypted. Each backup is kept and deleted like the others of that destination.') }}

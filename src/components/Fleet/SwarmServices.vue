@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<!-- the services of the cluster, under the Cluster card while it is on; this box's AppManagement runs them -->
 	<section :aria-label="$t('Services')" class="fleet-cluster fleet-services">
@@ -12,7 +13,7 @@
 		</header>
 
 		<p v-if="gate" class="mb-2 has-text-warning">{{ $t(REASONS[gate]) }}</p>
-		<p v-else-if="older" class="mb-2 has-text-warning">{{ $t('Update ReCasaOS on this box to manage the services of the cluster') }}</p>
+		<p v-else-if="older" class="mb-2 has-text-warning">{{ $t('Update ZrinkOS on this box to manage the services of the cluster') }}</p>
 		<b-message v-if="error || readError" class="mb-3" role="alert" size="is-small" type="is-danger">{{ error || readError }}</b-message>
 		<b-message v-if="notice" :title="notice.title" class="mb-3 fleet-services-notice" closable size="is-small" type="is-warning" @close="notice = null">
 			<ul>

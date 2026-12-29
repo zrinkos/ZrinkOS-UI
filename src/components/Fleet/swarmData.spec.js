@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { describe, expect, it } from 'vitest'
 import { addressProblem, checkLabels, clusterOn, currentManagers, dockerOld, keyProblem, managerCandidates, managersValid, MIN_DOCKER, nodeTone, reasonText, refusalText, SWARM_REASON_WORDS, SWARM_STATE_WORDS } from './swarmData'
 
@@ -71,7 +72,7 @@ describe('the labels of a node', () => {
 		}
 	})
 
-	it('keeps the recasaos. names for ReCasaOS', () => {
+	it('keeps the recasaos. names for ZrinkOS', () => {
 		expect(keyProblem('recasaos.box.id')).toContain('recasaos.')
 		expect(keyProblem('recasaos')).toBe('')
 		expect(keyProblem('my.recasaos.x')).toBe('')

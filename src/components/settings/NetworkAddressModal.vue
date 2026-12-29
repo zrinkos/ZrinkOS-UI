@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="modal-card network-address touch-targets">
 		<header class="modal-card-head has-tile">
@@ -137,7 +138,7 @@
 
 					<template v-else-if="iface">
 						<b-message v-if="iface.cloud_init" data-na-cloud-init size="is-small" type="is-info">
-							{{ $t('cloud-init set this card up. ReCasaOS saves its own setting beside it and leaves cloud-init alone.') }}
+							{{ $t('cloud-init set this card up. ZrinkOS saves its own setting beside it and leaves cloud-init alone.') }}
 						</b-message>
 
 						<fieldset class="field">
@@ -153,7 +154,7 @@
 							<p v-if="iface.can_dhcp === false" class="help">
 								{{ iface.manager === 'ifupdown'
 									? $t('This box has no DHCP client, so this card cannot go back to DHCP.')
-									: $t('This card cannot go back to DHCP from here: its fixed setting is in a file that ReCasaOS does not own.') }}
+									: $t('This card cannot go back to DHCP from here: its fixed setting is in a file that ZrinkOS does not own.') }}
 							</p>
 						</fieldset>
 
@@ -290,7 +291,7 @@ export default {
 			const old = this.oldAddress
 			const list = []
 			if (this.iface.cloud_init) {
-				list.push({ key: 'cloud-init set this card up. ReCasaOS saves its own setting beside it and leaves cloud-init alone.' })
+				list.push({ key: 'cloud-init set this card up. ZrinkOS saves its own setting beside it and leaves cloud-init alone.' })
 			}
 			if (this.iface.manager === 'ifupdown') {
 				list.push({ key: 'The network card is off for a few seconds during the change, IPv6 included.' })

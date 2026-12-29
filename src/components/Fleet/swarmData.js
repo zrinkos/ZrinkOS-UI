@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 // The words and rules of the cluster (Docker swarm) on the Fleet page and on a box's own Fleet settings: what the
 // core's refusals and states are said as, and the rules of a node's labels, which the core checks again.
 // Only the language-file keys are here; nothing does I/O.
@@ -5,7 +6,7 @@
 // why a box is not in, or cannot join (GET /v1/fleet/swarm boxes[].reason, a 409's data.reason, GET /v1/fleet/member/swarm reason)
 export const SWARM_REASON_WORDS = {
 	offline: 'The box is offline',
-	old_core: 'Update ReCasaOS on it first',
+	old_core: 'Update ZrinkOS on it first',
 	not_accepted: 'Not accepted on the box yet',
 	podman: 'This box runs Podman, which cannot join a Docker cluster',
 	docker_missing: 'Docker is not installed on this box',
@@ -26,7 +27,7 @@ export const SWARM_MEMBER_STATE_WORDS = { ready: 'Ready', down: 'Unreachable', u
 // what is wrong with a label or an address: language keys, returned as they are
 export const SWARM_PROBLEM_WORDS = {
 	KEY_SHAPE: 'A label name has lowercase letters, digits, "." "_" or "-", starts and ends with a letter or digit, and holds 64 characters at most',
-	KEY_RESERVED: 'Names starting with "recasaos." are kept for ReCasaOS',
+	KEY_RESERVED: 'Names starting with "recasaos." are kept for ZrinkOS',
 	KEY_TWICE: 'This label name is there twice',
 	VALUE_BAD: 'A label value is 256 printable characters at most',
 	TOO_MANY: 'A node has 32 labels at most',

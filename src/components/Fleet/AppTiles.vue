@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<p v-if="failed" class="has-text-full-03 is-size-7" data-app-tiles role="status">{{ $t(failed) }}</p>
 	<p v-else-if="!view" class="has-text-full-03 is-size-7" data-app-tiles role="status">{{ $t('Loading…') }}</p>
@@ -66,7 +67,7 @@ export default {
 			this.view = appTiles(containerRows(containers?.data), stats?.data)
 		} catch (e) {
 			// a box (or a master) from before these two routes were relayed refuses them
-			this.failed = e?.response?.status === 403 ? 'Update ReCasaOS on this box first' : 'Could not be read'
+			this.failed = e?.response?.status === 403 ? 'Update ZrinkOS on this box first' : 'Could not be read'
 		}
 	},
 	methods: {

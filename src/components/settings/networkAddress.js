@@ -1,19 +1,20 @@
+// Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 // The IPv4 address of the box (CasaOS#387): the checks of the form, and the sentences for what the box answers.
 // The box is the authority on every one of these; the form only spares a round trip. Each text is an English key
 // of the language files.
 
 // one sentence per reason the box gives for a card it will not change; {name} is the card
 export const REASONS = {
-	unknown_manager: 'ReCasaOS does not know which tool manages the card {name} on this system. Its address is set from the command line.',
-	several_managers: 'Several tools claim the card {name} on this system, so ReCasaOS cannot tell which one to change. Its address is set from the command line.',
-	manager_unsupported: 'ReCasaOS cannot yet set the address of a card with the tool that manages {name}. It is set from the command line.',
+	unknown_manager: 'ZrinkOS does not know which tool manages the card {name} on this system. Its address is set from the command line.',
+	several_managers: 'Several tools claim the card {name} on this system, so ZrinkOS cannot tell which one to change. Its address is set from the command line.',
+	manager_unsupported: 'ZrinkOS cannot yet set the address of a card with the tool that manages {name}. It is set from the command line.',
 	multiple_addresses: 'The card {name} has several IPv4 addresses. This screen cannot keep them all, so it leaves the card alone.',
 	extra_routes: 'The card {name} has routes besides its gateway. This screen cannot keep them, so it leaves the card alone.',
 	gateway_outside: 'The gateway of the card {name} is outside its own network. This screen cannot keep that, so it leaves the card alone.',
 	profile_not_bound: 'The profile in use is not tied to the card {name} alone, so a change would reach other cards too.',
-	several_netplan_ids: 'More than one netplan entry takes the card {name}, so ReCasaOS cannot tell which one to change.',
-	netplan_nm_profile: 'The card {name} is a NetworkManager profile written by netplan: ReCasaOS cannot yet change it safely.',
-	ifupdown_variant: 'The card {name} is managed by ifupdown2 or ifupdown-ng, which ReCasaOS cannot change. Its address is set from the command line.',
+	several_netplan_ids: 'More than one netplan entry takes the card {name}, so ZrinkOS cannot tell which one to change.',
+	netplan_nm_profile: 'The card {name} is a NetworkManager profile written by netplan: ZrinkOS cannot yet change it safely.',
+	ifupdown_variant: 'The card {name} is managed by ifupdown2 or ifupdown-ng, which ZrinkOS cannot change. Its address is set from the command line.',
 	interfaces_complex: 'The card {name} has settings in /etc/network/interfaces that this screen cannot keep, so it leaves the card alone.',
 	interfaces_cloud_init: 'cloud-init writes the network file of the card {name} and may write it again, so this screen leaves the card alone.',
 	dns_tool: 'Another tool, such as systemd-resolved, manages the DNS servers of this box. This screen cannot set them for the card {name}, so it leaves the card alone.',
@@ -164,7 +165,7 @@ export function applyProblem(error) {
 		case 'not_editable':
 			return { key: reasonKey(data.reason), params: { name: data.iface ?? '' }, reason: data.reason }
 		case 'dhcp_not_possible':
-			return { key: 'This card cannot go back to DHCP from here: its fixed setting is in a file that ReCasaOS does not own.' }
+			return { key: 'This card cannot go back to DHCP from here: its fixed setting is in a file that ZrinkOS does not own.' }
 		case 'address_in_use':
 			return { field: 'address', key: 'Another device on your network already answers at this address.' }
 		case 'overlaps':

@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -224,7 +225,7 @@ describe('an app opened on its tiles', () => {
 		await mountTab()
 		await fold('Shop', 'jellyfin').trigger('click')
 		await flushPromises()
-		expect(tiles().text()).toBe('Update ReCasaOS on this box first')
+		expect(tiles().text()).toBe('Update ZrinkOS on this box first')
 	})
 
 	it('says so when the box does not give the app\'s containers', async () => {

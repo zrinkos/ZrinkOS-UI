@@ -31,7 +31,7 @@ describe('composeLabels rules', () => {
 		expect(labelProblem('a', 'é'.repeat(MAX_VALUE_BYTES / 2 + 1))).not.toBeNull()
 	})
 
-	it.each(['casaos', 'origin', 'icon', 'ZrinkOS', 'io.casaos.v1.app.store.id', 'com.docker.compose.project'])('refuses the system name %s', (key) => {
+	it.each(['casaos', 'origin', 'icon', 'CasaOS', 'io.casaos.v1.app.store.id', 'com.docker.compose.project'])('refuses the system name %s', (key) => {
 		expect(isReservedLabel(key)).toBe(true)
 		expect(labelProblem(key, 'x').text).toMatch(/set by the system/)
 	})

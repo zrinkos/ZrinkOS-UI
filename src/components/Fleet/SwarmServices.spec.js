@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -72,7 +73,7 @@ describe('the services of the cluster', () => {
 	it('asks for an update on an AppManagement without the routes', async () => {
 		fleetApi.swarmServices.mockRejectedValue(failure(400, { message: 'no matching operation was found' }))
 		await mountIt()
-		expect(wrapper.text()).toContain('Update ReCasaOS on this box to manage the services of the cluster')
+		expect(wrapper.text()).toContain('Update ZrinkOS on this box to manage the services of the cluster')
 	})
 
 	it('lists the services by stack, with their tasks and the error of a failed one', async () => {

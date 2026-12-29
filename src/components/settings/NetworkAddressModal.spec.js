@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import en from '@/assets/lang/en_US.json'
@@ -94,7 +95,7 @@ describe('the address window, read mode', () => {
 	it('says why a card cannot be changed, in the words the box asked for', async () => {
 		const { wrapper } = await open({ interfaces: [{ ...eth0, editable: false, reason: 'unknown_manager', manager: 'none' }] })
 
-		expect(q(wrapper, 'reason').text()).toBe('ReCasaOS does not know which tool manages the card eth0 on this system. Its address is set from the command line.')
+		expect(q(wrapper, 'reason').text()).toBe('ZrinkOS does not know which tool manages the card eth0 on this system. Its address is set from the command line.')
 		expect(q(wrapper, 'apply').exists()).toBe(false)
 		expect(q(wrapper, 'address').exists()).toBe(false)
 	})
@@ -123,7 +124,7 @@ describe('the address window, read mode', () => {
 		const { wrapper } = await open({ interfaces: [{ ...eth0, method: 'static', can_dhcp: false }] })
 
 		expect(q(wrapper, 'dhcp-radio').element.disabled).toBe(true)
-		expect(wrapper.text()).toContain('a file that ReCasaOS does not own')
+		expect(wrapper.text()).toContain('a file that ZrinkOS does not own')
 	})
 
 	it('says that a card of ifupdown has no DHCP client to go back to', async () => {

@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { describe, expect, it } from 'vitest'
 import en from '@/assets/lang/en_US.json'
 import fr from '@/assets/lang/fr_FR.json'
@@ -2167,7 +2168,7 @@ describe('the language files', () => {
 			expect(key, key).not.toMatch(/\b(?:rollback_|plan_id|v-html|manifest\.json|systemctl)\b/)
 	})
 
-	// one name for what answers: ReCasaOS, as the sentences of the OS page say it ("ReCasaOS a refusé"), and not the core, and never a heart: "Cœur" is also the cores of a processor
+	// one name for what answers: ZrinkOS, as the sentences of the OS page say it, and not the core, and never a heart: "Cœur" is also the cores of a processor
 	it('says ZrinkOS, and not the core, in English and in French', () => {
 		for (const key of MODULE_KEYS) {
 			expect(key, key).not.toMatch(/\bthe core\b/i)
@@ -2211,7 +2212,7 @@ describe('the language files', () => {
 	// one word for each thing: a module, an update (a "mise à jour"), and the verb "mettre à jour"
 	it('says the update in French with the words "mise à jour" and "mettre à jour", and never an upgrade', () => {
 		for (const key of MODULE_KEYS) {
-			if (/\bupdate\b/i.test(key) && !/apt-get update|package update|Update ReCasaOS/.test(key))
+			if (/\bupdate\b/i.test(key) && !/apt-get update|package update|Update ZrinkOS/.test(key))
 				expect(fr[key], key).toMatch(/à jour/)
 			if (!/upgrade/i.test(key) && /\b(?:update|updating)\b/i.test(key))
 				expect(fr[key], key).not.toMatch(/mise à niveau/i)
@@ -2333,7 +2334,7 @@ describe('where a module comes from', () => {
 
 	it('does not call a module of the organisation foreign, whatever its tier', () => {
 		const origin = first({ tier: 'community', repository: 'ReCasaOS/CasaOS-Virt' }).origin
-		expect(origin).toEqual({ foreign: false, owner: 'ZrinkOS', repository: 'ReCasaOS/CasaOS-Virt', url: 'https://github.com/ReCasaOS/CasaOS-Virt' })
+		expect(origin).toEqual({ foreign: false, owner: 'ReCasaOS', repository: 'ReCasaOS/CasaOS-Virt', url: 'https://github.com/ReCasaOS/CasaOS-Virt' })
 		expect(first({ tier: 'community', repository: 'ReCasaOS/CasaOS-Virt', foreign: 'true' }).origin.foreign).toBe(false)
 	})
 
