@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -13,14 +14,14 @@ import { readLeaveWarning } from '@/service/publicShare'
 import FleetModal from './FleetModal.vue'
 
 vi.mock('@/assets/lang', async () => ({ default: { en_us: (await import('@/assets/lang/en_US.json')).default } }))
-vi.mock('@/service/fleet', () => ({ OFFICIAL_RELAY: 'https://relay.official.test', fleetApi: { status: vi.fn(), swarm: vi.fn(() => Promise.reject(Object.assign(new Error('404'), { response: { status: 404 } }))), memberSwarm: vi.fn(() => Promise.reject(Object.assign(new Error('404'), { response: { status: 404 } }))), setMaster: vi.fn(), setRelay: vi.fn(), join: vi.fn(), leave: vi.fn(), addBox: vi.fn(), rotateCode: vi.fn() } }))
+vi.mock('@/service/fleet', () => ({ fleetApi: { status: vi.fn(), swarm: vi.fn(() => Promise.reject(Object.assign(new Error('404'), { response: { status: 404 } }))), memberSwarm: vi.fn(() => Promise.reject(Object.assign(new Error('404'), { response: { status: 404 } }))), setMaster: vi.fn(), setRelay: vi.fn(), join: vi.fn(), leave: vi.fn(), addBox: vi.fn(), rotateCode: vi.fn() } }))
 vi.mock('@/service/publicShare', () => ({ readLeaveWarning: vi.fn() }))
 vi.mock('@/components/Fleet/entry', () => ({ forgetFleet: vi.fn(), openFleet: vi.fn() }))
 vi.mock('clipboard-copy', () => ({ default: vi.fn(() => Promise.resolve()) }))
 
 const answer = data => Promise.resolve({ data: { success: 200, data } })
-const NONE = { role: 'none', master: null, member: null, default_relay: 'https://relay.official.test' }
-// an older core: no default_relay, no relay
+const NONE = { role: 'none', master: null, member: null, relay_flow: true }
+// an older core: no relay_flow, no relay
 const OLD_NONE = { role: 'none', master: null, member: null }
 const MASTER = { role: 'master', master: { address: 'https://m.example', boxes: [{ id: 'a', name: 'Home' }, { id: 'b', name: 'Shop' }] }, member: null }
 const RELAY_MASTER = { ...MASTER, relay: 'https://relay.mine.example', net: { connected: true, addr: '100.64.0.1' } }
@@ -282,28 +283,24 @@ describe('the Fleet settings', () => {
 		expect(bus.$emit).toHaveBeenCalledWith(events.FLEET_CHANGED)
 	})
 
-	it('enables the master with the relay and no address', async () => {
+	it('enables the master with the relay typed in and no address', async () => {
 		await open()
 		await pick('master')
-		expect(field('relay').element.value).toBe('https://relay.official.test')
-		expect(wrapper.text()).toContain('The official ZrinkOS relay unless you run your own')
+		expect(field('relay').element.value).toBe('')
+		expect(button('Use the official relay')).toBeUndefined()
+		await field('relay').setValue('  https://relay.mine.example  ')
 		fleetApi.setMaster.mockReturnValue(answer({}))
 		await button('Enable').trigger('click')
 		await flushPromises()
-		expect(fleetApi.setMaster).toHaveBeenCalledWith({ enabled: true, relay: 'https://relay.official.test' })
+		expect(fleetApi.setMaster).toHaveBeenCalledWith({ enabled: true, relay: 'https://relay.mine.example' })
 		// the master is in its own fleet at once
 		expect(fleetApi.addBox).toHaveBeenCalledWith({ name: window.location.hostname, url: '', self: true })
-		fleetApi.setMaster.mockClear()
-		await pick('master')
-		await field('relay').setValue('  https://relay.mine.example  ')
-		await button('Enable').trigger('click')
-		await flushPromises()
-		expect(fleetApi.setMaster).toHaveBeenCalledWith({ enabled: true, relay: 'https://relay.mine.example' })
 	})
 
 	it('stays master and says so when the master cannot add itself', async () => {
 		await open()
 		await pick('master')
+		await field('relay').setValue('https://relay.mine.example')
 		fleetApi.setMaster.mockReturnValue(answer({}))
 		fleetApi.addBox.mockImplementation(() => refusal(400, 'gateway address is not local'))
 		fleetApi.status.mockReturnValue(answer(MASTER))
@@ -316,34 +313,22 @@ describe('the Fleet settings', () => {
 	it('does not add itself when the master role is refused', async () => {
 		await open()
 		await pick('master')
+		await field('relay').setValue('https://relay.mine.example')
 		fleetApi.setMaster.mockImplementation(() => refusal(502, 'relay down'))
 		await button('Enable').trigger('click')
 		await flushPromises()
 		expect(fleetApi.addBox).not.toHaveBeenCalled()
 	})
 
-	it('says what the relay sees, and offers the official relay again once the field was changed', async () => {
+	it('says what the relay sees, with no relay given in advance', async () => {
 		await open()
 		await pick('master')
 		expect(wrapper.text()).toContain('never what they exchange')
-		expect(button('Use the official relay')).toBeUndefined()
-		await field('relay').setValue('https://relay.mine.example')
-		await button('Use the official relay').trigger('click')
-		expect(field('relay').element.value).toBe('https://relay.official.test')
-		expect(button('Use the official relay')).toBeUndefined()
-		// a trailing slash is still the official relay
-		await field('relay').setValue('https://relay.official.test/')
+		expect(field('relay').element.value).toBe('')
 		expect(button('Use the official relay')).toBeUndefined()
 	})
 
-	it('offers the official relay again next to the field of a master over another relay', async () => {
-		fleetApi.status.mockReturnValue(answer({ ...RELAY_MASTER, default_relay: 'https://relay.official.test' }))
-		await open()
-		await button('Use the official relay').trigger('click')
-		expect(field('relay').element.value).toBe('https://relay.official.test')
-	})
-
-	it('shows the old address flow when the core reports neither default_relay nor relay', async () => {
+	it('shows the old address flow when the core reports neither relay_flow nor relay', async () => {
 		fleetApi.status.mockReturnValue(answer(OLD_NONE))
 		await open()
 		await pick('master')
@@ -357,15 +342,16 @@ describe('the Fleet settings', () => {
 		expect(fleetApi.setMaster).toHaveBeenCalledWith({ enabled: true, address: 'https://m.example' })
 	})
 
-	it('uses the default relay announced by the core', async () => {
-		fleetApi.status.mockReturnValue(answer({ ...NONE, default_relay: 'https://relay.core.example' }))
+	it('lets a core that announces only default_relay use the relay flow without prefilling it', async () => {
+		fleetApi.status.mockReturnValue(answer({ role: 'none', master: null, member: null, default_relay: 'https://relay.old.example' }))
 		await open()
 		await pick('master')
-		expect(field('relay').element.value).toBe('https://relay.core.example')
+		expect(field('relay').element.value).toBe('')
+		await field('relay').setValue('https://relay.mine.example')
 		fleetApi.setMaster.mockReturnValue(answer({}))
 		await button('Enable').trigger('click')
 		await flushPromises()
-		expect(fleetApi.setMaster).toHaveBeenCalledWith({ enabled: true, relay: 'https://relay.core.example' })
+		expect(fleetApi.setMaster).toHaveBeenCalledWith({ enabled: true, relay: 'https://relay.mine.example' })
 	})
 
 	it('shows the address field only under advanced settings', async () => {
@@ -376,10 +362,11 @@ describe('the Fleet settings', () => {
 		await advanced()
 		expect(field('address').exists()).toBe(true)
 		// an empty address under advanced settings still goes through the relay
+		await field('relay').setValue('https://relay.mine.example')
 		fleetApi.setMaster.mockReturnValue(answer({}))
 		await button('Enable').trigger('click')
 		await flushPromises()
-		expect(fleetApi.setMaster).toHaveBeenCalledWith({ enabled: true, relay: 'https://relay.official.test' })
+		expect(fleetApi.setMaster).toHaveBeenCalledWith({ enabled: true, relay: 'https://relay.mine.example' })
 	})
 
 	it('shows the address field when the core reports no relay', async () => {
@@ -404,11 +391,14 @@ describe('the Fleet settings', () => {
 	it('rejects a relay that does not start with https://', async () => {
 		await open()
 		await pick('master')
-		await field('relay').setValue('http://relay.example')
 		await button('Enable').trigger('click')
 		await flushPromises()
 		expect(fleetApi.setMaster).not.toHaveBeenCalled()
 		expect(wrapper.text()).toContain('The relay must start with https://')
+		await field('relay').setValue('http://relay.example')
+		await button('Enable').trigger('click')
+		await flushPromises()
+		expect(fleetApi.setMaster).not.toHaveBeenCalled()
 	})
 
 	it('enables the master with its address and refuses an address without https', async () => {
@@ -496,6 +486,7 @@ describe('the Fleet settings', () => {
 		fleetApi.setMaster.mockImplementation(() => refusal(400, '<script>window.hacked = 1</script><img src=x onerror="window.hacked = 2">'))
 		await open()
 		await pick('master')
+		await field('relay').setValue('https://relay.mine.example')
 		await button('Enable').trigger('click')
 		await flushPromises()
 		expect(wrapper.text()).toContain('<script>window.hacked = 1</script>')
@@ -539,6 +530,7 @@ describe('the Fleet settings', () => {
 			fleetApi.setMaster.mockImplementation(() => refusal(status, message))
 			await open()
 			await pick('master')
+			await field('relay').setValue('https://relay.mine.example')
 			await button('Enable').trigger('click')
 			await flushPromises()
 			expect(wrapper.text()).toContain(shown)
@@ -573,6 +565,7 @@ describe('the Fleet settings', () => {
 		}))
 		await open()
 		await pick('master')
+		await field('relay').setValue('https://relay.mine.example')
 		await button('Enable').trigger('click')
 		await flushPromises()
 		expect(button('Enable').attributes('disabled')).toBeDefined()

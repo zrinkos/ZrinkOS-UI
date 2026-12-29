@@ -1,8 +1,8 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="modal-card fleet-settings-modal touch-targets">
 		<header class="modal-card-head">
 			<h3 class="title is-header mb-0">{{ $t('Fleet') }}</h3>
-			<DocsButton class="ml-auto" page="fleet/fleet" />
 		</header>
 
 		<section class="modal-card-body">
@@ -42,16 +42,14 @@
 							<b-field :label="$t('Relay server')">
 								<b-input v-model="relay" name="relay" placeholder="https://" type="url" />
 							</b-field>
-							<b-button v-if="notOfficial" class="mb-2 px-0" size="is-small" type="is-text" @click="relay = officialRelay">{{ $t('Use the official relay') }}</b-button>
 							<b-button :disabled="busy" :loading="busy" outlined rounded size="is-small" @click="confirmRelay">{{ $t('Change the relay') }}</b-button>
 						</template>
 					</template>
 					<template v-else>
 						<template v-if="relayCapable">
-							<b-field :label="$t('Relay server')" :message="$t('The official ZrinkOS relay unless you run your own')">
+							<b-field :label="$t('Relay server')">
 								<b-input v-model="relay" name="relay" placeholder="https://" type="url" />
 							</b-field>
-							<b-button v-if="notOfficial" class="mb-2 px-0" size="is-small" type="is-text" @click="relay = officialRelay">{{ $t('Use the official relay') }}</b-button>
 							<p class="is-size-7 mb-3">{{ $t('The relay sees which boxes connect and when, never what they exchange.') }}</p>
 							<b-field>
 								<b-switch v-model="advanced" size="is-small">{{ $t('Advanced settings') }}</b-switch>
@@ -96,11 +94,10 @@
 
 <script>
 import escape from 'lodash/escape'
-import DocsButton from '@/components/basicComponents/DocsButton.vue'
 import { forgetFleet, openFleet } from '@/components/Fleet/entry'
 import SwarmMember from '@/components/Fleet/SwarmMember.vue'
 import events from '@/events/events'
-import { fleetApi, OFFICIAL_RELAY } from '@/service/fleet'
+import { fleetApi } from '@/service/fleet'
 import { readLeaveWarning } from '@/service/publicShare'
 
 const HTTPS = /^https:\/\/.+/i
@@ -111,12 +108,12 @@ const REFUSED = /^refused by the master$|\b(?:401|403|unauthori[sz]ed|forbidden|
 
 export default {
 	name: 'FleetModal',
-	components: { DocsButton, SwarmMember },
+	components: { SwarmMember },
 	emits: ['close'],
 	data() {
 		return {
 			// GET /v1/fleet: { role, master: { address, boxes }, member: { master_url, connected, since, last_error } },
-			// default_relay (always, on a core with the relay flow), and over a relay (absent otherwise): relay, net: { connected, addr, error }
+			// relay_flow (on a core with the relay flow), and over a relay (absent otherwise): relay, net: { connected, addr, error }
 			view: null,
 			error: '',
 			// GET /v1/fleet/swarm, read on a master: null on a core without clusters
@@ -125,7 +122,7 @@ export default {
 			clusterRead: 'loading',
 			role: 'none',
 			address: '',
-			relay: OFFICIAL_RELAY,
+			relay: '',
 			// the address field: a master already reachable at its own address, without a relay
 			advanced: false,
 			code: '',
@@ -133,17 +130,10 @@ export default {
 		}
 	},
 	computed: {
-		// default_relay is always announced by a core that has the relay flow; an older core knows none of the three
+		// relay_flow is announced by a core that has the relay flow; an older core knows none of these
 		relayCapable() {
 			const v = this.view
-			return !!(v?.default_relay || v?.relay || v?.master?.relay)
-		},
-		officialRelay() {
-			return this.view?.default_relay || OFFICIAL_RELAY
-		},
-		// the field holds another relay than the official one (a trailing slash is the same relay)
-		notOfficial() {
-			return this.relay.trim().replace(/\/+$/, '') !== this.officialRelay.replace(/\/+$/, '')
+			return !!(v && (v.relay_flow || 'default_relay' in v || v.relay || v.master?.relay || v.member?.relay))
 		},
 		clusterOn() {
 			return this.cluster?.on === true
@@ -184,7 +174,7 @@ export default {
 				this.view = view && typeof view === 'object' ? view : { role: 'none' }
 				this.role = ['master', 'member'].includes(this.view.role) ? this.view.role : 'none'
 				this.address = typeof this.view.master?.address === 'string' ? this.view.master.address : ''
-				this.relay = this.view.remote?.relay || this.view.relay || this.view.default_relay || OFFICIAL_RELAY
+				this.relay = this.view.remote?.relay || this.view.relay || ''
 				// not awaited: the form does not wait for it
 				if (this.view.role === 'master') {
 					this.loadCluster()

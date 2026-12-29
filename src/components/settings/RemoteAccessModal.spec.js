@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 
 import { flushPromises, mount } from '@vue/test-utils'
 import Buefy from 'buefy'
@@ -9,15 +10,15 @@ import { readLeaveWarning } from '@/service/publicShare'
 import RemoteAccessModal from './RemoteAccessModal.vue'
 
 vi.mock('@/assets/lang', async () => ({ default: { en_us: (await import('@/assets/lang/en_US.json')).default } }))
-vi.mock('@/service/fleet', () => ({ OFFICIAL_RELAY: 'https://relay.official.test', fleetApi: { status: vi.fn(), setRemote: vi.fn(), remote: vi.fn(), removeDevice: vi.fn(), addDevice: vi.fn() } }))
+vi.mock('@/service/fleet', () => ({ fleetApi: { status: vi.fn(), setRemote: vi.fn(), remote: vi.fn(), removeDevice: vi.fn(), addDevice: vi.fn() } }))
 vi.mock('@/service/publicShare', async () => ({ publicShare: (await import('vue')).reactive({ status: null, ok: false }), readLeaveWarning: vi.fn(), refresh: vi.fn(() => Promise.resolve()), apply: vi.fn() }))
 vi.mock('@/service/shareGuard', async () => ({ shareGuard: (await import('vue')).reactive({ view: null, ok: false }), refreshGuard: vi.fn(() => Promise.resolve()), shareGuardApi: {}, applyGuard: vi.fn(), touchGuard: vi.fn() }))
 vi.mock('clipboard-copy', () => ({ default: vi.fn(() => Promise.resolve()) }))
 
 const answer = data => Promise.resolve({ data: { success: 200, data } })
 const refusal = (status, message) => Promise.reject(Object.assign(new Error(String(status)), { response: { status, data: { success: false, message } } }))
-const NONE = { role: 'none', master: null, member: null, default_relay: 'https://relay.official.test' }
-const ON = { role: 'none', master: null, member: null, remote: { relay: 'https://relay.official.test', addr: '100.64.0.7', connected: true, error: '', alone: true } }
+const NONE = { role: 'none', master: null, member: null, relay_flow: true }
+const ON = { role: 'none', master: null, member: null, remote: { relay: 'https://relay.example', addr: '100.64.0.7', connected: true, error: '', alone: true } }
 const MASTER_ON = { role: 'master', master: { address: 'https://m', boxes: [], relay: 'https://r' }, member: null, remote: { relay: 'https://r', addr: '100.64.0.1', connected: true, error: '', alone: false } }
 
 let wrapper
@@ -42,14 +43,16 @@ describe('the Remote access window', () => {
 		wrapper = null
 	})
 
-	it('turns remote access on with the official relay', async () => {
+	it('turns remote access on with the relay typed in', async () => {
 		await open()
-		expect(wrapper.find('input[name=relay]').element.value).toBe('https://relay.official.test')
+		expect(wrapper.find('input[name=relay]').element.value).toBe('')
+		expect(button('Use the official relay')).toBeUndefined()
+		await wrapper.find('input[name=relay]').setValue('https://relay.example')
 		fleetApi.setRemote.mockReturnValue(answer({}))
 		fleetApi.status.mockReturnValue(answer(ON))
 		await button('Turn remote access on').trigger('click')
 		await flushPromises()
-		expect(fleetApi.setRemote).toHaveBeenCalledWith({ enabled: true, relay: 'https://relay.official.test' })
+		expect(fleetApi.setRemote).toHaveBeenCalledWith({ enabled: true, relay: 'https://relay.example' })
 		expect(wrapper.text()).toContain('Address of this box: http://100.64.0.7')
 	})
 
@@ -62,10 +65,12 @@ describe('the Remote access window', () => {
 
 	it('refuses a relay that is not https', async () => {
 		await open()
-		await wrapper.find('input[name=relay]').setValue('http://relay.example')
 		await button('Turn remote access on').trigger('click')
 		expect(fleetApi.setRemote).not.toHaveBeenCalled()
 		expect(wrapper.text()).toContain('The relay must start with https://')
+		await wrapper.find('input[name=relay]').setValue('http://relay.example')
+		await button('Turn remote access on').trigger('click')
+		expect(fleetApi.setRemote).not.toHaveBeenCalled()
 	})
 
 	it('warns that the public name goes when turning off', async () => {
@@ -149,6 +154,7 @@ describe('the Remote access window', () => {
 
 	it('shows an update hint on an older core', async () => {
 		await open()
+		await wrapper.find('input[name=relay]').setValue('https://relay.example')
 		fleetApi.setRemote.mockImplementation(() => refusal(404, 'not found'))
 		await button('Turn remote access on').trigger('click')
 		await flushPromises()
@@ -157,6 +163,7 @@ describe('the Remote access window', () => {
 
 	it('translates the relay errors', async () => {
 		await open()
+		await wrapper.find('input[name=relay]').setValue('https://relay.example')
 		const cases = [
 			[409, 'the relay does not offer remote access yet', 'This relay does not offer remote access yet'],
 			[503, 'relay is full', 'The relay is full'],
@@ -392,11 +399,11 @@ describe('the Remote access window', () => {
 			await add()
 			expect(wrapper.text()).toContain('ABCD-2345')
 			expect(wrapper.text()).toContain('valid for 10:00')
-			expect(wrapper.text()).toContain('https://relay.official.test')
+			expect(wrapper.text()).toContain('https://relay.example')
 			expect(wrapper.text()).toContain('"Use a custom coordination server"')
 			expect(wrapper.text()).toContain('Already using the Tailscale app for another network?')
 			await button('Windows').trigger('click')
-			expect(wrapper.text()).toContain('tailscale login --login-server=https://relay.official.test')
+			expect(wrapper.text()).toContain('tailscale login --login-server=https://relay.example')
 			await button('Android').trigger('click')
 			expect(wrapper.text()).toContain('"Use an alternate server"')
 			await button('Mac').trigger('click')
@@ -453,10 +460,10 @@ describe('the Remote access window', () => {
 			const copy = (await import('clipboard-copy')).default
 			await add()
 			await wrapper.find('.remote-relay-copy').trigger('click')
-			expect(copy).toHaveBeenCalledWith('https://relay.official.test')
+			expect(copy).toHaveBeenCalledWith('https://relay.example')
 			await button('Windows').trigger('click')
 			await wrapper.find('.remote-relay-copy').trigger('click')
-			expect(copy).toHaveBeenCalledWith('tailscale login --login-server=https://relay.official.test')
+			expect(copy).toHaveBeenCalledWith('tailscale login --login-server=https://relay.example')
 		})
 
 		it('starts no timer when closed while the code is pending', async () => {

@@ -1,3 +1,4 @@
+<!-- Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE. -->
 <template>
 	<div class="modal-card fleet-settings-modal touch-targets remote-access">
 		<header class="modal-card-head has-tile">
@@ -139,7 +140,6 @@
 					<div class="_body">
 						<div class="_line">
 							<b-input v-model="relay" class="_grow" name="relay" placeholder="https://" type="url" :aria-label="$t('Relay server')" />
-							<b-button v-if="notOfficial" size="is-small" type="is-text" @click="relay = officialRelay">{{ $t('Use the official relay') }}</b-button>
 							<b-button :disabled="busy" :loading="busy" rounded size="is-small" type="is-primary" @click="enable">{{ $t('Turn remote access on') }}</b-button>
 						</div>
 					</div>
@@ -162,7 +162,7 @@ import copy from 'clipboard-copy'
 import escape from 'lodash/escape'
 import ShareGuardSection from '@/components/PublicShare/ShareGuardSection.vue'
 import ShareSection from '@/components/PublicShare/ShareSection.vue'
-import { fleetApi, OFFICIAL_RELAY } from '@/service/fleet'
+import { fleetApi } from '@/service/fleet'
 import { readLeaveWarning } from '@/service/publicShare'
 
 const HTTPS = /^https:\/\/.+/i
@@ -173,10 +173,10 @@ export default {
 	emits: ['close'],
 	data() {
 		return {
-			// GET /v1/fleet: role, master, member, default_relay, and remote: { relay, addr, connected, error, alone } when on
+			// GET /v1/fleet: role, master, member, relay_flow, and remote: { relay, addr, connected, error, alone } when on
 			view: null,
 			error: '',
-			relay: OFFICIAL_RELAY,
+			relay: '',
 			busy: false,
 			copied: '',
 			// GET /v1/fleet/remote: devices, and boxes on a master; the relay is asked only on open, refresh and removal
@@ -250,12 +250,6 @@ export default {
 			}
 			return steps[this.platform]
 		},
-		officialRelay() {
-			return this.view?.default_relay || OFFICIAL_RELAY
-		},
-		notOfficial() {
-			return this.relay.trim().replace(/\/+$/, '') !== this.officialRelay.replace(/\/+$/, '')
-		},
 	},
 	mounted() {
 		this.load().then(() => this.remote && this.loadList())
@@ -270,7 +264,7 @@ export default {
 			return fleetApi.status().then((res) => {
 				const view = res?.data?.data
 				this.view = view && typeof view === 'object' ? view : { role: 'none' }
-				this.relay = this.view.default_relay || OFFICIAL_RELAY
+				this.relay = this.view.remote?.relay || this.view.relay || ''
 			}).catch(() => {
 				this.view = null
 				this.error = this.$t('The fleet could not be read.')

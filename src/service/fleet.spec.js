@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
+// Modified by ZrinkOS on 2026-12-29: expect ZrinkOS wording and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { instance } from '@/service/service.js'
-import { fleetApi, isSlow, OFFICIAL_RELAY, RELAY_MS, SLOW_MS } from './fleet'
+import { fleetApi, isSlow, RELAY_MS, SLOW_MS } from './fleet'
 
 vi.mock('@/service/service.js', () => {
 	const answer = () => Promise.resolve({ data: {} })
@@ -79,7 +80,6 @@ describe('the fleet service', () => {
 	it('gives the routes that wait on the relay two and a half minutes', async () => {
 		// the core takes up to two minutes to join a private network
 		expect(RELAY_MS).toBe(150000)
-		expect(OFFICIAL_RELAY).toMatch(/^https:\/\//)
 		await fleetApi.setMaster({ enabled: true, relay: 'https://r' })
 		expect(instance.put).toHaveBeenCalledWith('/v1/fleet/master', { enabled: true, relay: 'https://r' }, { timeout: RELAY_MS })
 		await fleetApi.setRelay('https://r2')

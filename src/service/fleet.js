@@ -1,3 +1,4 @@
+// Modified by ZrinkOS on 2026-12-29: ZrinkOS branding and cleanup of inherited ReCasaOS links, telemetry and official-relay defaults. See NOTICE.
 // The fleet routes of the core (/v1/fleet), and the relay to one box: the same routes a box's own dashboard
 // calls, prefixed by the box. Everything goes through the axios instance with the explicit /v1 path: the
 // `api` wrapper would prefix /v1 a second time. A /v1/fleet answer is read as res.data.data; a relayed answer
@@ -6,9 +7,6 @@ import { instance } from '@/service/service.js'
 
 // The routes the box takes minutes over (apt-get update, image checks): five minutes instead of the instance's one.
 export const SLOW_MS = 300000
-
-// The official ReCasaOS relay, the default of the relay setting. Provisional: the owner picks the final hostname.
-export const OFFICIAL_RELAY = 'https://relay.recasaos.org'
 
 // The routes that wait on the relay (joining its private network, an address there): the core gives them up
 // to two minutes, so two and a half here instead of the instance's one.
@@ -40,7 +38,7 @@ export const fleetApi = {
 	// only an update may wait, and only for a box that is offline (409 when it is online)
 	wait: (id, method, path) => instance.post(`${box(id)}/queue`, { method, path }),
 	cancelWaiting: id => instance.delete(`/v1/fleet/queue/${encodeURIComponent(id)}`),
-	// { enabled, relay } or { enabled, address } (advanced mode, no relay); { enabled } alone takes the official relay
+	// { enabled, relay } or { enabled, address } (advanced mode, no relay); a relay address is required
 	setMaster: fields => instance.put('/v1/fleet/master', fields, { timeout: RELAY_MS }),
 	// another relay, or the same one again when it lost the fleet: every box then needs a new code
 	setRelay: relay => instance.put('/v1/fleet/relay', { relay }, { timeout: RELAY_MS }),
